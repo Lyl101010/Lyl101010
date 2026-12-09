@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="176" viewBox="0 0 920 176" role="img" aria-label="Selected companion tool and weather synthesis research patches">
+  <defs>
+    <linearGradient id="w-bg-d" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111A16"/>
+      <stop offset="100%" stop-color="#0C1310"/>
+    </linearGradient>
+    <style>
+      .display { font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif; }
+.sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <g transform="translate(1, 1)">
+    <rect x="0" y="0" width="296" height="174" rx="16" fill="url(#w-bg-d)" stroke="#263730" stroke-width="1"/>
+    <line x1="18" y1="1" x2="278" y2="1" stroke="#3A5449" stroke-width="0.7" opacity="0.24"/>
+    <rect x="0" y="20" width="3" height="26" rx="1.5" fill="#67BCD4"/>
+    <rect x="20" y="20" width="66" height="20" rx="6" fill="#142E37" stroke="#255261" stroke-width="0.9"/>
+    <text x="53.0" y="33" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" letter-spacing="0.06em" fill="#67BCD4">ORIGINAL</text>
+    <rect x="225" y="20" width="51" height="20" rx="6" fill="#1A2722" stroke="#1E2D27" stroke-width="0.9"/>
+    <text x="250.7" y="33" text-anchor="middle" class="mono" font-size="8.2" font-weight="600" fill="#72887D">v0.1.0</text>
+    <text x="20" y="70" class="sans" font-size="14.5" font-weight="700" fill="#EEF2EC">dsh-tray-restart-on-update</text>
+    <text x="20" y="95" class="sans" font-size="10.9" fill="#A8BAB0">Native Windows tray restart plugin for DSH.</text>
+    <text x="20" y="116" class="sans" font-size="10.8" fill="#72887D">更新前恢复托盘重启菜单 · SHA-256 备份回退</text>
+    <line x1="20" y1="138" x2="276" y2="138" stroke="#1E2D27" stroke-width="1"/>
+    <circle cx="25" cy="155" r="3.4" fill="#E8BA62"/>
+    <text x="34" y="158.6" class="sans" font-size="10.8" font-weight="500" fill="#A8BAB0">JavaScript</text>
+    <text x="276" y="158.6" text-anchor="end" class="mono" font-size="9.6" fill="#72887D">upd 2026-11  ↗</text>
+  </g>
+  <g transform="translate(312, 1)">
+    <rect x="0" y="0" width="296" height="174" rx="16" fill="url(#w-bg-d)" stroke="#263730" stroke-width="1"/>
+    <line x1="18" y1="1" x2="278" y2="1" stroke="#3A5449" stroke-width="0.7" opacity="0.24"/>
+    <rect x="0" y="20" width="3" height="26" rx="1.5" fill="#4EC998"/>
+    <rect x="20" y="20" width="90" height="20" rx="6" fill="#143529" stroke="#225844" stroke-width="0.9"/>
+    <text x="65.0" y="33" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" letter-spacing="0.06em" fill="#4EC998">FORK · PATCH</text>
+    <rect x="213" y="20" width="63" height="20" rx="6" fill="#1A2722" stroke="#1E2D27" stroke-width="0.9"/>
+    <text x="244.6" y="33" text-anchor="middle" class="mono" font-size="8.2" font-weight="600" fill="#72887D">CVPR &#x27;26</text>
+    <text x="20" y="70" class="sans" font-size="14.5" font-weight="700" fill="#EEF2EC">IntrinsicWeather</text>
+    <text x="20" y="95" class="sans" font-size="10.9" fill="#A8BAB0">Weather editing in intrinsic image space.</text>
+    <text x="20" y="116" class="sans" font-size="10.8" fill="#72887D">补充 512px 渲染器推理校验与守护脚本</text>
+    <line x1="20" y1="138" x2="276" y2="138" stroke="#1E2D27" stroke-width="1"/>
+    <circle cx="25" cy="155" r="3.4" fill="#4EC998"/>
+    <text x="34" y="158.6" class="sans" font-size="10.8" font-weight="500" fill="#A8BAB0">Python</text>
+    <text x="276" y="158.6" text-anchor="end" class="mono" font-size="9.6" fill="#72887D">upd 2026-10  ↗</text>
+  </g>
+  <g transform="translate(623, 1)">
+    <rect x="0" y="0" width="296" height="174" rx="16" fill="url(#w-bg-d)" stroke="#263730" stroke-width="1"/>
+    <line x1="18" y1="1" x2="278" y2="1" stroke="#3A5449" stroke-width="0.7" opacity="0.24"/>
+    <rect x="0" y="20" width="3" height="26" rx="1.5" fill="#EB8560"/>
+    <rect x="20" y="20" width="90" height="20" rx="6" fill="#341F18" stroke="#5C3528" stroke-width="0.9"/>
+    <text x="65.0" y="33" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" letter-spacing="0.06em" fill="#EB8560">FORK · PATCH</text>
+    <rect x="201" y="20" width="75" height="20" rx="6" fill="#1A2722" stroke="#1E2D27" stroke-width="0.9"/>
+    <text x="238.5" y="33" text-anchor="middle" class="mono" font-size="8.2" font-weight="600" fill="#72887D">RAIN SYNTH</text>
+    <text x="20" y="70" class="sans" font-size="14.5" font-weight="700" fill="#EEF2EC">HRIG</text>
+    <text x="20" y="95" class="sans" font-size="10.9" fill="#A8BAB0">Controllable extreme rainy image synthesis.</text>
+    <text x="20" y="116" class="sans" font-size="10.8" fill="#72887D">修复实景推理种子、计时与掩码路径处理</text>
+    <line x1="20" y1="138" x2="276" y2="138" stroke="#1E2D27" stroke-width="1"/>
+    <circle cx="25" cy="155" r="3.4" fill="#4EC998"/>
+    <text x="34" y="158.6" class="sans" font-size="10.8" font-weight="500" fill="#A8BAB0">Python</text>
+    <text x="276" y="158.6" text-anchor="end" class="mono" font-size="9.6" fill="#72887D">upd 2026-11  ↗</text>
+  </g>
+</svg>

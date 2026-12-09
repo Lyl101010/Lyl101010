@@ -1,0 +1,71 @@
+name: Sync Profile Observatory
+
+on:
+  schedule:
+    # Daily at 00:30 UTC (08:30 Asia/Shanghai)
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+    inputs:
+      force_date:
+        description: "Refresh sync timestamp even if metrics are unchanged"
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: sync-profile-observatory
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch GitHub metrics and render SVG plates
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          FORCE_DATE: ${{ inputs.force_date == true && '1' || '0' }}
+        run: |
+          if [ "$FORCE_DATE" = "1" ]; then
+            python .github/scripts/generate_profile.py --force-date
+          else
+            python .github/scripts/generate_profile.py
+          fi
+
+      - name: Validate SVG XML well-formedness
+        run: |
+          python -c "
+          import pathlib, xml.etree.ElementTree as ET
+          files = sorted(pathlib.Path('assets').glob('*.svg'))
+          assert len(files) == 14, f'Expected 14 SVGs, found {len(files)}'
+          for f in files:
+              ET.parse(f)
+          print(f'Validated {len(files)} SVG files.')
+          "
+
+      - name: Commit updated assets if changed
+        run: |
+          if git diff --quiet assets/ data/profile-snapshot.json && [ -z "$(git ls-files --others --exclude-standard assets/ data/)" ]; then
+            echo "No profile metric changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/ data/profile-snapshot.json
+          git commit -m "chore: sync profile metrics and SVG plates [skip ci]"
+          git push
