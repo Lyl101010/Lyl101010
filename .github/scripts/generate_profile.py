@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build visual-first, dual-theme (light/dark) SVG spreads for Lyl101010's GitHub profile.
+"""Build Chinese ink-wash (Shui-Mo) dual-theme SVG spreads for Lyl101010.
 
-Uses official GitHub REST & GraphQL APIs (stdlib only) and outlines SIL OFL 1.1
-open-source typography via fontTools into deduplicated SVG glyph paths so every
-platform renders crisp, identical typography despite GitHub's strict SVG CSP.
+Fetches live public GitHub data via official REST & GraphQL APIs (stdlib only)
+and outlines SIL OFL 1.1 open-source typography (Instrument Sans, Newsreader,
+IBM Plex Mono, Noto Serif SC, Noto Sans SC) into deduplicated SVG paths via
+fontTools so typography renders identically across every OS and browser.
 """
 
 from __future__ import annotations
@@ -36,177 +37,153 @@ FLAGSHIP_REPO = "antigravity-codex-monitor"
 COMPANION_REPOS = [
     {
         "name": "dsh-tray-restart-on-update",
-        "kind": "Original",
-        "accent": "slate_teal",
+        "kind": "原创",
+        "kind_en": "Original",
         "tag_fallback": "v0.1.0",
-        "line1": "DeepSeek Harness 托盘重启插件",
-        "line2": "更新前恢复菜单 · SHA-256 备份回退",
+        "summary": "DeepSeek Harness 托盘重启与备份回退插件",
     },
     {
         "name": "HRIG",
-        "kind": "Fork · Patch",
-        "accent": "terracotta",
-        "tag_fallback": "Rain Synth",
-        "line1": "极端降雨图像合成复现与补丁",
-        "line2": "修复实景推理种子、计时与掩码",
+        "kind": "复现 · 补丁",
+        "kind_en": "Fork",
+        "tag_fallback": "2026-11",
+        "summary": "极端降雨图像合成实景推理补丁",
     },
 ]
 
-# Calibrated open-canvas palettes sitting natively on GitHub Light (#FFFFFF)
-# and GitHub Dark (#0D1117 / #22272E).
+# Authentic Chinese Ink-Wash (Shui-Mo) dual themes:
+# Light -> Xuan Paper & Five Shades of Ink + Cinnabar Vermilion Seal
+# Dark  -> Black Lacquer & Silver Mist Ink + Lantern Vermilion Seal
 THEMES: dict[str, dict[str, Any]] = {
     "light": {
         "suffix": "l",
-        "ink": "#181E1B",
-        "ink_body": "#36423C",
-        "ink_muted": "#5E6B64",
-        "ink_faint": "#8C9690",
-        "rule": "#E0DAD0",
-        "rule_strong": "#C7C0B1",
-        "sheet": "#F5F1E8",
-        "sheet_alt": "#ECE6D9",
-        "sheet_border": "#DCD5C6",
-        "art_bg": "#F3EFE6",
-        "art_bg_2": "#EAE6DC",
-        "art_border": "#DDD6C7",
-        "tag_bg": "#FCFBF7",
-        "emerald": "#23664C",
-        "emerald_mid": "#3D8E6F",
-        "emerald_soft": "#DCECE4",
-        "terracotta": "#C45B37",
-        "terracotta_soft": "#F6E2DA",
-        "slate_teal": "#2D6477",
-        "slate_teal_soft": "#DCEAF0",
-        "amber": "#A7761F",
-        # Panoramic forest & lake colors
-        "sky_0": "#CBE0D7",
-        "sky_1": "#E6EBE4",
-        "sky_2": "#F6E9D2",
-        "sun_core": "#FFF4DA",
-        "sun_halo": "#E7B46E",
-        "mtn_0": "#BCCDC4",
-        "mtn_1": "#97B0A3",
-        "mtn_2": "#6B8B7B",
-        "mtn_3": "#406554",
-        "tree_far": "#779788",
-        "tree_mid": "#416856",
-        "tree_near": "#1F3F32",
-        "lake_0": "#B8CDC6",
-        "lake_1": "#CFDCD6",
-        "lake_2": "#E5ECE8",
-        "mist": "#FAF7F0",
-        "rain": "#2C6376",
-        "scan": "#23664C",
-        "scan_wash": "#FFF8E8",
-        "contour": "#687D72",
-        # Flagship dual-pane vignette
-        "fx_front_bg": "#FCFBF8",
+        "page": "#FFFFFF",
+        # Five shades of ink (焦 / 浓 / 重 / 淡 / 清)
+        "ink": "#181A18",
+        "ink_deep": "#2E332F",
+        "ink_mid": "#5A625C",
+        "ink_soft": "#8C948D",
+        "ink_pale": "#C8CEC8",
+        "rule": "#E4DFD5",
+        "rule_strong": "#CBC4B6",
+        # Xuan paper tactile wash (Flagship sheet only)
+        "paper": "#F7F4EC",
+        "paper_alt": "#EEE9DD",
+        "paper_border": "#DED7C8",
+        # Single vivid focal accent: Cinnabar Vermilion (印泥朱砂)
+        "seal": "#B83B28",
+        "seal_soft": "#F6E2DD",
+        "seal_text": "#FFFDF9",
+        # Subtle traditional mineral pigments (石青 / 竹青 / 赭石)
+        "mineral": "#3B5E63",
+        "mineral_soft": "#E1ECEE",
+        "bamboo": "#34614C",
+        "bamboo_soft": "#DFECE5",
+        "ochre": "#9C7330",
+        # Ink-wash landscape washes
+        "sky_0": "#EAE7DE",
+        "sky_1": "#F6F3EC",
+        "sky_2": "#FFFFFF",
+        "sun_core": "#D95F46",
+        "sun_halo": "#E5A08B",
+        "mtn_0": "#C7CCC7",
+        "mtn_1": "#9DA59F",
+        "mtn_2": "#6B746E",
+        "mtn_3": "#3A423D",
+        "pine_far": "#6D7670",
+        "pine_near": "#202622",
+        "mist": "#FFFFFF",
+        "rain": "#535C56",
+        "water": "#DCE0DC",
+        # Flagship dual-pane ink UI
+        "fx_front_bg": "#FCFBF7",
         "fx_front_bar": "#F1ECE2",
         "fx_front_line": "#DFD8C9",
         "fx_front_inset": "#F3EFE6",
-        "fx_shadow": "#181E1B",
-        "fx_back_bg": "#152127",
-        "fx_back_line": "#2B414B",
-        "fx_back_ink": "#DCEAF0",
-        "fx_back_muted": "#83A3B0",
-        "fx_back_accent": "#66BDD4",
-        "fx_add_bg": "#DCECE4",
-        "fx_del_bg": "#F6E2DA",
-        # Works mini-vignette dark scene
-        "road_sky": "#26363D",
-        "road_bot": "#141F24",
-        "road_beam": "#F5D79B",
-        "tray_bg": "#FFFFFF",
-        "tray_hi": "#E6F0EC",
-        # Contribution raindrop pebble palette (L0..L4)
-        "levels": ["#ECE7DC", "#BBDCCB", "#6FB496", "#2A7A5C", "#C45B37"],
-        "l0_stroke": "#DFD8C9",
+        "fx_shadow": "#181A18",
+        "fx_back_bg": "#182022",
+        "fx_back_line": "#2E3D40",
+        "fx_back_ink": "#E6ECEB",
+        "fx_back_muted": "#8A9FA3",
+        "fx_back_accent": "#76AEB8",
+        # Five shades of ink + Vermilion peak for contribution droplets
+        "levels": ["#EFECE4", "#CFD5CF", "#939D96", "#46504A", "#B83B28"],
+        "l0_stroke": "#E2DDD2",
+        # Mineral-ink language spectrum
         "langs": {
-            "Python": "#23664C",
-            "TypeScript": "#2D6477",
-            "JavaScript": "#B88424",
-            "CSS": "#C45B37",
-            "PowerShell": "#517E8B",
-            "Shell": "#5B8A61",
-            "HTML": "#B55D4C",
-            "Other": "#909792",
+            "Python": "#2B3530",
+            "TypeScript": "#3B5E63",
+            "JavaScript": "#9C7330",
+            "CSS": "#B83B28",
+            "PowerShell": "#647B7D",
+            "Shell": "#486B59",
+            "HTML": "#A85644",
+            "Other": "#A4ABA5",
         },
     },
     "dark": {
         "suffix": "d",
-        "ink": "#F0F2EC",
-        "ink_body": "#B8C4BC",
-        "ink_muted": "#829288",
-        "ink_faint": "#55665C",
-        "rule": "#232F2A",
-        "rule_strong": "#36473F",
-        "sheet": "#141D19",
-        "sheet_alt": "#1A2621",
-        "sheet_border": "#273730",
-        "art_bg": "#111A16",
-        "art_bg_2": "#16231D",
-        "art_border": "#25362F",
-        "tag_bg": "#101815",
-        "emerald": "#52CC9B",
-        "emerald_mid": "#31956E",
-        "emerald_soft": "#143428",
-        "terracotta": "#EB8661",
-        "terracotta_soft": "#341F18",
-        "slate_teal": "#6AC0D8",
-        "slate_teal_soft": "#152F38",
-        "amber": "#E8BC66",
-        # Panoramic forest & lake colors
-        "sky_0": "#060F0D",
-        "sky_1": "#0D1E1A",
-        "sky_2": "#19332C",
-        "sun_core": "#E7F6EF",
-        "sun_halo": "#52CC9B",
-        "mtn_0": "#1B342C",
-        "mtn_1": "#142822",
-        "mtn_2": "#0E1E19",
-        "mtn_3": "#091511",
-        "tree_far": "#214237",
-        "tree_mid": "#152E25",
-        "tree_near": "#091712",
-        "lake_0": "#0B1B18",
-        "lake_1": "#112824",
-        "lake_2": "#183630",
-        "mist": "#88B9A6",
-        "rain": "#7ECDE2",
-        "scan": "#52CC9B",
-        "scan_wash": "#52CC9B",
-        "contour": "#5D7F70",
-        # Flagship dual-pane vignette
-        "fx_front_bg": "#101815",
-        "fx_front_bar": "#17231E",
-        "fx_front_line": "#2B3D35",
-        "fx_front_inset": "#1A2722",
+        "page": "#0D1117",
+        # Five shades of silver-ink on night lacquer
+        "ink": "#EFECE4",
+        "ink_deep": "#C6C9C1",
+        "ink_mid": "#8D958E",
+        "ink_soft": "#626B65",
+        "ink_pale": "#333C37",
+        "rule": "#232A27",
+        "rule_strong": "#37423D",
+        # Night-ink sheet
+        "paper": "#141817",
+        "paper_alt": "#1B211F",
+        "paper_border": "#28312E",
+        # Lantern Vermilion seal
+        "seal": "#DF654B",
+        "seal_soft": "#341E19",
+        "seal_text": "#FFF9F5",
+        # Nocturnal mineral pigments
+        "mineral": "#76AEB8",
+        "mineral_soft": "#172A2E",
+        "bamboo": "#62A886",
+        "bamboo_soft": "#162E23",
+        "ochre": "#D4A85F",
+        # Night ink-wash landscape washes (luminous moonlit silver-ink depth)
+        "sky_0": "#222E2A",
+        "sky_1": "#151D1B",
+        "sky_2": "#0D1117",
+        "sun_core": "#F2F0E6",
+        "sun_halo": "#94ACA2",
+        "mtn_0": "#3B4A44",
+        "mtn_1": "#2C3934",
+        "mtn_2": "#1F2A26",
+        "mtn_3": "#141C19",
+        "pine_far": "#465750",
+        "pine_near": "#090D0B",
+        "mist": "#A2B7AD",
+        "rain": "#A4B8B2",
+        "water": "#1E2926",
+        # Flagship dual-pane ink UI
+        "fx_front_bg": "#111514",
+        "fx_front_bar": "#181E1C",
+        "fx_front_line": "#2B3531",
+        "fx_front_inset": "#1A211F",
         "fx_shadow": "#000000",
-        "fx_back_bg": "#14232B",
-        "fx_back_line": "#2C4856",
-        "fx_back_ink": "#DCEBF0",
-        "fx_back_muted": "#82A6B4",
-        "fx_back_accent": "#6AC0D8",
-        "fx_add_bg": "#153629",
-        "fx_del_bg": "#362019",
-        # Works mini-vignette dark scene
-        "road_sky": "#0E1A1F",
-        "road_bot": "#070E11",
-        "road_beam": "#E8BC66",
-        "tray_bg": "#16211D",
-        "tray_hi": "#1D362D",
-        # Contribution raindrop pebble palette (L0..L4)
-        "levels": ["#19231F", "#1A4B38", "#297A5C", "#45B58A", "#EB8661"],
-        "l0_stroke": "#22312A",
+        "fx_back_bg": "#152023",
+        "fx_back_line": "#2B3E44",
+        "fx_back_ink": "#E3ECEE",
+        "fx_back_muted": "#829CA2",
+        "fx_back_accent": "#76AEB8",
+        # Five shades of night-ink + Lantern Vermilion peak
+        "levels": ["#1A201E", "#2C3833", "#4F6058", "#8EA096", "#DF654B"],
+        "l0_stroke": "#242C29",
         "langs": {
-            "Python": "#52CC9B",
-            "TypeScript": "#6AC0D8",
-            "JavaScript": "#E8BC66",
-            "CSS": "#EB8661",
-            "PowerShell": "#81A9C9",
-            "Shell": "#78C28B",
-            "HTML": "#E08475",
-            "Other": "#687C72",
+            "Python": "#C9CFC6",
+            "TypeScript": "#76AEB8",
+            "JavaScript": "#D4A85F",
+            "CSS": "#DF654B",
+            "PowerShell": "#84A3AC",
+            "Shell": "#62A886",
+            "HTML": "#CF7864",
+            "Other": "#5D6862",
         },
     },
 }
@@ -229,14 +206,6 @@ def fmt_int(value: int) -> str:
     return f"{value:,}"
 
 
-def fmt_bytes(size: int) -> str:
-    if size >= 1_000_000:
-        return f"{size / 1_000_000:.2f} MB"
-    if size >= 1_000:
-        return f"{size / 1_000:.0f} KB"
-    return f"{size} B"
-
-
 def fmt_ym(iso_str: str | None) -> str:
     if not iso_str or len(iso_str) < 7:
         return "-"
@@ -246,9 +215,7 @@ def fmt_ym(iso_str: str | None) -> str:
 def fmt_md(iso_str: str | None) -> str:
     if not iso_str or len(iso_str) < 10:
         return ""
-    m = int(iso_str[5:7])
-    d = int(iso_str[8:10])
-    return f"{MONTH_ABBR[m]} {d:02d}"
+    return f"{MONTH_ABBR[int(iso_str[5:7])]} {int(iso_str[8:10]):02d}"
 
 
 # ---------------------------------------------------------------------------
@@ -363,8 +330,10 @@ FONT_FILES = {
     "mono-400": "IBMPlexMono-Regular.ttf",
     "mono-500": "IBMPlexMono-Medium.ttf",
     "mono-600": "IBMPlexMono-SemiBold.ttf",
-    "cjk-400": "NotoSansSC-Regular.ttf",
-    "cjk-500": "NotoSansSC-Medium.ttf",
+    "cjk-serif-400": "NotoSerifSC-Regular.ttf",
+    "cjk-serif-600": "NotoSerifSC-SemiBold.ttf",
+    "cjk-sans-400": "NotoSansSC-Regular.ttf",
+    "cjk-sans-500": "NotoSansSC-Medium.ttf",
 }
 
 _FONT_CACHE: dict[str, LoadedFont] = {}
@@ -379,9 +348,13 @@ def get_font(key: str) -> LoadedFont:
 
 
 def _cjk_pair_for(font_key: str) -> str:
+    if font_key.startswith("cjk-"):
+        return font_key
+    if font_key in ("serif-disp", "serif-it"):
+        return "cjk-serif-400"
     if font_key in ("sans-500", "sans-600", "sans-700", "mono-500", "mono-600"):
-        return "cjk-500"
-    return "cjk-400"
+        return "cjk-sans-500"
+    return "cjk-sans-400"
 
 
 class GlyphAtlas:
@@ -413,11 +386,13 @@ class GlyphAtlas:
             prev_gname: str | None = None
             for ch in text:
                 cp = ord(ch)
-                use_key = _cjk_pair_for(base_key) if _is_cjk_char(ch) else base_key
+                use_key = _cjk_pair_for(base_key) if _is_cjk_char(ch) else (
+                    "sans-400" if base_key.startswith("cjk-") else base_key
+                )
                 font = get_font(use_key)
                 gname = font.cmap.get(cp)
                 if gname is None:
-                    alt_key = _cjk_pair_for(base_key) if use_key == base_key else "sans-400"
+                    alt_key = _cjk_pair_for(base_key) if not use_key.startswith("cjk-") else "sans-400"
                     alt_font = get_font(alt_key)
                     gname = alt_font.cmap.get(cp)
                     if gname is not None:
@@ -429,7 +404,7 @@ class GlyphAtlas:
                         prev_gname = None
                         continue
 
-                eff_size = size_px * (0.94 if use_key.startswith("cjk-") else 1.0)
+                eff_size = size_px * (0.95 if use_key.startswith("cjk-") else 1.0)
                 scale = eff_size / font.upem
                 y_off = size_px * (-0.015 if use_key.startswith("cjk-") else 0.0)
 
@@ -441,7 +416,7 @@ class GlyphAtlas:
                     placed.append((gid, use_key, cursor, scale, ch, y_off, span_fill))
 
                 adv = font.advance(gname) * scale
-                cursor += adv + (size_px * track_em if not use_key.startswith("cjk-") else size_px * max(0.0, track_em * 0.35))
+                cursor += adv + (size_px * track_em if not use_key.startswith("cjk-") else size_px * track_em)
                 prev_font = font
                 prev_gname = gname
 
@@ -774,7 +749,7 @@ def fetch_profile_data(username: str, token: str) -> dict[str, Any]:
     for spec in COMPANION_REPOS:
         raw = repo_map.get(spec["name"], {})
         latest_item_tag = spec["tag_fallback"]
-        if spec["kind"].lower() == "original":
+        if spec["kind_en"].lower() == "original":
             try:
                 tags = api_request(
                     f"https://api.github.com/repos/{username}/{spec['name']}/tags?per_page=1",
@@ -788,7 +763,6 @@ def fetch_profile_data(username: str, token: str) -> dict[str, Any]:
             {
                 "name": spec["name"],
                 "kind": spec["kind"],
-                "accent": spec["accent"],
                 "tag": latest_item_tag,
                 "language": raw.get("language") or "Python",
                 "stars": int(raw.get("stargazers_count", 0)),
@@ -835,7 +809,7 @@ def canonical_payload(data: dict[str, Any]) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Botanical & Illustration Geometry Helpers
+# Authentic Chinese Ink-Wash Painting Primitives (苍松 / 烟岚 / 点苔 / 朱印)
 # ---------------------------------------------------------------------------
 
 def smooth_path(points: list[tuple[float, float]], clamp_baseline: bool = True) -> str:
@@ -858,635 +832,349 @@ def smooth_path(points: list[tuple[float, float]], clamp_baseline: bool = True) 
     return " ".join(parts)
 
 
-def ink_conifer(cx: float, base_y: float, h: float, w: float, color: str, opacity: float = 1.0) -> str:
-    top = base_y - h
-    b1, b2, b3, b4 = top + h * 0.28, top + h * 0.50, top + h * 0.72, base_y - h * 0.08
-    w1, w2, w3, w4 = w * 0.20, w * 0.32, w * 0.43, w * 0.54
-    tw = max(0.8, w * 0.055)
-    d = (
-        f"M{cx:.1f},{top:.1f} "
-        f"L{cx + w1:.1f},{b1:.1f} L{cx + w1 * 0.48:.1f},{b1 - h * 0.03:.1f} "
-        f"L{cx + w2:.1f},{b2:.1f} L{cx + w2 * 0.50:.1f},{b2 - h * 0.03:.1f} "
-        f"L{cx + w3:.1f},{b3:.1f} L{cx + w3 * 0.54:.1f},{b3 - h * 0.03:.1f} "
-        f"L{cx + w4:.1f},{b4:.1f} "
-        f"L{cx + tw:.1f},{b4:.1f} L{cx + tw:.1f},{base_y:.1f} "
-        f"L{cx - tw:.1f},{base_y:.1f} L{cx - tw:.1f},{b4:.1f} "
-        f"L{cx - w4:.1f},{b4:.1f} "
-        f"L{cx - w3 * 0.54:.1f},{b3 - h * 0.03:.1f} L{cx - w3:.1f},{b3:.1f} "
-        f"L{cx - w2 * 0.50:.1f},{b2 - h * 0.03:.1f} L{cx - w2:.1f},{b2:.1f} "
-        f"L{cx - w1 * 0.48:.1f},{b1 - h * 0.03:.1f} L{cx - w1:.1f},{b1:.1f} Z"
+def ink_pine_cluster(cx: float, cy: float, rx: float, ry: float, color: str, opacity: float = 0.92) -> str:
+    """Traditional Chinese ink-painting fan-shaped pine needle pad (松针簇)."""
+    # Soft dark ink cloud pad + radiating delicate needle strokes at top crown
+    pad = (
+        f"M{cx - rx:.1f},{cy + ry * 0.28:.1f} "
+        f"Q{cx - rx * 0.72:.1f},{cy - ry * 0.95:.1f} {cx:.1f},{cy - ry:.1f} "
+        f"Q{cx + rx * 0.72:.1f},{cy - ry * 0.95:.1f} {cx + rx:.1f},{cy + ry * 0.28:.1f} "
+        f"Q{cx + rx * 0.45:.1f},{cy + ry * 0.55:.1f} {cx:.1f},{cy + ry * 0.22:.1f} "
+        f"Q{cx - rx * 0.45:.1f},{cy + ry * 0.55:.1f} {cx - rx:.1f},{cy + ry * 0.28:.1f} Z"
     )
-    op = f' opacity="{opacity:.2f}"' if opacity < 0.99 else ""
-    return f'<path d="{d}" fill="{color}"{op}/>'
+    needles = []
+    for ang_deg in (-145, -125, -105, -85, -65, -45, -28):
+        rad = math.radians(ang_deg)
+        x1 = cx + math.cos(rad) * rx * 0.42
+        y1 = cy + math.sin(rad) * ry * 0.35
+        x2 = cx + math.cos(rad) * rx * 1.08
+        y2 = cy + math.sin(rad) * ry * 1.18
+        needles.append(f"M{x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f}")
+    return (
+        f'<g opacity="{opacity:.2f}">'
+        f'<path d="{pad}" fill="{color}"/>'
+        f'<path d="{" ".join(needles)}" stroke="{color}" stroke-width="1.15" stroke-linecap="round"/>'
+        f"</g>"
+    )
 
 
-def mini_pine(cx: float, base_y: float, h: float, w: float, color: str, opacity: float = 0.85) -> str:
-    top = base_y - h
-    b1 = top + h * 0.52
-    b2 = base_y + 0.8
-    w1, w2 = w * 0.34, w * 0.52
-    d = (
-        f"M{cx:.1f},{top:.1f} "
-        f"L{cx + w1:.1f},{b1:.1f} L{cx + w1 * 0.45:.1f},{b1 - h * 0.05:.1f} "
-        f"L{cx + w2:.1f},{b2:.1f} L{cx - w2:.1f},{b2:.1f} "
-        f"L{cx - w1 * 0.45:.1f},{b1 - h * 0.05:.1f} L{cx - w1:.1f},{b1:.1f} Z"
+def song_pine_tree(
+    bx: float,
+    by: float,
+    scale: float,
+    lean: float,
+    color: str,
+    opacity: float = 0.94,
+) -> str:
+    """Gnarled Song-dynasty calligraphic ink pine (苍松) leaning over misty waters."""
+    s = scale
+    top_x = bx + lean * 24.0 * s
+    top_y = by - 96.0 * s
+    mid_x = bx + lean * 8.0 * s
+    mid_y = by - 48.0 * s
+
+    # Tapered organic curved trunk
+    tw0 = 4.6 * s
+    tw1 = 1.6 * s
+    trunk = (
+        f"M{bx - tw0:.1f},{by:.1f} "
+        f"Q{mid_x - tw0 * 0.65:.1f},{mid_y:.1f} {top_x - tw1:.1f},{top_y:.1f} "
+        f"L{top_x + tw1:.1f},{top_y:.1f} "
+        f"Q{mid_x + tw0 * 0.55:.1f},{mid_y + 4 * s:.1f} {bx + tw0:.1f},{by:.1f} Z"
     )
-    return f'<path d="{d}" fill="{color}" opacity="{opacity:.2f}"/>'
+
+    # Sweeping asymmetric branches extending in `lean` direction
+    br1_x, br1_y = bx + lean * 58.0 * s, by - 58.0 * s
+    br2_x, br2_y = bx + lean * 44.0 * s, by - 82.0 * s
+    br3_x, br3_y = bx - lean * 28.0 * s, by - 72.0 * s
+    branches = (
+        f"M{mid_x:.1f},{mid_y - 6 * s:.1f} Q{mid_x + lean * 28 * s:.1f},{mid_y - 14 * s:.1f} {br1_x:.1f},{br1_y:.1f} "
+        f"M{top_x - lean * 4 * s:.1f},{top_y + 18 * s:.1f} Q{top_x + lean * 18 * s:.1f},{top_y + 12 * s:.1f} {br2_x:.1f},{br2_y:.1f} "
+        f"M{mid_x + lean * 3 * s:.1f},{mid_y - 20 * s:.1f} Q{mid_x - lean * 12 * s:.1f},{mid_y - 26 * s:.1f} {br3_x:.1f},{br3_y:.1f}"
+    )
+
+    pads = [
+        ink_pine_cluster(top_x, top_y - 2 * s, 26 * s, 11 * s, color, 0.96),
+        ink_pine_cluster(top_x - lean * 16 * s, top_y + 7 * s, 20 * s, 9 * s, color, 0.88),
+        ink_pine_cluster(br2_x + lean * 4 * s, br2_y - 2 * s, 24 * s, 10 * s, color, 0.92),
+        ink_pine_cluster(br1_x + lean * 8 * s, br1_y - 3 * s, 28 * s, 11 * s, color, 0.95),
+        ink_pine_cluster(br1_x - lean * 12 * s, br1_y + 3 * s, 19 * s, 8.5 * s, color, 0.84),
+        ink_pine_cluster(br3_x - lean * 4 * s, br3_y - 2 * s, 21 * s, 9 * s, color, 0.86),
+    ]
+    return (
+        f'  <g opacity="{opacity:.2f}">\n'
+        f'    <path d="{trunk}" fill="{color}"/>\n'
+        f'    <path d="{branches}" fill="none" stroke="{color}" stroke-width="{2.3 * s:.1f}" stroke-linecap="round"/>\n'
+        + "\n".join("    " + p for p in pads)
+        + "\n  </g>"
+    )
+
+
+def mini_ink_pine(cx: float, base_y: float, h: float, color: str, opacity: float = 0.86) -> str:
+    """Miniature calligraphic pine cluster matching the Song scroll brushwork."""
+    top = base_y - h
+    return (
+        f'<g opacity="{opacity:.2f}">'
+        f'<line x1="{cx:.1f}" y1="{base_y + 1:.1f}" x2="{cx:.1f}" y2="{top + 2:.1f}" stroke="{color}" stroke-width="1.15" stroke-linecap="round"/>'
+        + ink_pine_cluster(cx, top + h * 0.25, h * 0.36, h * 0.16, color, 0.96)
+        + ink_pine_cluster(cx - h * 0.10, top + h * 0.56, h * 0.44, h * 0.17, color, 0.88)
+        + "</g>"
+    )
+
+
+def vermilion_seal(at: GlyphAtlas, x: float, y: float, size: float, chars: list[str], seal_bg: str, seal_fg: str) -> str:
+    """Traditional square cinnabar seal stamp (朱印 / 白文印)."""
+    inner = size - 4.0
+    txt_parts = []
+    if len(chars) == 2:
+        # Classic vertical two-character seal stacking
+        fs = size * 0.39
+        txt_parts.append(at.text(chars[0], x + size * 0.5, y + size * 0.44, "cjk-serif-600", fs, seal_fg, anchor="middle"))
+        txt_parts.append(at.text(chars[1], x + size * 0.5, y + size * 0.85, "cjk-serif-600", fs, seal_fg, anchor="middle"))
+    else:
+        fs = size * 0.44
+        txt_parts.append(at.text(chars[0], x + size * 0.5, y + size * 0.67, "cjk-serif-600", fs, seal_fg, anchor="middle"))
+    return (
+        f'  <g>\n'
+        f'    <rect x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" rx="3.2" fill="{seal_bg}"/>\n'
+        f'    <rect x="{x + 2:.1f}" y="{y + 2:.1f}" width="{inner:.1f}" height="{inner:.1f}" rx="2" fill="none" stroke="{seal_fg}" stroke-width="0.7" opacity="0.45"/>\n'
+        f'    {"".join(txt_parts)}\n'
+        f'  </g>'
+    )
 
 
 # ---------------------------------------------------------------------------
-# Spread 1: Panoramic Forest-Lake-Rain Hero (840 x 476, 1:1 with GitHub)
+# Spread 1: 《林雨 · 水墨长卷》 Unboxed Ink-Wash Panorama (840 x 446)
 # ---------------------------------------------------------------------------
 
-def render_cover(data: dict[str, Any], mode: str) -> str:
+def render_scroll(data: dict[str, Any], mode: str) -> str:
     t = THEMES[mode]
     s = t["suffix"]
     dark = mode == "dark"
-    at = GlyphAtlas(f"cv{s}_")
+    at = GlyphAtlas(f"sc{s}_")
     username = data["username"]
-    since = data["since_year"]
 
-    # Large, bold, clean open-canvas editorial masthead above the full-width panorama
+    name_w = at.measure(username, "sans-600", 54.0, -0.032)
+    seal_x = 12.0 + name_w + 14.0
+
     header_els = [
-        at.rich_text(
-            [
-                (username, "sans-600", 54.0, -0.034, t["ink"]),
-                (".", "serif-disp", 56.0, 0.0, t["terracotta"]),
-            ],
-            x=4, y=68, default_fill=t["ink"],
-        ),
-        at.rich_text(
-            [
-                ("Vision ", "sans-400", 25.5, -0.015, t["ink"]),
-                ("under weather,", "serif-disp", 27.5, -0.005, t["emerald"]),
-                ("  agents ", "sans-400", 25.5, -0.015, t["ink"]),
-                ("under watch.", "serif-disp", 27.5, -0.005, t["ink_body"]),
-            ],
-            x=6, y=114, default_fill=t["ink"],
-        ),
-        at.text("森林多模态 · 天气图像生成 · AI Agent 工具", 836, 56, "sans-500", 15.0, t["ink_body"], anchor="end"),
-        at.text(f"github.com/{username} · est. {since}", 836, 80, "mono-400", 12.0, t["ink_muted"], anchor="end"),
+        at.text(username, 10, 62, "sans-600", 54.0, t["ink"], tracking=-0.032),
+        at.text("林木多模态  ·  天气图像生成  ·  AI Agent", 12, 98, "cjk-serif-400", 16.0, t["ink_mid"], tracking=0.05),
+        at.text("Vision under weather, agents under watch.", 830, 56, "serif-it", 15.0, t["ink_soft"], anchor="end"),
     ]
+    seal_svg = vermilion_seal(at, seal_x, 22, 36, ["林", "雨"], t["seal"], t["seal_text"])
 
-    # Full-width panoramic painting viewport: x=4..836 (w=832), y=144..468 (h=324)
-    px, py, pw, ph = 4.0, 144.0, 832.0, 324.0
-    lake_y = py + 236.0  # y = 380
+    # Ink-wash panoramic scroll (y = 114..440, softly feathered with NO hard box frame!)
+    y0, h_sc = 114.0, 326.0
+    river_y = 356.0
 
-    # 4 atmospheric mountain ranges framing a calm central lake
-    mtn0 = f"M{px - 10},{py + 168} Q{px + 125},{py + 106} {px + 258},{py + 144} T{px + 545},{py + 126} T{px + pw + 10},{py + 148} L{px + pw + 10},{lake_y + 10} L{px - 10},{lake_y + 10} Z"
-    mtn1 = f"M{px - 10},{py + 196} Q{px + 168},{py + 142} {px + 336},{py + 186} Q{px + 448},{py + 212} {px + 540},{py + 178} T{px + pw + 10},{py + 170} L{px + pw + 10},{lake_y + 10} L{px - 10},{lake_y + 10} Z"
-    # Left & right forested headlands + foreground dark riverbanks grounding the near pines
-    shore_l = f"M{px - 10},{py + 212} Q{px + 150},{py + 206} {px + 286},{lake_y + 2} L{px - 10},{lake_y + 2} Z"
-    shore_r = f"M{px + 556},{lake_y + 2} Q{px + 694},{py + 202} {px + pw + 10},{py + 208} L{px + pw + 10},{lake_y + 2} Z"
-    bank_l = f"M{px - 10},{py + 252} Q{px + 96},{py + 254} {px + 194},{py + 272} Q{px + 110},{py + 278} {px - 10},{py + 276} Z"
-    bank_r = f"M{px + pw + 10},{py + 250} Q{px + 736},{py + 254} {px + 654},{py + 272} Q{px + 742},{py + 278} {px + pw + 10},{py + 276} Z"
+    # 4 layered Shui-Mo mountain silhouettes (墨分五色: 清墨 -> 淡墨 -> 重墨 -> 焦墨)
+    m0 = "M-10,278 Q92,188 210,236 T455,198 T690,224 T850,248 L850,368 L-10,368 Z"
+    m1 = "M-10,308 Q128,224 268,274 Q395,318 525,256 T760,238 L850,264 L850,368 L-10,368 Z"
+    m2 = "M-10,334 Q146,272 288,318 Q390,348 484,322 Q620,282 746,294 L850,312 L850,368 L-10,368 Z"
+    # Ma Yuan "one-corner" dramatic rocky cliffs framing left & right edges above the mist river
+    cliff_l = "M-10,296 Q84,292 162,326 Q220,352 252,366 L-10,368 Z"
+    cliff_r = "M604,366 Q674,326 754,312 Q806,304 850,316 L850,368 Z"
 
-    # Left & right shan-shui pine groves (leaving luminous sun-lake reflection open in center!)
-    far_trees = [
-        (26, 206, 46, 18), (54, 198, 56, 21), (86, 195, 48, 19), (120, 202, 54, 21),
-        (158, 208, 46, 18), (196, 214, 40, 16), (234, 222, 34, 14),
-        (596, 218, 38, 15), (632, 208, 48, 18), (668, 200, 56, 21), (704, 194, 60, 22),
-        (742, 198, 52, 20), (776, 192, 58, 22), (808, 200, 48, 19),
+    # Traditional ink moss dots (点苔) along cliff shoulders
+    moss_dots = [
+        (46, 304, 4.5, 2.2), (68, 300, 3.6, 1.8), (94, 306, 5.0, 2.3), (118, 314, 3.8, 1.9),
+        (146, 324, 4.2, 2.0), (176, 338, 3.5, 1.7),
+        (676, 336, 4.0, 1.9), (704, 324, 4.6, 2.1), (734, 316, 3.8, 1.8), (766, 312, 4.8, 2.2),
     ]
-    mid_trees = [
-        (16, 232, 82, 31), (52, 226, 98, 36), (92, 230, 76, 29), (134, 228, 88, 33),
-        (178, 234, 68, 26), (222, 238, 54, 21),
-        (618, 238, 56, 22), (656, 234, 72, 28), (696, 226, 94, 35), (738, 230, 84, 32),
-        (778, 224, 102, 38), (814, 232, 78, 30),
-    ]
-    near_trees = [
-        (8, 264, 118, 46), (48, 268, 92, 37), (98, 262, 128, 50), (150, 268, 84, 34),
-        (706, 266, 96, 38), (756, 262, 132, 50), (806, 266, 112, 44),
-    ]
-    tree_svg = []
-    for tx, ty, th, tw in far_trees:
-        tree_svg.append("      " + ink_conifer(px + tx, py + ty, th, tw, t["tree_far"], 0.72))
-    for tx, ty, th, tw in mid_trees:
-        tree_svg.append("      " + ink_conifer(px + tx, py + ty, th, tw, t["tree_mid"], 0.90))
-    for tx, ty, th, tw in near_trees:
-        tree_svg.append("      " + ink_conifer(px + tx, py + ty, th, tw, t["tree_near"], 0.98))
+    moss_svg = "\n".join(
+        f'      <ellipse cx="{mx}" cy="{my}" rx="{rx}" ry="{ry}" fill="{t["pine_near"]}" opacity="0.65"/>'
+        for mx, my, rx, ry in moss_dots
+    )
 
-    # Shimmering sun / moon water reflection column centered at cx = 428
-    sun_x, sun_y = px + 424.0, py + 94.0
-    reflections = []
-    for idx, (rw, dy, op) in enumerate([
-        (64, 10, 0.52), (48, 20, 0.42), (76, 31, 0.34), (40, 42, 0.28),
-        (60, 54, 0.22), (32, 66, 0.18), (44, 77, 0.13),
-    ]):
-        reflections.append(
-            f'      <rect x="{sun_x - rw / 2:.1f}" y="{lake_y + dy:.1f}" width="{rw}" height="2.4" rx="1.2" '
-            f'fill="{t["sun_core"]}" opacity="{op:.2f}" class="shimmer" style="animation-delay:{idx * 0.42:.2f}s"/>'
-        )
+    # Distant faint pine groves along mid-mountain shoulder
+    far_pines = "\n".join(
+        "      " + mini_ink_pine(px, py, ph, t["pine_far"], 0.42)
+        for px, py, ph in [
+            (226, 266, 16), (242, 270, 20), (258, 276, 15),
+            (548, 264, 18), (566, 258, 22), (584, 262, 16), (602, 268, 14),
+        ]
+    )
 
-    # Expanding concentric raindrop ripples on the calm lake!
-    ripple_specs = [
-        (px + 332, lake_y + 34, 0.0),
-        (px + 482, lake_y + 52, 1.45),
-        (px + 394, lake_y + 68, 2.85),
-        (px + 558, lake_y + 28, 3.90),
-    ]
-    ripples_svg = []
-    for rx, ry, rd in ripple_specs:
-        ripples_svg.append(
-            f'      <ellipse cx="{rx:.1f}" cy="{ry:.1f}" rx="18" ry="4.5" fill="none" stroke="{t["sun_core"] if dark else t["rain"]}" '
-            f'stroke-width="1" class="ripple" style="animation-delay:{-rd:.2f}s"/>'
-        )
+    # Hero gnarled Song-dynasty calligraphic ink pines leaning over the river!
+    pine_l_main = song_pine_tree(88, 328, scale=1.08, lean=1.0, color=t["pine_near"], opacity=0.95)
+    pine_l_sub = song_pine_tree(34, 338, scale=0.76, lean=0.7, color=t["mtn_3"], opacity=0.82)
+    pine_r_main = song_pine_tree(764, 334, scale=1.02, lean=-1.0, color=t["pine_near"], opacity=0.94)
+    pine_r_sub = song_pine_tree(812, 342, scale=0.70, lean=-0.6, color=t["mtn_3"], opacity=0.80)
 
-    # Right headland delicate multimodal elevation contour arcs (poetic sensing fusion!)
-    sensing_contours = []
-    for i in range(4):
-        cr = 58 + i * 26
-        sensing_contours.append(
-            f'      <path d="M{px + 688 - cr},{py + 216} A{cr},{cr * 0.56:.1f} 0 0 1 {px + 688 + cr},{py + 216}" '
-            f'fill="none" stroke="{t["scan"]}" stroke-width="0.85" stroke-dasharray="3 4" opacity="{0.28 - i * 0.05:.2f}"/>'
-        )
+    # Poetic tiny lone ink sampan (一叶孤舟) floating quietly in the river liubai!
+    boat_x, boat_y = 496.0, 392.0
+    boat_svg = (
+        f'      <g class="boat" transform="translate({boat_x},{boat_y})">\n'
+        f'        <path d="M-24,0 Q-12,5.5 14,5 Q24,3.5 30,-2.5 Q18,1.5 -14,1.5 Z" fill="{t["pine_near"]}" opacity="0.88"/>\n'
+        f'        <path d="M-6,1 Q0,-7 10,-6 Q12,-2 11,1 Z" fill="{t["pine_near"]}" opacity="0.72"/>\n'
+        f'        <line x1="-15" y1="0" x2="-22" y2="-13" stroke="{t["pine_near"]}" stroke-width="1.05" stroke-linecap="round" opacity="0.78"/>\n'
+        f'        <ellipse cx="2" cy="8.5" rx="22" ry="1.8" fill="{t["mtn_2"]}" opacity="0.22"/>\n'
+        f'      </g>'
+    )
 
-    # Optical sensor tags appearing softly as scan beam glides
-    pin_txt = []
-    pin_geo = []
-    for lx, ly, label, delay, pcol, pw_b in [
-        (px + 178, py + 152, "RGB", 1.8, t["emerald"], 42),
-        (px + 522, py + 148, "RAIN", 6.1, t["slate_teal"], 46),
-        (px + 678, py + 132, "LIDAR", 8.0, t["terracotta"], 52),
-    ]:
-        pin_geo.append(
-            f'      <g class="pin-p" style="animation-delay:{delay:.1f}s">\n'
-            f'        <circle cx="{lx:.1f}" cy="{ly:.1f}" r="9" fill="none" stroke="{pcol}" stroke-width="1" opacity="0.6"/>\n'
-            f'        <circle cx="{lx:.1f}" cy="{ly:.1f}" r="2.8" fill="{pcol}"/>\n'
-            f'        <line x1="{lx + 6:.1f}" y1="{ly - 6:.1f}" x2="{lx + 15:.1f}" y2="{ly - 15:.1f}" stroke="{pcol}" stroke-width="1" opacity="0.8"/>\n'
-            f'        <rect x="{lx + 15:.1f}" y="{ly - 27:.1f}" width="{pw_b}" height="17" rx="4" fill="{t["tag_bg"]}" opacity="0.88" stroke="{pcol}" stroke-width="0.7" stroke-opacity="0.5"/>\n'
-            f'        {at.text(label, lx + 15 + pw_b * 0.5, ly - 15.2, "mono-600", 10.2, t["ink"], anchor="middle")}\n'
-            f'      </g>'
-        )
+    # Expanding calm raindrop ripples across the misty river
+    ripples_svg = "\n".join(
+        f'      <ellipse cx="{rx}" cy="{ry}" rx="20" ry="4.4" fill="none" stroke="{t["mtn_2"]}" stroke-width="0.9" class="rip" style="animation-delay:{-rd:.2f}s"/>'
+        for rx, ry, rd in [(336, 384, 0.2), (432, 408, 1.7), (566, 388, 3.1), (288, 414, 2.4)]
+    )
 
-    # Full-width silky translucent slanted rainfall
+    # Silky fine slanting ink-rain threads (烟雨)
     rain_svg = []
-    for i in range(26):
-        rx = 26 + i * 32.5 + (i % 3) * 7
-        ry = -26 - (i % 4) * 14
+    for i in range(24):
+        rx = 34 + i * 33.5 + (i % 3) * 6
+        ry = 104 - (i % 4) * 14
         ln = 18 + (i % 3) * 6
         cls = ("rn-a", "rn-b", "rn-c")[i % 3]
-        delay = (i * 0.37) % 2.9
-        sop = 0.22 + (i % 3) * 0.06 + (0.06 if dark else 0.03)
+        delay = (i * 0.41) % 2.9
+        sop = 0.16 + (i % 3) * 0.05 + (0.06 if dark else 0.0)
         rain_svg.append(
-            f'      <line x1="{px + rx:.1f}" y1="{py + ry:.1f}" x2="{px + rx - ln * 0.28:.1f}" y2="{py + ry + ln:.1f}" '
-            f'stroke="{t["rain"]}" stroke-width="0.95" stroke-linecap="round" '
+            f'      <line x1="{rx:.1f}" y1="{ry:.1f}" x2="{rx - ln * 0.24:.1f}" y2="{ry + ln:.1f}" '
+            f'stroke="{t["rain"]}" stroke-width="0.85" stroke-linecap="round" '
             f'stroke-opacity="{sop:.2f}" class="{cls}" style="animation-delay:{-delay:.2f}s"/>'
         )
 
-    # Slowly rising terracotta atmospheric spores
-    spores_svg = "\n".join(
-        f'      <circle cx="{px + sx:.1f}" cy="{py + sy:.1f}" r="{sr}" fill="{t["terracotta"]}" class="spore" style="animation-delay:{-sd:.1f}s"/>'
-        for sx, sy, sr, sd in [(112, 224, 2.2, 0.3), (254, 218, 1.8, 2.4), (638, 222, 2.1, 4.1), (748, 214, 1.9, 1.5)]
+    # Subtle distant water ink reflections
+    water_lines = "\n".join(
+        f'      <line x1="{wx}" y1="{wy}" x2="{wx + wl}" y2="{wy}" stroke="{t["mtn_1"]}" stroke-width="0.85" opacity="{op:.2f}" stroke-linecap="round"/>'
+        for wx, wy, wl, op in [
+            (280, 368, 96, 0.30), (410, 374, 140, 0.24), (340, 396, 82, 0.22),
+            (516, 404, 72, 0.20), (384, 420, 118, 0.16),
+        ]
     )
 
-    stars_svg = ""
-    if dark:
-        spts = [
-            (74, 46, 1.1, 0.55), (148, 28, 1.3, 0.65), (236, 54, 0.9, 0.42),
-            (318, 36, 1.1, 0.52), (534, 32, 1.2, 0.58), (628, 52, 0.9, 0.40),
-            (714, 26, 1.2, 0.60), (784, 48, 1.0, 0.48), (192, 82, 0.85, 0.32),
-            (584, 78, 0.9, 0.36),
-        ]
-        stars_svg = "\n".join(
-            f'      <circle cx="{px + sx:.1f}" cy="{py + sy:.1f}" r="{sr}" fill="#E6F4EC" opacity="{sop}"/>'
-            for sx, sy, sr, sop in spts
-        )
-
-    # Bottom-left floating translucent status pill inside the panorama (crisp 12px mono!)
-    pill_x, pill_y, pill_w, pill_h = px + 18.0, py + ph - 42.0, 328.0, 28.0
-    pill_caps = [
-        at.text("01  forest.multimodal  ·  rgb / depth", pill_x + 26, pill_y + 18.0, "mono-500", 11.4, t["ink"], cls="cap-1"),
-        at.text("02  weather.synthesis  ·  rain / mist", pill_x + 26, pill_y + 18.0, "mono-500", 11.4, t["ink"], cls="cap-2"),
-        at.text("03  agent.monitor  ·  codex / dsh", pill_x + 26, pill_y + 18.0, "mono-500", 11.4, t["ink"], cls="cap-3"),
-    ]
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="476" viewBox="0 0 840 476" role="img" aria-label="{esc(username)} — Vision under weather, agents under watch">
-  <title>{esc(username)} — Canopy &amp; Signal</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="446" viewBox="0 0 840 446" role="img" aria-label="{esc(username)} — Chinese ink-wash profile scroll">
+  <title>{esc(username)} · 林雨</title>
   <defs>
-    <linearGradient id="cv-sky-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{t["sky_0"]}"/>
-      <stop offset="56%" stop-color="{t["sky_1"]}"/>
-      <stop offset="100%" stop-color="{t["sky_2"]}"/>
+    <!-- Soft feathered horizontal & vertical edge masks so ink bleeds directly onto GitHub canvas -->
+    <linearGradient id="sc-mh-{s}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="11%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="89%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="cv-sun-{s}" cx="51%" cy="30%" r="42%">
-      <stop offset="0%" stop-color="{t["sun_core"]}" stop-opacity="{"0.46" if dark else "0.95"}"/>
-      <stop offset="32%" stop-color="{t["sun_halo"]}" stop-opacity="{"0.18" if dark else "0.34"}"/>
+    <linearGradient id="sc-mv-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="12%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="86%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="sc-feather-{s}">
+      <rect x="0" y="{y0}" width="840" height="{h_sc}" fill="url(#sc-mh-{s})"/>
+    </mask>
+    <mask id="sc-feather-v-{s}">
+      <rect x="0" y="{y0}" width="840" height="{h_sc}" fill="url(#sc-mv-{s})"/>
+    </mask>
+
+    <linearGradient id="sc-sky-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{t["sky_2"]}" stop-opacity="0"/>
+      <stop offset="32%" stop-color="{t["sky_1"]}" stop-opacity="0.72"/>
+      <stop offset="76%" stop-color="{t["sky_0"]}" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="{t["sky_2"]}" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="sc-sun-{s}" cx="46%" cy="32%" r="28%">
+      <stop offset="0%" stop-color="{t["sun_core"]}" stop-opacity="{"0.34" if dark else "0.28"}"/>
+      <stop offset="46%" stop-color="{t["sun_halo"]}" stop-opacity="{"0.10" if dark else "0.14"}"/>
       <stop offset="100%" stop-color="{t["sun_halo"]}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="cv-lake-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{t["lake_0"]}"/>
-      <stop offset="52%" stop-color="{t["lake_1"]}"/>
-      <stop offset="100%" stop-color="{t["lake_2"]}"/>
+    <linearGradient id="sc-m0-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{t["mtn_0"]}" stop-opacity="0.72"/>
+      <stop offset="78%" stop-color="{t["mtn_0"]}" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="{t["mtn_0"]}" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="cv-mist-{s}" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="sc-m1-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{t["mtn_1"]}" stop-opacity="0.82"/>
+      <stop offset="76%" stop-color="{t["mtn_1"]}" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="{t["mtn_1"]}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sc-m2-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{t["mtn_2"]}" stop-opacity="0.86"/>
+      <stop offset="78%" stop-color="{t["mtn_2"]}" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="{t["mtn_2"]}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sc-cl-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{t["mtn_3"]}" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="{t["mtn_3"]}" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="{t["mtn_3"]}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sc-mist-{s}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{t["mist"]}" stop-opacity="0"/>
-      <stop offset="28%" stop-color="{t["mist"]}" stop-opacity="{"0.16" if dark else "0.52"}"/>
-      <stop offset="72%" stop-color="{t["mist"]}" stop-opacity="{"0.14" if dark else "0.48"}"/>
+      <stop offset="28%" stop-color="{t["mist"]}" stop-opacity="{"0.16" if dark else "0.78"}"/>
+      <stop offset="72%" stop-color="{t["mist"]}" stop-opacity="{"0.14" if dark else "0.74"}"/>
       <stop offset="100%" stop-color="{t["mist"]}" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="cv-scan-{s}" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{t["scan_wash"]}" stop-opacity="0"/>
-      <stop offset="74%" stop-color="{t["scan_wash"]}" stop-opacity="{"0.11" if dark else "0.24"}"/>
-      <stop offset="100%" stop-color="{t["scan"]}" stop-opacity="{"0.28" if dark else "0.10"}"/>
-    </linearGradient>
-    <clipPath id="cv-pan-{s}">
-      <rect x="{px:.1f}" y="{py:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="20"/>
-    </clipPath>
 {at.defs_xml()}
     <style>
       @keyframes rnFall {{
         0% {{ transform: translate(0px, 0px); opacity: 0; }}
-        10% {{ opacity: 1; }}
-        86% {{ opacity: 1; }}
-        100% {{ transform: translate(-92px, 336px); opacity: 0; }}
+        14% {{ opacity: 1; }}
+        82% {{ opacity: 1; }}
+        100% {{ transform: translate(-74px, 310px); opacity: 0; }}
       }}
-      @keyframes mistA {{ 0%, 100% {{ transform: translateX(-36px); }} 50% {{ transform: translateX(36px); }} }}
-      @keyframes mistB {{ 0%, 100% {{ transform: translateX(30px); }} 50% {{ transform: translateX(-30px); }} }}
-      @keyframes rippleOut {{
-        0% {{ transform: scale(0.18); opacity: 0; }}
-        15% {{ opacity: 0.65; }}
-        100% {{ transform: scale(1.65); opacity: 0; }}
-      }}
-      @keyframes shimmer {{
-        0%, 100% {{ opacity: 0.25; transform: scaleX(0.92); }}
-        50% {{ opacity: 0.68; transform: scaleX(1.06); }}
-      }}
-      @keyframes scanPan {{
-        0% {{ transform: translateX(-96px); opacity: 0; }}
-        6% {{ opacity: 1; }}
-        90% {{ opacity: 1; }}
-        100% {{ transform: translateX({pw + 24:.1f}px); opacity: 0; }}
-      }}
-      @keyframes pinPop {{
-        0%, 100% {{ opacity: 0.18; }}
-        10% {{ opacity: 0.98; }}
-        28% {{ opacity: 0.26; }}
-      }}
-      @keyframes sporeUp {{
-        0% {{ transform: translate(0px, 14px); opacity: 0; }}
-        25% {{ opacity: 0.80; }}
-        75% {{ opacity: 0.60; }}
-        100% {{ transform: translate(10px, -44px); opacity: 0; }}
-      }}
-      @keyframes capA {{ 0%, 29% {{ opacity: 1; }} 33%, 96% {{ opacity: 0; }} 100% {{ opacity: 1; }} }}
-      @keyframes capB {{ 0%, 31% {{ opacity: 0; }} 35%, 62% {{ opacity: 1; }} 66%, 100% {{ opacity: 0; }} }}
-      @keyframes capC {{ 0%, 64% {{ opacity: 0; }} 68%, 94% {{ opacity: 1; }} 98%, 100% {{ opacity: 0; }} }}
-      .rn-a {{ animation: rnFall 1.85s linear infinite; }}
-      .rn-b {{ animation: rnFall 2.35s linear infinite; }}
-      .rn-c {{ animation: rnFall 2.95s linear infinite; }}
-      .mist-a {{ animation: mistA 17s ease-in-out infinite; }}
-      .mist-b {{ animation: mistB 22s ease-in-out infinite; }}
-      .ripple {{ transform-box: fill-box; transform-origin: center; animation: rippleOut 4.4s ease-out infinite; }}
-      .shimmer {{ transform-box: fill-box; transform-origin: center; animation: shimmer 4.2s ease-in-out infinite; }}
-      .scan-pan {{ animation: scanPan 11.5s linear -3.4s infinite; }}
-      .pin-p {{ animation: pinPop 11.5s ease-in-out infinite; }}
-      .spore {{ animation: sporeUp 6.4s ease-in-out infinite; }}
-      .cap-1 {{ animation: capA 10.5s ease-in-out infinite; }}
-      .cap-2 {{ animation: capB 10.5s ease-in-out infinite; }}
-      .cap-3 {{ animation: capC 10.5s ease-in-out infinite; }}
+      @keyframes cloudA {{ 0%, 100% {{ transform: translateX(-34px); }} 50% {{ transform: translateX(34px); }} }}
+      @keyframes cloudB {{ 0%, 100% {{ transform: translateX(28px); }} 50% {{ transform: translateX(-28px); }} }}
+      @keyframes ripOut {{ 0% {{ transform: scale(0.2); opacity: 0; }} 18% {{ opacity: 0.56; }} 100% {{ transform: scale(1.65); opacity: 0; }} }}
+      @keyframes boatBob {{ 0%, 100% {{ transform: translate({boat_x}px, {boat_y}px); }} 50% {{ transform: translate({boat_x + 3:.1f}px, {boat_y - 2:.1f}px); }} }}
+      .rn-a {{ animation: rnFall 1.9s linear infinite; }}
+      .rn-b {{ animation: rnFall 2.4s linear infinite; }}
+      .rn-c {{ animation: rnFall 3.0s linear infinite; }}
+      .cl-a {{ animation: cloudA 19s ease-in-out infinite; }}
+      .cl-b {{ animation: cloudB 24s ease-in-out infinite; }}
+      .rip {{ transform-box: fill-box; transform-origin: center; animation: ripOut 4.8s ease-out infinite; }}
+      .boat {{ animation: boatBob 7.5s ease-in-out infinite; }}
       @media (prefers-reduced-motion: reduce) {{
-        .rn-a, .rn-b, .rn-c, .mist-a, .mist-b, .ripple, .shimmer, .scan-pan, .pin-p, .spore, .cap-2, .cap-3 {{ animation: none !important; }}
-        .cap-1 {{ animation: none !important; opacity: 1 !important; }}
-        .cap-2, .cap-3 {{ opacity: 0 !important; }}
+        .rn-a, .rn-b, .rn-c, .cl-a, .cl-b, .rip, .boat {{ animation: none !important; }}
       }}
     </style>
   </defs>
 
-  <!-- Open-canvas editorial header -->
+  <!-- Minimal sparse masthead with traditional cinnabar seal -->
   {chr(10).join("  " + h for h in header_els)}
+{seal_svg}
 
-  <!-- Centerpiece Full-Width Panoramic Forest & Rain Lake Painting -->
-  <g clip-path="url(#cv-pan-{s})">
-    <rect x="{px:.1f}" y="{py:.1f}" width="{pw:.1f}" height="{lake_y - py + 4:.1f}" fill="url(#cv-sky-{s})"/>
-    <rect x="{px:.1f}" y="{py:.1f}" width="{pw:.1f}" height="{ph:.1f}" fill="url(#cv-sun-{s})"/>
-{stars_svg}
-    <!-- Luminous dawn sun / twilight moon -->
-    <circle cx="{sun_x:.1f}" cy="{sun_y:.1f}" r="36" fill="{t["sun_core"]}" opacity="{"0.14" if dark else "0.42"}"/>
-    <circle cx="{sun_x:.1f}" cy="{sun_y:.1f}" r="22" fill="{t["sun_core"]}" opacity="{"0.28" if dark else "0.78"}"/>
-    <circle cx="{sun_x:.1f}" cy="{sun_y:.1f}" r="13.5" fill="{t["sun_core"]}" opacity="{"0.68" if dark else "0.98"}"/>
+  <!-- Borderless feathered Chinese Ink-Wash Landscape (水墨烟雨长卷) -->
+  <g mask="url(#sc-feather-{s})">
+    <g mask="url(#sc-feather-v-{s})">
+      <rect x="0" y="{y0}" width="840" height="{h_sc}" fill="url(#sc-sky-{s})"/>
+      <rect x="0" y="{y0}" width="840" height="{h_sc}" fill="url(#sc-sun-{s})"/>
 
-    <!-- Layered misty mountains -->
-    <path d="{mtn0}" fill="{t["mtn_0"]}" opacity="0.88"/>
-    <ellipse cx="{px + 290}" cy="{py + 166}" rx="280" ry="20" fill="url(#cv-mist-{s})" class="mist-a"/>
-    <path d="{mtn1}" fill="{t["mtn_1"]}" opacity="0.92"/>
+      <!-- Vermilion sun (light) / pale ink moon (dark) -->
+      <circle cx="388" cy="194" r="24" fill="{t["sun_core"]}" opacity="{"0.20" if dark else "0.22"}"/>
+      <circle cx="388" cy="194" r="14.5" fill="{t["sun_core"]}" opacity="{"0.68" if dark else "0.78"}"/>
 
-    <!-- Calm reflective forest lake -->
-    <rect x="{px:.1f}" y="{lake_y:.1f}" width="{pw:.1f}" height="{py + ph - lake_y:.1f}" fill="url(#cv-lake-{s})"/>
-    <line x1="{px:.1f}" y1="{lake_y:.1f}" x2="{px + pw:.1f}" y2="{lake_y:.1f}" stroke="{t["sun_core"]}" stroke-width="0.9" opacity="{"0.22" if dark else "0.55"}"/>
-{chr(10).join(reflections)}
-{chr(10).join(ripples_svg)}
+      <!-- Five-shade ink mountain ridges separated by drifting valley mist -->
+      <path d="{m0}" fill="url(#sc-m0-{s})"/>
+      <ellipse cx="350" cy="256" rx="310" ry="24" fill="url(#sc-mist-{s})" class="cl-a"/>
+      <path d="{m1}" fill="url(#sc-m1-{s})"/>
+{far_pines}
+      <ellipse cx="520" cy="306" rx="340" ry="22" fill="url(#sc-mist-{s})" class="cl-b"/>
+      <path d="{m2}" fill="url(#sc-m2-{s})"/>
 
-    <!-- Forested headlands & layered shan-shui pine groves -->
-    <path d="{shore_l}" fill="{t["mtn_2"]}" opacity="0.92"/>
-    <path d="{shore_r}" fill="{t["mtn_2"]}" opacity="0.92"/>
-{chr(10).join(sensing_contours)}
-{chr(10).join(tree_svg)}
-    <path d="{bank_l}" fill="{t["tree_near"]}" opacity="0.96"/>
-    <path d="{bank_r}" fill="{t["tree_near"]}" opacity="0.96"/>
-    <ellipse cx="{px + 540}" cy="{lake_y - 6}" rx="340" ry="18" fill="url(#cv-mist-{s})" class="mist-b"/>
+      <!-- Calm misty river reflections, ripples & solitary ink sampan -->
+{water_lines}
+{ripples_svg}
+{boat_svg}
 
-    <!-- Atmospheric rainfall & rising spores -->
+      <!-- Foreground rocky cliffs softly dissolving into river mist, moss dots (点苔) & gnarled Song pines (苍松) -->
+      <path d="{cliff_l}" fill="url(#sc-cl-{s})"/>
+      <path d="{cliff_r}" fill="url(#sc-cl-{s})"/>
+{moss_svg}
+{pine_l_sub}
+{pine_l_main}
+{pine_r_sub}
+{pine_r_main}
+
+      <!-- Soft low river vapor & silky slanting ink rain -->
+      <ellipse cx="420" cy="358" rx="380" ry="16" fill="url(#sc-mist-{s})" opacity="0.65"/>
 {chr(10).join(rain_svg)}
-{spores_svg}
-
-    <!-- Sweeping spectral / sunlit veil across panorama -->
-    <g class="scan-pan">
-      <rect x="{px:.1f}" y="{py:.1f}" width="84" height="{ph:.1f}" fill="url(#cv-scan-{s})"/>
-      <line x1="{px + 84:.1f}" y1="{py:.1f}" x2="{px + 84:.1f}" y2="{py + ph:.1f}" stroke="{t["scan"]}" stroke-width="0.9" opacity="{"0.38" if dark else "0.14"}"/>
     </g>
-
-    <!-- Optical modality callouts -->
-{chr(10).join(pin_geo)}
-
-    <!-- Bottom-left translucent status ribbon -->
-    <rect x="{pill_x:.1f}" y="{pill_y:.1f}" width="{pill_w:.1f}" height="{pill_h:.1f}" rx="8" fill="{t["tag_bg"]}" opacity="{"0.82" if dark else "0.86"}" stroke="{t["art_border"]}" stroke-width="0.8"/>
-    <circle cx="{pill_x + 14:.1f}" cy="{pill_y + 14:.1f}" r="3.1" fill="{t["emerald"]}" class="cap-1"/>
-    <circle cx="{pill_x + 14:.1f}" cy="{pill_y + 14:.1f}" r="3.1" fill="{t["slate_teal"]}" class="cap-2"/>
-    <circle cx="{pill_x + 14:.1f}" cy="{pill_y + 14:.1f}" r="3.1" fill="{t["terracotta"]}" class="cap-3"/>
-    {"".join(pill_caps)}
   </g>
-  <rect x="{px:.1f}" y="{py:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="20" fill="none" stroke="{t["art_border"]}" stroke-width="1"/>
 </svg>
 """
 
 
 # ---------------------------------------------------------------------------
-# Spread 2: 3 Illustrated Visual Pillars + Large-Type Language Bar (840 x 346)
-# ---------------------------------------------------------------------------
-
-def render_pillars(data: dict[str, Any], mode: str) -> str:
-    t = THEMES[mode]
-    s = t["suffix"]
-    dark = mode == "dark"
-    at = GlyphAtlas(f"pi{s}_")
-
-    # 3 visual pillar cards: x = 4, 288, 572 (each w=264, gap=20 -> 572+264 = 836)
-    w_p, h_art = 264.0, 168.0
-    xs = [4.0, 288.0, 572.0]
-
-    # --- Artwork 1: Forest Multimodal (RGB Conifer <-> Spectral/LiDAR Contour Split) ---
-    x1, y1 = xs[0], 10.0
-    cx1 = x1 + 132.0
-    # Left natural pine + right LiDAR contour pine clipped by an animated scanning divider!
-    art1 = f"""  <g clip-path="url(#pi-c1-{s})">
-    <rect x="{x1}" y="{y1}" width="{w_p}" height="{h_art}" fill="{t["art_bg"]}"/>
-    <!-- Subtle terrain contours -->
-    <path d="M{x1 - 8},{y1 + 146} Q{x1 + 88},{y1 + 124} {x1 + 178},{y1 + 142} T{x1 + w_p + 8},{y1 + 134} L{x1 + w_p + 8},{y1 + h_art + 4} L{x1 - 8},{y1 + h_art + 4} Z" fill="{t["mtn_0"]}" opacity="{"0.45" if dark else "0.52"}"/>
-    <path d="M{x1 - 8},{y1 + 158} Q{x1 + 112},{y1 + 142} {x1 + 268},{y1 + 154} L{x1 + w_p + 8},{y1 + h_art + 4} L{x1 - 8},{y1 + h_art + 4} Z" fill="{t["mtn_1"]}" opacity="{"0.50" if dark else "0.42"}"/>
-
-    <!-- Background subtle pines -->
-    {ink_conifer(x1 + 64, y1 + 152, 62, 26, t["tree_far"], 0.45)}
-    {ink_conifer(x1 + 206, y1 + 150, 68, 28, t["tree_far"], 0.42)}
-
-    <!-- Left natural botanical half of hero cedar -->
-    <g clip-path="url(#pi-left-{s})">
-      {ink_conifer(cx1, y1 + 154, 118, 58, t["emerald"], 0.94)}
-    </g>
-
-    <!-- Right spectral/LiDAR half: contour rings + wireframe slices + thermal canopy nodes -->
-    <g clip-path="url(#pi-right-{s})">
-      <rect x="{x1}" y="{y1}" width="{w_p}" height="{h_art}" fill="{t["art_bg_2"]}" opacity="0.55"/>
-      {ink_conifer(cx1, y1 + 154, 118, 58, t["slate_teal"], 0.18)}
-      <!-- Elevation wireframe slices across tree crown -->
-      <g stroke="{t["slate_teal"]}" stroke-width="1" opacity="0.78">
-        <line x1="{cx1}" y1="{y1 + 48}" x2="{cx1 + 12}" y2="{y1 + 48}"/>
-        <line x1="{cx1}" y1="{y1 + 62}" x2="{cx1 + 19}" y2="{y1 + 62}"/>
-        <line x1="{cx1}" y1="{y1 + 76}" x2="{cx1 + 24}" y2="{y1 + 76}"/>
-        <line x1="{cx1}" y1="{y1 + 90}" x2="{cx1 + 29}" y2="{y1 + 90}"/>
-        <line x1="{cx1}" y1="{y1 + 104}" x2="{cx1 + 33}" y2="{y1 + 104}"/>
-        <line x1="{cx1}" y1="{y1 + 118}" x2="{cx1 + 37}" y2="{y1 + 118}"/>
-        <line x1="{cx1}" y1="{y1 + 132}" x2="{cx1 + 41}" y2="{y1 + 132}"/>
-      </g>
-      <!-- Point-cloud thermal canopy dots -->
-      <circle cx="{cx1 + 8}" cy="{y1 + 48}" r="2.6" fill="{t["terracotta"]}" class="pi-dot"/>
-      <circle cx="{cx1 + 17}" cy="{y1 + 68}" r="2.4" fill="{t["amber"]}"/>
-      <circle cx="{cx1 + 26}" cy="{y1 + 92}" r="2.8" fill="{t["terracotta"]}" class="pi-dot" style="animation-delay:0.9s"/>
-      <circle cx="{cx1 + 22}" cy="{y1 + 116}" r="2.3" fill="{t["emerald"]}"/>
-      <circle cx="{cx1 + 35}" cy="{y1 + 132}" r="2.5" fill="{t["slate_teal"]}"/>
-      <circle cx="{cx1 + 24}" cy="{y1 + 92}" r="20" fill="none" stroke="{t["terracotta"]}" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.48"/>
-      <circle cx="{cx1 + 24}" cy="{y1 + 92}" r="36" fill="none" stroke="{t["slate_teal"]}" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.36"/>
-    </g>
-
-    <!-- Animated scanning spectral plane dividing RGB & LiDAR -->
-    <g class="pi-scan">
-      <line x1="{cx1}" y1="{y1 + 16}" x2="{cx1}" y2="{y1 + h_art - 10}" stroke="{t["terracotta"]}" stroke-width="1.3" opacity="0.88"/>
-      <circle cx="{cx1}" cy="{y1 + 36}" r="3" fill="{t["terracotta"]}"/>
-    </g>
-    {at.text("RGB  /  LIDAR", x1 + 14, y1 + 24, "mono-500", 10.5, t["ink_muted"])}
-  </g>
-  <rect x="{x1}" y="{y1}" width="{w_p}" height="{h_art}" rx="14" fill="none" stroke="{t["art_border"]}" stroke-width="1"/>"""
-
-    # --- Artwork 2: Weather Synthesis (Sunlit Clear Horizon Split via Optical Prism into Rain) ---
-    x2, y2 = xs[1], 10.0
-    p2_rain = "\n".join(
-        f'      <line x1="{x2 + rx:.1f}" y1="{y2 + ry:.1f}" x2="{x2 + rx - 6.5:.1f}" y2="{y2 + ry + 20:.1f}" '
-        f'stroke="{t["rain"]}" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.52" class="p2-rn" style="animation-delay:{-rd:.2f}s"/>'
-        for rx, ry, rd in [(136, 12, 0.1), (162, 4, 0.7), (188, 18, 1.3), (214, 8, 0.4), (240, 16, 1.0), (150, 44, 1.6), (200, 38, 0.9), (228, 48, 1.4)]
-    )
-    art2 = f"""  <g clip-path="url(#pi-c2-{s})">
-    <!-- Left clear golden dawn / right moody rain sky -->
-    <rect x="{x2}" y="{y2}" width="{w_p}" height="{h_art}" fill="url(#pi-w-clear-{s})"/>
-    <polygon points="{x2 + 158},{y2} {x2 + w_p},{y2} {x2 + w_p},{y2 + h_art} {x2 + 100},{y2 + h_art}" fill="url(#pi-w-rain-{s})"/>
-
-    <!-- Warm sun on clear side -->
-    <circle cx="{x2 + 68}" cy="{y2 + 62}" r="24" fill="{t["sun_core"]}" opacity="{"0.24" if dark else "0.75"}"/>
-    <circle cx="{x2 + 68}" cy="{y2 + 62}" r="12" fill="{t["terracotta"] if not dark else t["amber"]}" opacity="0.82"/>
-
-    <!-- Minimal sculpted horizon hills -->
-    <path d="M{x2 - 6},{y2 + 124} Q{x2 + 68},{y2 + 96} {x2 + 148},{y2 + 120} T{x2 + w_p + 6},{y2 + 114} L{x2 + w_p + 6},{y2 + h_art + 4} L{x2 - 6},{y2 + h_art + 4} Z" fill="{t["mtn_1"]}" opacity="0.65"/>
-    <path d="M{x2 - 6},{y2 + 142} Q{x2 + 110},{y2 + 126} {x2 + w_p + 6},{y2 + 138} L{x2 + w_p + 6},{y2 + h_art + 4} L{x2 - 6},{y2 + h_art + 4} Z" fill="{t["mtn_2"]}" opacity="0.52"/>
-
-    <!-- Animated controlled rainfall & puddle ripples on right side -->
-    <g clip-path="url(#pi-w-mask-{s})">
-{p2_rain}
-      <ellipse cx="{x2 + 194}" cy="{y2 + 148}" rx="18" ry="4" fill="none" stroke="{t["slate_teal"]}" stroke-width="1" class="p2-rip"/>
-      <ellipse cx="{x2 + 156}" cy="{y2 + 156}" rx="14" ry="3.2" fill="none" stroke="{t["slate_teal"]}" stroke-width="0.9" class="p2-rip" style="animation-delay:-1.7s"/>
-    </g>
-
-    <!-- Diagonal luminous optical prism boundary -->
-    <line x1="{x2 + 158}" y1="{y2}" x2="{x2 + 100}" y2="{y2 + h_art}" stroke="{t["tag_bg"]}" stroke-width="2" opacity="0.82"/>
-    <circle cx="{x2 + 129}" cy="{y2 + 84}" r="11" fill="{t["tag_bg"]}" stroke="{t["slate_teal"]}" stroke-width="1.2"/>
-    <path d="M{x2 + 124.5},{y2 + 84} L{x2 + 133.5},{y2 + 84} M{x2 + 130.5},{y2 + 80.5} L{x2 + 134},{y2 + 84} L{x2 + 130.5},{y2 + 87.5}" fill="none" stroke="{t["slate_teal"]}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-    {at.text("CLEAR  →  RAIN", x2 + 14, y2 + 24, "mono-500", 10.5, t["ink_muted"])}
-  </g>
-  <rect x="{x2}" y="{y2}" width="{w_p}" height="{h_art}" rx="14" fill="none" stroke="{t["art_border"]}" stroke-width="1"/>"""
-
-    # --- Artwork 3: AI Agent Tooling (Kinetic Dual-Executor Signal Orbit) ---
-    x3, y3 = xs[2], 10.0
-    hcx, hcy = x3 + 78.0, y3 + 96.0
-    c_nx, c_ny = x3 + 206.0, y3 + 56.0
-    d_nx, d_ny = x3 + 206.0, y3 + 132.0
-    path_c = f"M{hcx + 16:.1f},{hcy - 5:.1f} Q{x3 + 142:.1f},{y3 + 54:.1f} {c_nx - 16:.1f},{c_ny:.1f}"
-    path_d = f"M{hcx + 16:.1f},{hcy + 5:.1f} Q{x3 + 142:.1f},{y3 + 136:.1f} {d_nx - 16:.1f},{d_ny:.1f}"
-    art3 = f"""  <g clip-path="url(#pi-c3-{s})">
-    <rect x="{x3}" y="{y3}" width="{w_p}" height="{h_art}" fill="{t["art_bg"]}"/>
-    <!-- Drafting concentric rings around Host hub -->
-    <circle cx="{hcx}" cy="{hcy}" r="42" fill="none" stroke="{t["rule_strong"]}" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.65"/>
-    <circle cx="{hcx}" cy="{hcy}" r="68" fill="none" stroke="{t["rule"]}" stroke-width="0.8" opacity="0.65"/>
-    <line x1="{hcx - 52}" y1="{hcy}" x2="{hcx + 52}" y2="{hcy}" stroke="{t["rule"]}" stroke-width="0.7" opacity="0.55"/>
-    <line x1="{hcx}" y1="{hcy - 52}" x2="{hcx}" y2="{hcy + 52}" stroke="{t["rule"]}" stroke-width="0.7" opacity="0.55"/>
-
-    <!-- Curved dispatch signal tracks -->
-    <path d="{path_c}" fill="none" stroke="{t["terracotta"]}" stroke-width="1.4" stroke-dasharray="4 4" class="ag-dash"/>
-    <path d="{path_d}" fill="none" stroke="{t["slate_teal"]}" stroke-width="1.4" stroke-dasharray="4 4" class="ag-dash"/>
-
-    <!-- Live traveling telemetry packets -->
-    <circle r="3.4" fill="{t["terracotta"]}" class="ag-pkt">
-      <animateMotion dur="2.6s" repeatCount="indefinite" path="{path_c}"/>
-    </circle>
-    <circle r="3.4" fill="{t["slate_teal"]}" class="ag-pkt">
-      <animateMotion dur="3.1s" begin="0.8s" repeatCount="indefinite" path="{path_d}"/>
-    </circle>
-
-    <!-- Host hub -->
-    <circle cx="{hcx}" cy="{hcy}" r="22" fill="none" stroke="{t["emerald"]}" stroke-width="1.1" class="ag-ring"/>
-    <circle cx="{hcx}" cy="{hcy}" r="18" fill="{t["tag_bg"]}" stroke="{t["emerald"]}" stroke-width="1.6"/>
-    <circle cx="{hcx}" cy="{hcy}" r="5.5" fill="{t["emerald"]}"/>
-    {at.text("HOST", hcx, hcy + 32, "mono-600", 10.0, t["emerald"], anchor="middle")}
-
-    <!-- Codex node -->
-    <rect x="{c_nx - 32}" y="{c_ny - 16}" width="64" height="32" rx="9" fill="{t["tag_bg"]}" stroke="{t["terracotta"]}" stroke-width="1.3"/>
-    <circle cx="{c_nx - 20}" cy="{c_ny}" r="3" fill="{t["terracotta"]}"/>
-    {at.text("Codex", c_nx + 5, c_ny + 3.8, "mono-600", 10.6, t["ink"], anchor="middle")}
-
-    <!-- DSH node -->
-    <rect x="{d_nx - 32}" y="{d_ny - 16}" width="64" height="32" rx="9" fill="{t["tag_bg"]}" stroke="{t["slate_teal"]}" stroke-width="1.3"/>
-    <circle cx="{d_nx - 17}" cy="{d_ny}" r="3" fill="{t["slate_teal"]}"/>
-    {at.text("DSH", d_nx + 5, d_ny + 3.8, "mono-600", 10.6, t["ink"], anchor="middle")}
-
-    {at.text("MCP  ·  DUAL LOOP", x3 + 14, y3 + 24, "mono-500", 10.5, t["ink_muted"])}
-  </g>
-  <rect x="{x3}" y="{y3}" width="{w_p}" height="{h_art}" rx="14" fill="none" stroke="{t["art_border"]}" stroke-width="1"/>"""
-
-    # Large, clean, open-canvas captions beneath each of the 3 artworks
-    titles_svg = [
-        at.text("Forest Multimodal", xs[0] + 2, 206, "sans-600", 18.0, t["ink"], tracking=-0.02),
-        at.text("森林多模态数据感知与融合", xs[0] + 2, 229, "sans-400", 13.8, t["ink_muted"]),
-
-        at.text("Weather Synthesis", xs[1] + 2, 206, "sans-600", 18.0, t["ink"], tracking=-0.02),
-        at.text("可控降雨与大气图像生成", xs[1] + 2, 229, "sans-400", 13.8, t["ink_muted"]),
-
-        at.text("AI Agent Tooling", xs[2] + 2, 206, "sans-600", 18.0, t["ink"], tracking=-0.02),
-        at.text("多智能体编排与开发工具", xs[2] + 2, 229, "sans-400", 13.8, t["ink_muted"]),
-    ]
-
-    # Live Language Spectrum bar + large readable breakdown + toolkit line (y=254..340)
-    total_bytes = int(data["languages"]["total_bytes"])
-    raw_items = data["languages"]["items"]
-    if total_bytes > 0 and raw_items:
-        if len(raw_items) <= 5:
-            langs = [(it["name"], it["bytes"] * 100.0 / total_bytes) for it in raw_items]
-        else:
-            langs = [(it["name"], it["bytes"] * 100.0 / total_bytes) for it in raw_items[:4]]
-            rest = sum(it["bytes"] for it in raw_items[4:])
-            langs.append(("Other", rest * 100.0 / total_bytes))
-    else:
-        langs = [("Python", 100.0)]
-
-    bx, by, bw, bh = 4.0, 272.0, 832.0, 9.5
-    seg_gap = 2.5
-    usable = bw - seg_gap * max(0, len(langs) - 1)
-    cx = bx
-    segs = []
-    for i, (lname, pct) in enumerate(langs):
-        col = t["langs"].get(lname, t["langs"]["Other"])
-        sw = (bx + bw - cx) if i == len(langs) - 1 else max(6.0, usable * pct / 100.0)
-        segs.append(f'    <rect x="{cx:.2f}" y="{by:.1f}" width="{sw:.2f}" height="{bh:.1f}" fill="{col}"/>')
-        cx += sw + seg_gap
-
-    leg_dots = []
-    lx = 6.0
-    for lname, pct in langs[:5]:
-        col = t["langs"].get(lname, t["langs"]["Other"])
-        leg_dots.append(f'  <circle cx="{lx + 4:.1f}" cy="300.5" r="3.8" fill="{col}"/>')
-        titles_svg.append(
-            at.rich_text(
-                [
-                    (f"{lname} ", "sans-600", 13.0, -0.01, t["ink"]),
-                    (f"{pct:.1f}%", "mono-400", 11.8, 0.0, t["ink_muted"]),
-                ],
-                x=lx + 13.0, y=305, default_fill=t["ink"],
-            )
-        )
-        lx += at.measure(f"{lname} {pct:.1f}%", "sans-600", 13.0) + 34.0
-
-    titles_svg.append(at.text(f"{fmt_bytes(total_bytes)} code", 836, 305, "mono-400", 11.8, t["ink_faint"], anchor="end"))
-    titles_svg.append(
-        at.rich_text(
-            [
-                ("Toolkit  ", "serif-it", 13.8, 0.0, t["ink_muted"]),
-                ("MCP Apps · Codex CLI · DeepSeek Harness · Node.js · CUDA · GitHub Actions", "mono-400", 11.8, 0.0, t["ink_body"]),
-            ],
-            x=6, y=334, default_fill=t["ink_body"],
-        )
-    )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="346" viewBox="0 0 840 346" role="img" aria-label="Three core focus pillars (Forest Multimodal, Weather Synthesis, AI Agent Tooling) and live code language spectrum">
-  <title>Core Pillars &amp; Language Spectrum</title>
-  <defs>
-    <clipPath id="pi-c1-{s}"><rect x="{xs[0]}" y="10" width="{w_p}" height="{h_art}" rx="14"/></clipPath>
-    <clipPath id="pi-c2-{s}"><rect x="{xs[1]}" y="10" width="{w_p}" height="{h_art}" rx="14"/></clipPath>
-    <clipPath id="pi-c3-{s}"><rect x="{xs[2]}" y="10" width="{w_p}" height="{h_art}" rx="14"/></clipPath>
-    <clipPath id="pi-left-{s}"><rect x="{xs[0]}" y="10" width="{w_p * 0.5}" height="{h_art}"/></clipPath>
-    <clipPath id="pi-right-{s}"><rect x="{xs[0] + w_p * 0.5}" y="10" width="{w_p * 0.5}" height="{h_art}"/></clipPath>
-    <clipPath id="pi-w-mask-{s}"><polygon points="{xs[1] + 158},10 {xs[1] + w_p},10 {xs[1] + w_p},{10 + h_art} {xs[1] + 100},{10 + h_art}"/></clipPath>
-    <clipPath id="pi-bar-{s}"><rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="4.75"/></clipPath>
-    <linearGradient id="pi-w-clear-{s}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{t["sky_2"] if not dark else "#1C2922"}"/>
-      <stop offset="100%" stop-color="{t["art_bg"]}"/>
-    </linearGradient>
-    <linearGradient id="pi-w-rain-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{t["sky_0"]}"/>
-      <stop offset="100%" stop-color="{t["lake_0"]}"/>
-    </linearGradient>
-    <linearGradient id="pi-sheen-{s}" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-{at.defs_xml()}
-    <style>
-      @keyframes piOsc {{ 0%, 100% {{ transform: translateX(0px); }} 50% {{ transform: translateX(0px); opacity: 0.72; }} }}
-      @keyframes p2Rain {{ 0% {{ transform: translate(0px, -16px); opacity: 0; }} 15% {{ opacity: 1; }} 85% {{ opacity: 1; }} 100% {{ transform: translate(-42px, 140px); opacity: 0; }} }}
-      @keyframes p2Rip {{ 0% {{ transform: scale(0.25); opacity: 0; }} 20% {{ opacity: 0.75; }} 100% {{ transform: scale(1.65); opacity: 0; }} }}
-      @keyframes agDash {{ from {{ stroke-dashoffset: 16; }} to {{ stroke-dashoffset: 0; }} }}
-      @keyframes agRing {{ 0%, 100% {{ transform: scale(1); opacity: 0.7; }} 50% {{ transform: scale(1.45); opacity: 0; }} }}
-      @keyframes barS {{ 0% {{ transform: translateX(-110px); opacity: 0; }} 12% {{ opacity: 1; }} 45% {{ transform: translateX(880px); opacity: 0; }} 100% {{ transform: translateX(880px); opacity: 0; }} }}
-      @keyframes piDot {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
-      .pi-scan {{ animation: piOsc 3.4s ease-in-out infinite; }}
-      .pi-dot {{ animation: piDot 2.6s ease-in-out infinite; }}
-      .p2-rn {{ animation: p2Rain 1.85s linear infinite; }}
-      .p2-rip {{ transform-box: fill-box; transform-origin: center; animation: p2Rip 3.4s ease-out infinite; }}
-      .ag-dash {{ animation: agDash 1.4s linear infinite; }}
-      .ag-ring {{ transform-box: fill-box; transform-origin: center; animation: agRing 2.8s ease-out infinite; }}
-      .pi-sh {{ animation: barS 9s ease-in-out infinite; }}
-      @media (prefers-reduced-motion: reduce) {{
-        .pi-scan, .p2-rn, .p2-rip, .ag-dash, .ag-ring, .pi-sh {{ animation: none !important; }}
-        .ag-pkt {{ display: none; }}
-      }}
-    </style>
-  </defs>
-
-{art1}
-{art2}
-{art3}
-
-  <line x1="4" y1="254" x2="836" y2="254" stroke="{t["rule"]}" stroke-width="0.9"/>
-
-  <g clip-path="url(#pi-bar-{s})">
-{chr(10).join(segs)}
-    <rect x="{bx:.1f}" y="{by:.1f}" width="110" height="{bh:.1f}" fill="url(#pi-sheen-{s})" class="pi-sh"/>
-  </g>
-{chr(10).join(leg_dots)}
-
-  {chr(10).join("  " + e for e in titles_svg)}
-</svg>
-"""
-
-
-# ---------------------------------------------------------------------------
-# Spread 3: Flagship Visual-First Product Stage (840 x 408)
+# Spread 2: Focused Flagship Showcase — antigravity-codex-monitor (840 x 366)
 # ---------------------------------------------------------------------------
 
 def render_flagship(data: dict[str, Any], mode: str) -> str:
@@ -1502,95 +1190,80 @@ def render_flagship(data: dict[str, Any], mode: str) -> str:
     forks = fmt_int(fg["forks"])
     rels = fmt_int(fg["releases"]) if fg["releases"] else "-"
 
-    # Subtle paper topographic motif in bottom-left
-    waves = []
-    for i in range(4):
-        pts = [(x, 314 + i * 24 + math.sin(x * 0.015 + i * 0.7) * 9) for x in range(0, 420, 42)]
-        waves.append(f'    <path d="{smooth_path(pts, False)}" fill="none" stroke="{t["contour"]}" stroke-width="0.85" opacity="{0.07 - i * 0.013:.3f}"/>')
+    # Subtle Xuan paper distant ink mountain wash in lower-left corner
+    bg_ink = (
+        f'    <path d="M0,336 Q110,276 238,314 T440,308 L440,368 L0,368 Z" fill="{t["mtn_0"]}" opacity="{"0.10" if dark else "0.14"}"/>'
+    )
+
+    seal_main = vermilion_seal(at, 32, 22, 24, ["主"], t["seal"], t["seal_text"])
 
     els = [
+        at.text("代表作品", 64, 39.5, "cjk-serif-600", 15.0, t["ink_mid"], tracking=0.08),
         at.rich_text(
             [
-                ("Featured Open Source", "serif-it", 15.5, 0.0, t["terracotta"]),
-                ("  ·  代表作品", "sans-500", 13.2, 0.0, t["ink_muted"]),
+                (tag, "mono-600", 12.2, 0.02, t["seal"]),
+                (f"  ·  {lic}  ·  {rels} releases", "mono-400", 11.8, 0.02, t["ink_soft"]),
             ],
-            x=34, y=38, default_fill=t["terracotta"],
+            x=808, y=39, default_fill=t["ink_soft"], anchor="end",
         ),
-        at.rich_text(
-            [
-                (tag, "mono-600", 12.2, 0.02, t["terracotta"]),
-                (f"   /   {lic}   /   {rels} releases", "mono-400", 11.8, 0.02, t["ink_muted"]),
-            ],
-            x=806, y=38, default_fill=t["ink_muted"], anchor="end",
-        ),
-        # Large confident stacked title (zero squeezing!)
-        at.text("antigravity-", 34, 108, "sans-600", 33.0, t["ink"], tracking=-0.03),
-        at.text("codex-monitor", 34, 144, "sans-600", 33.0, t["ink"], tracking=-0.03),
-        # Concise, generous large Chinese pitch (14.5px!)
-        at.text("Antigravity 原生 MCP App 右侧栏，", 34, 184, "sans-400", 14.5, t["ink_body"]),
-        at.text("实时派单、盯盘与插队纠偏", 34, 208, "sans-400", 14.5, t["ink_body"]),
-        at.text("Codex CLI 与 DeepSeek Harness。", 34, 232, "sans-400", 14.5, t["ink_body"]),
-        at.text("0.8s 只读同步 · 零 CDP 注入", 34, 266, "mono-400", 12.2, t["emerald"]),
+        # Giant clean title
+        at.text("antigravity-", 32, 108, "sans-600", 33.0, t["ink"], tracking=-0.03),
+        at.text("codex-monitor", 32, 144, "sans-600", 33.0, t["ink"], tracking=-0.03),
+        # Ultra-concise 2-line pitch only (zero filler!)
+        at.text("Antigravity 原生 MCP App 监控面板，", 32, 188, "cjk-serif-400", 15.2, t["ink_deep"]),
+        at.text("Codex / DSH 并发派单、盯盘与插队。", 32, 214, "cjk-serif-400", 15.2, t["ink_deep"]),
     ]
 
-    # Oversized bare stat numerals (32px + 12px labels)
-    stats = [(stars, "stars", 34), (forks, "forks", 136), (rels, "releases", 224)]
-    for val, lbl, sx in stats:
-        els.append(at.text(val, sx, 344, "sans-600", 33.0, t["ink"], tracking=-0.03))
-        els.append(at.text(lbl, sx, 366, "mono-400", 11.8, t["ink_muted"]))
-    for dx in (110, 198):
-        els.append(at.text("/", dx, 340, "serif-it", 24.0, t["ink_faint"] if dark else t["rule_strong"]))
+    # 3 big clean ink numerals
+    for val, lbl, sx in [(stars, "Stars", 32), (forks, "Forks", 136), (rels, "Releases", 226)]:
+        els.append(at.text(val, sx, 304, "sans-600", 35.0, t["ink"], tracking=-0.03))
+        els.append(at.text(lbl, sx, 326, "mono-400", 11.8, t["ink_soft"]))
+    for dx in (110, 200):
+        els.append(at.text("/", dx, 300, "serif-it", 24.0, t["rule_strong"]))
 
-    # HUGE Dual-Executor Overlapping Product Stage (right 440px!)
-    # Back pane: Cool Dark Slate DSH (clear top zone!)
-    bx, by, bw, bh = 446.0, 68.0, 360.0, 202.0
+    # Ink-harmonized overlapping dual-executor monitor showcase
+    bx, by, bw, bh = 448.0, 66.0, 358.0, 192.0
     back_txt = [
         at.text("DSH · DeepSeek Harness", bx + 18, by + 23, "mono-500", 11.0, t["fx_back_ink"]),
         at.text("event-driven", bx + bw - 18, by + 23, "mono-400", 10.0, t["fx_back_accent"], anchor="end"),
-        at.text("provider/model  ·  subagents on", bx + 18, by + 51, "mono-400", 10.0, t["fx_back_muted"]),
+        at.text("provider/model · subagents", bx + 18, by + 50, "mono-400", 10.0, t["fx_back_muted"]),
     ]
 
-    # Front pane: Warm Codex monitor.app (big crisp readable 11-12px UI!)
-    fx, fy, fw, fh = 378.0, 148.0, 404.0, 234.0
-    steer_str = "Steer mid-turn instruction"
-    cur_x = fx + 24.0 + at.measure(steer_str, "mono-400", 10.8) + 4.0
+    fx, fy, fw, fh = 380.0, 140.0, 400.0, 204.0
+    steer_str = "Steer mid-turn..."
+    cur_x = fx + 24.0 + at.measure(steer_str, "mono-400", 11.0) + 4.0
     front_txt = [
-        at.text("monitor.app", fx + 52, fy + 24, "mono-500", 11.2, t["ink_body"]),
-        at.text(tag, fx + 142, fy + 24, "mono-400", 10.2, t["ink_faint"]),
-        at.text("Codex", fx + fw - 84, fy + 23.5, "mono-600", 10.2, t["terracotta"], anchor="middle"),
-        at.text("DSH", fx + fw - 32, fy + 23.5, "mono-500", 10.2, t["slate_teal"], anchor="middle"),
+        at.text("monitor.app", fx + 50, fy + 24, "mono-500", 11.2, t["ink_deep"]),
+        at.text(tag, fx + 138, fy + 24, "mono-400", 10.2, t["ink_soft"]),
+        at.text("Codex", fx + fw - 82, fy + 23.5, "mono-600", 10.2, t["seal"], anchor="middle"),
+        at.text("DSH", fx + fw - 30, fy + 23.5, "mono-500", 10.2, t["mineral"], anchor="middle"),
 
-        at.text("dispatch-042", fx + 26, fy + 82, "mono-600", 11.4, t["ink"]),
-        at.text("write · high", fx + 132, fy + 82, "mono-400", 10.0, t["ink_muted"]),
-        at.text("RUNNING", fx + fw - 20, fy + 81.5, "mono-600", 9.8, t["emerald"], anchor="end", tracking=0.05),
+        at.text("dispatch-042", fx + 26, fy + 80, "mono-600", 11.4, t["ink"]),
+        at.text("RUNNING", fx + fw - 20, fy + 79.5, "mono-600", 10.0, t["bamboo"], anchor="end", tracking=0.05),
 
-        at.text("$  pytest tests/test_dispatch.py", fx + 26, fy + 114, "mono-400", 10.5, t["ink_body"]),
-        at.text("PASS", fx + fw - 40, fy + 113.5, "mono-600", 9.2, t["emerald"], anchor="middle"),
+        at.text("$  pytest tests/test_dispatch.py", fx + 26, fy + 111, "mono-400", 10.6, t["ink_deep"]),
+        at.text("PASS", fx + fw - 40, fy + 110.5, "mono-600", 9.4, t["bamboo"], anchor="middle"),
 
-        at.text("~  plugin/mcp_server.py", fx + 26, fy + 138, "mono-400", 10.5, t["ink_body"]),
-        at.text("+48", fx + fw - 74, fy + 137.5, "mono-500", 9.2, t["emerald"], anchor="middle"),
-        at.text("-12", fx + fw - 36, fy + 137.5, "mono-500", 9.2, t["terracotta"], anchor="middle"),
+        at.text("~  plugin/mcp_server.py", fx + 26, fy + 135, "mono-400", 10.6, t["ink_deep"]),
+        at.text("+48", fx + fw - 74, fy + 134.5, "mono-500", 9.4, t["bamboo"], anchor="middle"),
+        at.text("-12", fx + fw - 36, fy + 134.5, "mono-500", 9.4, t["seal"], anchor="middle"),
 
-        at.text("~  ui-src/monitor_pane.ts", fx + 26, fy + 162, "mono-400", 10.5, t["ink_body"], cls="fg-pulse"),
-        at.text("+21", fx + fw - 74, fy + 161.5, "mono-500", 9.2, t["emerald"], anchor="middle", cls="fg-pulse"),
-        at.text("-4", fx + fw - 36, fy + 161.5, "mono-500", 9.2, t["terracotta"], anchor="middle", cls="fg-pulse"),
-
-        at.text(steer_str, fx + 24, fy + 206, "mono-400", 10.8, t["ink_muted"]),
-        at.text("OPEN ↗", fx + fw - 44, fy + 205.5, "mono-600", 9.4, "#FFFFFF", anchor="middle"),
+        at.text(steer_str, fx + 24, fy + 178, "mono-400", 11.0, t["ink_soft"]),
+        at.text("OPEN ↗", fx + fw - 44, fy + 177.5, "mono-600", 9.5, t["seal_text"], anchor="middle"),
     ]
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="408" viewBox="0 0 840 408" role="img" aria-label="Featured open-source project: antigravity-codex-monitor ({esc(tag)}, {stars} stars, {forks} forks, {rels} releases)">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="366" viewBox="0 0 840 366" role="img" aria-label="Featured open-source project: antigravity-codex-monitor ({esc(tag)}, {stars} stars, {forks} forks, {rels} releases)">
   <title>antigravity-codex-monitor</title>
   <defs>
-    <clipPath id="fg-sh-{s}"><rect x="4" y="2" width="832" height="404" rx="16"/></clipPath>
-    <clipPath id="fg-bar-{s}"><rect x="{fx + 16:.1f}" y="{fy + 50:.1f}" width="{fw - 32:.1f}" height="6" rx="3"/></clipPath>
+    <clipPath id="fg-sh-{s}"><rect x="4" y="2" width="832" height="362" rx="12"/></clipPath>
+    <clipPath id="fg-bar-{s}"><rect x="{fx + 16:.1f}" y="{fy + 49:.1f}" width="{fw - 32:.1f}" height="5.5" rx="2.75"/></clipPath>
     <linearGradient id="fg-pc-{s}" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{t["terracotta"]}"/>
-      <stop offset="100%" stop-color="{t["amber"]}"/>
+      <stop offset="0%" stop-color="{t["seal"]}"/>
+      <stop offset="100%" stop-color="{t["ochre"]}"/>
     </linearGradient>
     <linearGradient id="fg-gl-{s}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.60"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
 {at.defs_xml()}
@@ -1598,289 +1271,215 @@ def render_flagship(data: dict[str, Any], mode: str) -> str:
       @keyframes fgSw {{ 0% {{ transform: translateX(-100px); }} 100% {{ transform: translateX(390px); }} }}
       @keyframes fgCur {{ 0%, 49% {{ opacity: 0.92; }} 50%, 100% {{ opacity: 0; }} }}
       @keyframes fgDot {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.28; }} }}
-      @keyframes fgEq {{ 0%, 100% {{ transform: scaleY(0.30); }} 50% {{ transform: scaleY(1); }} }}
-      @keyframes fgRow {{ 0%, 100% {{ opacity: 0.65; }} 50% {{ opacity: 1; }} }}
-      .fg-sweep {{ animation: fgSw 3.1s ease-in-out infinite; }}
+      @keyframes fgEq {{ 0%, 100% {{ transform: scaleY(0.32); }} 50% {{ transform: scaleY(1); }} }}
+      .fg-sweep {{ animation: fgSw 3.2s ease-in-out infinite; }}
       .fg-cur {{ animation: fgCur 1.1s steps(1) infinite; }}
       .fg-dot {{ animation: fgDot 1.9s ease-in-out infinite; }}
-      .fg-eq {{ transform-box: fill-box; transform-origin: bottom; animation: fgEq 1.35s ease-in-out infinite; }}
-      .fg-pulse {{ animation: fgRow 3.2s ease-in-out infinite; }}
+      .fg-eq {{ transform-box: fill-box; transform-origin: bottom; animation: fgEq 1.4s ease-in-out infinite; }}
       @media (prefers-reduced-motion: reduce) {{
-        .fg-sweep, .fg-cur, .fg-dot, .fg-eq, .fg-pulse {{ animation: none !important; }}
+        .fg-sweep, .fg-cur, .fg-dot, .fg-eq {{ animation: none !important; }}
       }}
     </style>
   </defs>
 
   <g clip-path="url(#fg-sh-{s})">
-    <rect x="4" y="2" width="832" height="404" fill="{t["sheet"]}"/>
-{chr(10).join(waves)}
+    <rect x="4" y="2" width="832" height="362" fill="{t["paper"]}"/>
+{bg_ink}
+    <line x1="32" y1="54" x2="808" y2="54" stroke="{t["paper_border"]}" stroke-width="0.9"/>
+    <line x1="32" y1="254" x2="342" y2="254" stroke="{t["paper_border"]}" stroke-width="0.9"/>
 
-    <line x1="34" y1="54" x2="806" y2="54" stroke="{t["sheet_border"]}" stroke-width="0.9"/>
-    <line x1="34" y1="296" x2="342" y2="296" stroke="{t["sheet_border"]}" stroke-width="0.9"/>
-
-    <!-- Back overlapping dark slate DSH pane -->
+    <!-- Back dark-ink DSH pane -->
     <g>
-      <rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="12" fill="{t["fx_back_bg"]}" stroke="{t["fx_back_line"]}" stroke-width="1"/>
+      <rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="10" fill="{t["fx_back_bg"]}" stroke="{t["fx_back_line"]}" stroke-width="1"/>
       <line x1="{bx:.1f}" y1="{by + 34:.1f}" x2="{bx + bw:.1f}" y2="{by + 34:.1f}" stroke="{t["fx_back_line"]}" stroke-width="0.9"/>
-      <rect x="{bx + 18:.1f}" y="{by + 62:.1f}" width="214" height="4.5" rx="2.25" fill="#233740"/>
-      <rect x="{bx + 18:.1f}" y="{by + 62:.1f}" width="148" height="4.5" rx="2.25" fill="{t["fx_back_accent"]}"/>
-      <g fill="{t["fx_back_accent"]}" opacity="0.88">
-        <rect x="{bx + bw - 50:.1f}" y="{by + 48:.1f}" width="3" height="16" rx="1.2" class="fg-eq" style="animation-delay:0.0s"/>
-        <rect x="{bx + bw - 43:.1f}" y="{by + 48:.1f}" width="3" height="16" rx="1.2" class="fg-eq" style="animation-delay:0.22s"/>
-        <rect x="{bx + bw - 36:.1f}" y="{by + 48:.1f}" width="3" height="16" rx="1.2" class="fg-eq" style="animation-delay:0.46s"/>
-        <rect x="{bx + bw - 29:.1f}" y="{by + 48:.1f}" width="3" height="16" rx="1.2" class="fg-eq" style="animation-delay:0.14s"/>
-        <rect x="{bx + bw - 22:.1f}" y="{by + 48:.1f}" width="3" height="16" rx="1.2" class="fg-eq" style="animation-delay:0.36s"/>
+      <rect x="{bx + 18:.1f}" y="{by + 61:.1f}" width="212" height="4" rx="2" fill="#253538"/>
+      <rect x="{bx + 18:.1f}" y="{by + 61:.1f}" width="146" height="4" rx="2" fill="{t["fx_back_accent"]}"/>
+      <g fill="{t["fx_back_accent"]}" opacity="0.86">
+        <rect x="{bx + bw - 48:.1f}" y="{by + 47:.1f}" width="2.8" height="15" rx="1" class="fg-eq" style="animation-delay:0.0s"/>
+        <rect x="{bx + bw - 41:.1f}" y="{by + 47:.1f}" width="2.8" height="15" rx="1" class="fg-eq" style="animation-delay:0.22s"/>
+        <rect x="{bx + bw - 34:.1f}" y="{by + 47:.1f}" width="2.8" height="15" rx="1" class="fg-eq" style="animation-delay:0.46s"/>
+        <rect x="{bx + bw - 27:.1f}" y="{by + 47:.1f}" width="2.8" height="15" rx="1" class="fg-eq" style="animation-delay:0.14s"/>
+        <rect x="{bx + bw - 20:.1f}" y="{by + 47:.1f}" width="2.8" height="15" rx="1" class="fg-eq" style="animation-delay:0.36s"/>
       </g>
       {"".join(back_txt)}
     </g>
 
-    <!-- Soft layered shadow beneath front Codex pane -->
-    <rect x="{fx + 7:.1f}" y="{fy + 9:.1f}" width="{fw:.1f}" height="{fh:.1f}" rx="12" fill="{t["fx_shadow"]}" opacity="{"0.38" if dark else "0.09"}"/>
-    <rect x="{fx + 2:.1f}" y="{fy + 3:.1f}" width="{fw:.1f}" height="{fh:.1f}" rx="12" fill="{t["fx_shadow"]}" opacity="{"0.24" if dark else "0.05"}"/>
+    <!-- Soft shadow -->
+    <rect x="{fx + 6:.1f}" y="{fy + 8:.1f}" width="{fw:.1f}" height="{fh:.1f}" rx="10" fill="{t["fx_shadow"]}" opacity="{"0.38" if dark else "0.08"}"/>
 
-    <!-- Front active warm Codex monitor.app pane -->
+    <!-- Front Xuan-paper Codex monitor.app pane -->
     <g>
-      <rect x="{fx:.1f}" y="{fy:.1f}" width="{fw:.1f}" height="{fh:.1f}" rx="12" fill="{t["fx_front_bg"]}" stroke="{t["fx_front_line"]}" stroke-width="1"/>
-      <path d="M{fx:.1f},{fy + 12:.1f} Q{fx:.1f},{fy:.1f} {fx + 12:.1f},{fy:.1f} L{fx + fw - 12:.1f},{fy:.1f} Q{fx + fw:.1f},{fy:.1f} {fx + fw:.1f},{fy + 12:.1f} L{fx + fw:.1f},{fy + 38:.1f} L{fx:.1f},{fy + 38:.1f} Z" fill="{t["fx_front_bar"]}"/>
+      <rect x="{fx:.1f}" y="{fy:.1f}" width="{fw:.1f}" height="{fh:.1f}" rx="10" fill="{t["fx_front_bg"]}" stroke="{t["fx_front_line"]}" stroke-width="1"/>
+      <path d="M{fx:.1f},{fy + 10:.1f} Q{fx:.1f},{fy:.1f} {fx + 10:.1f},{fy:.1f} L{fx + fw - 10:.1f},{fy:.1f} Q{fx + fw:.1f},{fy:.1f} {fx + fw:.1f},{fy + 10:.1f} L{fx + fw:.1f},{fy + 38:.1f} L{fx:.1f},{fy + 38:.1f} Z" fill="{t["fx_front_bar"]}"/>
       <line x1="{fx:.1f}" y1="{fy + 38:.1f}" x2="{fx + fw:.1f}" y2="{fy + 38:.1f}" stroke="{t["fx_front_line"]}" stroke-width="0.9"/>
-      <circle cx="{fx + 16:.1f}" cy="{fy + 19:.1f}" r="3.4" fill="{t["terracotta"]}" opacity="0.84"/>
-      <circle cx="{fx + 28:.1f}" cy="{fy + 19:.1f}" r="3.4" fill="{t["amber"]}" opacity="0.84"/>
-      <circle cx="{fx + 40:.1f}" cy="{fy + 19:.1f}" r="3.4" fill="{t["emerald"]}" opacity="0.84"/>
+      <circle cx="{fx + 16:.1f}" cy="{fy + 19:.1f}" r="3.2" fill="{t["seal"]}" opacity="0.82"/>
+      <circle cx="{fx + 27:.1f}" cy="{fy + 19:.1f}" r="3.2" fill="{t["ochre"]}" opacity="0.82"/>
+      <circle cx="{fx + 38:.1f}" cy="{fy + 19:.1f}" r="3.2" fill="{t["bamboo"]}" opacity="0.82"/>
 
-      <rect x="{fx + fw - 112:.1f}" y="{fy + 9:.1f}" width="56" height="20" rx="5" fill="{t["terracotta_soft"]}"/>
-      <rect x="{fx + fw - 51:.1f}" y="{fy + 9:.1f}" width="38" height="20" rx="5" fill="{t["slate_teal_soft"]}"/>
+      <rect x="{fx + fw - 110:.1f}" y="{fy + 9:.1f}" width="56" height="20" rx="4" fill="{t["seal_soft"]}"/>
+      <rect x="{fx + fw - 49:.1f}" y="{fy + 9:.1f}" width="38" height="20" rx="4" fill="{t["mineral_soft"]}"/>
 
-      <!-- Sweeping terracotta-amber sticky progress bar -->
-      <rect x="{fx + 16:.1f}" y="{fy + 50:.1f}" width="{fw - 32:.1f}" height="6" rx="3" fill="{t["sheet_alt"]}"/>
+      <!-- Cinnabar-ochre sweeping progress bar -->
+      <rect x="{fx + 16:.1f}" y="{fy + 49:.1f}" width="{fw - 32:.1f}" height="5.5" rx="2.75" fill="{t["paper_alt"]}"/>
       <g clip-path="url(#fg-bar-{s})">
-        <rect x="{fx + 16:.1f}" y="{fy + 50:.1f}" width="276" height="6" rx="3" fill="url(#fg-pc-{s})"/>
-        <rect x="{fx + 16:.1f}" y="{fy + 50:.1f}" width="92" height="6" fill="url(#fg-gl-{s})" class="fg-sweep"/>
+        <rect x="{fx + 16:.1f}" y="{fy + 49:.1f}" width="272" height="5.5" rx="2.75" fill="url(#fg-pc-{s})"/>
+        <rect x="{fx + 16:.1f}" y="{fy + 49:.1f}" width="92" height="5.5" fill="url(#fg-gl-{s})" class="fg-sweep"/>
       </g>
 
-      <!-- Live dispatch card -->
-      <line x1="{fx + 16:.1f}" y1="{fy + 68:.1f}" x2="{fx + 16:.1f}" y2="{fy + 170:.1f}" stroke="{t["terracotta"]}" stroke-width="2.8" stroke-linecap="round"/>
-      <circle cx="{fx + fw - 78:.1f}" cy="{fy + 78:.1f}" r="2.8" fill="{t["emerald"]}" class="fg-dot"/>
-      <line x1="{fx + 26:.1f}" y1="{fy + 94:.1f}" x2="{fx + fw - 16:.1f}" y2="{fy + 94:.1f}" stroke="{t["fx_front_line"]}" stroke-width="0.85"/>
+      <line x1="{fx + 16:.1f}" y1="{fy + 66:.1f}" x2="{fx + 16:.1f}" y2="{fy + 144:.1f}" stroke="{t["seal"]}" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="{fx + fw - 79:.1f}" cy="{fy + 76:.1f}" r="2.7" fill="{t["bamboo"]}" class="fg-dot"/>
+      <line x1="{fx + 26:.1f}" y1="{fy + 92:.1f}" x2="{fx + fw - 16:.1f}" y2="{fy + 92:.1f}" stroke="{t["fx_front_line"]}" stroke-width="0.85"/>
 
-      <rect x="{fx + fw - 62:.1f}" y="{fy + 102:.1f}" width="44" height="16" rx="4" fill="{t["fx_add_bg"]}"/>
-      <rect x="{fx + fw - 92:.1f}" y="{fy + 126:.1f}" width="35" height="16" rx="4" fill="{t["fx_add_bg"]}"/>
-      <rect x="{fx + fw - 52:.1f}" y="{fy + 126:.1f}" width="34" height="16" rx="4" fill="{t["fx_del_bg"]}"/>
-      <rect x="{fx + fw - 92:.1f}" y="{fy + 150:.1f}" width="35" height="16" rx="4" fill="{t["fx_add_bg"]}" class="fg-pulse"/>
-      <rect x="{fx + fw - 52:.1f}" y="{fy + 150:.1f}" width="34" height="16" rx="4" fill="{t["fx_del_bg"]}" class="fg-pulse"/>
+      <rect x="{fx + fw - 62:.1f}" y="{fy + 99:.1f}" width="44" height="16" rx="3.5" fill="{t["bamboo_soft"]}"/>
+      <rect x="{fx + fw - 92:.1f}" y="{fy + 123:.1f}" width="35" height="16" rx="3.5" fill="{t["bamboo_soft"]}"/>
+      <rect x="{fx + fw - 52:.1f}" y="{fy + 123:.1f}" width="34" height="16" rx="3.5" fill="{t["seal_soft"]}"/>
 
       <!-- Steer composer -->
-      <rect x="{fx + 16:.1f}" y="{fy + 186:.1f}" width="{fw - 32:.1f}" height="32" rx="7" fill="{t["fx_front_inset"]}" stroke="{t["fx_front_line"]}" stroke-width="0.9"/>
-      <rect x="{cur_x:.1f}" y="{fy + 195:.1f}" width="1.5" height="14" fill="{t["terracotta"]}" class="fg-cur"/>
-      <rect x="{fx + fw - 72:.1f}" y="{fy + 190.5:.1f}" width="56" height="23" rx="5" fill="{t["terracotta"]}"/>
+      <rect x="{fx + 16:.1f}" y="{fy + 158:.1f}" width="{fw - 32:.1f}" height="32" rx="6" fill="{t["fx_front_inset"]}" stroke="{t["fx_front_line"]}" stroke-width="0.9"/>
+      <rect x="{cur_x:.1f}" y="{fy + 167:.1f}" width="1.5" height="14" fill="{t["seal"]}" class="fg-cur"/>
+      <rect x="{fx + fw - 72:.1f}" y="{fy + 162.5:.1f}" width="56" height="23" rx="4" fill="{t["seal"]}"/>
 
       {"".join(front_txt)}
     </g>
 
+{seal_main}
     {chr(10).join("    " + e for e in els)}
   </g>
-  <rect x="4" y="2" width="832" height="404" rx="16" fill="none" stroke="{t["sheet_border"]}" stroke-width="1"/>
+  <rect x="4" y="2" width="832" height="362" rx="12" fill="none" stroke="{t["paper_border"]}" stroke-width="1"/>
 </svg>
 """
 
 
 # ---------------------------------------------------------------------------
-# Spread 4: Twin Visual Cards for Companion Works — ONLY dsh-tray & HRIG
-# (840 x 204, IntrinsicWeather removed)
+# Spread 3: Ultra-Clean 2-Line Ink Footnote — dsh-tray & HRIG (840 x 106)
 # ---------------------------------------------------------------------------
 
 def render_works(data: dict[str, Any], mode: str) -> str:
     t = THEMES[mode]
     s = t["suffix"]
-    dark = mode == "dark"
     at = GlyphAtlas(f"wk{s}_")
-    spec_map = {sp["name"]: sp for sp in COMPANION_REPOS}
-    # Keep strictly the configured 2 works in order
     by_name = {c["name"]: c for c in data["companions"]}
-    items = []
-    for sp in COMPANION_REPOS:
-        it = dict(by_name.get(sp["name"], {}))
-        it.setdefault("name", sp["name"])
-        it["kind"] = sp["kind"]
-        it["accent"] = sp["accent"]
-        it.setdefault("tag", sp["tag_fallback"])
-        it.setdefault("language", "JavaScript" if sp["name"].startswith("dsh") else "Python")
-        it.setdefault("stars", 0)
-        it.setdefault("pushed_at", "2026-11")
-        items.append((it, sp))
 
-    els = [
-        at.rich_text(
-            [
-                ("More Works", "serif-it", 15.5, 0.0, t["ink_muted"]),
-                ("  ·  更多开源与复现", "sans-500", 13.2, 0.0, t["ink_faint"]),
-            ],
-            x=6, y=22, default_fill=t["ink_muted"],
-        ),
-    ]
+    lines, dots, els = [], [], []
+    y0, rh = 8.0, 46.0
+    for idx, sp in enumerate(COMPANION_REPOS):
+        it = by_name.get(sp["name"], {})
+        lang = it.get("language") or ("JavaScript" if idx == 0 else "Python")
+        stars = int(it.get("stars", 0))
+        tag = it.get("tag") or sp["tag_fallback"]
+        pushed = it.get("pushed_at") or "2026-11"
+        yt = y0 + idx * rh
+        ym = yt + 28.0
+        lcol = t["langs"].get(lang, t["langs"]["Other"])
 
-    # Card 1 (left, x=4..410, w=406, y=38..198, h=160): dsh-tray-restart-on-update + Tray Menu vignette
-    it1, sp1 = items[0]
-    x1, y1, cw, ch = 4.0, 38.0, 406.0, 160.0
-    vx1, vy1, vw, vh = x1 + 292.0, y1 + 18.0, 98.0, 124.0
-    lcol1 = t["langs"].get(it1["language"], t["langs"]["Other"])
-    meta1 = f"★ {it1['stars']}  ↗" if it1["stars"] > 0 else f"{it1['tag']}  ↗"
+        lines.append(f'  <line x1="8" y1="{yt:.1f}" x2="832" y2="{yt:.1f}" stroke="{t["rule"]}" stroke-width="0.9"/>')
+        dots.append(f'  <circle cx="16" cy="{ym - 4.5:.1f}" r="3.2" fill="{t["mineral"] if idx == 0 else t["seal"]}"/>')
+        els.append(at.text(sp["name"], 30, ym, "sans-600", 15.8, t["ink"], tracking=-0.015))
+        els.append(at.text(sp["summary"], 298, ym, "cjk-serif-400", 14.0, t["ink_mid"]))
 
-    card1 = f"""  <rect x="{x1}" y="{y1}" width="{cw}" height="{ch}" rx="14" fill="{t["art_bg"]}" stroke="{t["art_border"]}" stroke-width="1"/>
-  <rect x="{x1}" y="{y1 + 20}" width="3.2" height="32" rx="1.6" fill="{t["slate_teal"]}"/>
-  <!-- Mini Visual Vignette: Native Windows Tray Menu with Restart & Shield -->
-  <g>
-    <rect x="{vx1}" y="{vy1}" width="{vw}" height="{vh}" rx="10" fill="{t["art_bg_2"]}" stroke="{t["rule"]}" stroke-width="0.9"/>
-    <!-- Floating tray popup menu -->
-    <rect x="{vx1 + 10}" y="{vy1 + 12}" width="78" height="72" rx="7" fill="{t["tray_bg"]}" stroke="{t["rule_strong"]}" stroke-width="0.9"/>
-    <rect x="{vx1 + 15}" y="{vy1 + 36}" width="68" height="20" rx="4.5" fill="{t["tray_hi"]}"/>
-    <!-- Animated circular restart icon -->
-    <path d="M{vx1 + 25.5},{vy1 + 43} A4,4 0 1 1 {vx1 + 22},{vy1 + 47.5}" fill="none" stroke="{t["emerald"]}" stroke-width="1.3" stroke-linecap="round"/>
-    <path d="M{vx1 + 24},{vy1 + 41.2} L{vx1 + 26.8},{vy1 + 43} L{vx1 + 24},{vy1 + 44.8}" fill="none" stroke="{t["emerald"]}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-    {at.text("Open", vx1 + 24, vy1 + 28, "sans-400", 9.4, t["ink_muted"])}
-    {at.text("Restart", vx1 + 33, vy1 + 49, "sans-600", 9.6, t["emerald"])}
-    {at.text("Quit", vx1 + 24, vy1 + 72, "sans-400", 9.4, t["ink_muted"])}
-    <!-- Taskbar & verified shield indicator -->
-    <rect x="{vx1 + 10}" y="{vy1 + 94}" width="78" height="18" rx="4" fill="{t["tray_bg"]}" stroke="{t["rule"]}" stroke-width="0.8"/>
-    <circle cx="{vx1 + 74}" cy="{vy1 + 103}" r="4.2" fill="{t["slate_teal"]}" class="wk-dot"/>
-    {at.text("SHA-256", vx1 + 18, vy1 + 106.2, "mono-500", 8.2, t["ink_muted"])}
-  </g>
-  <circle cx="{x1 + 24}" cy="{y1 + 137}" r="3.8" fill="{lcol1}"/>"""
+        meta = f"★ {stars}" if stars > 0 else (tag if idx == 0 else pushed)
+        dots.append(f'  <circle cx="678" cy="{ym - 4.2:.1f}" r="3.2" fill="{lcol}"/>')
+        els.append(at.text(lang, 688, ym, "sans-500", 12.6, t["ink_mid"]))
+        els.append(at.text(f"{meta} ↗", 830, ym, "mono-400", 12.0, t["ink_soft"], anchor="end"))
 
-    els += [
-        at.text("ORIGINAL", x1 + 20, y1 + 30, "mono-600", 10.2, t["slate_teal"], tracking=0.06),
-        at.text(it1["name"], x1 + 20, y1 + 58, "sans-600", 17.5, t["ink"], tracking=-0.02),
-        at.text(sp1["line1"], x1 + 20, y1 + 86, "sans-400", 13.5, t["ink_body"]),
-        at.text(sp1["line2"], x1 + 20, y1 + 108, "sans-400", 12.6, t["ink_muted"]),
-        at.text(it1["language"], x1 + 35, y1 + 141.5, "sans-500", 12.2, t["ink_body"]),
-        at.text(meta1, x1 + 276, y1 + 141.5, "mono-400", 11.6, t["ink_muted"], anchor="end"),
-    ]
+    lines.append(f'  <line x1="8" y1="{y0 + len(COMPANION_REPOS) * rh:.1f}" x2="832" y2="{y0 + len(COMPANION_REPOS) * rh:.1f}" stroke="{t["rule"]}" stroke-width="0.9"/>')
 
-    # Card 2 (right, x=430..836, w=406, y=38..198, h=160): HRIG + Extreme Rain Driving Scene vignette
-    it2, sp2 = items[1]
-    x2, y2 = 430.0, 38.0
-    vx2, vy2 = x2 + 292.0, y2 + 18.0
-    lcol2 = t["langs"].get(it2["language"], t["langs"]["Other"])
-    meta2 = f"★ {it2['stars']}  ↗" if it2["stars"] > 0 else f"{it2['pushed_at']}  ↗"
-
-    hrig_rain = "\n".join(
-        f'      <line x1="{vx2 + rx}" y1="{vy2 + ry}" x2="{vx2 + rx - 6}" y2="{vy2 + ry + 22}" '
-        f'stroke="#9ED6E6" stroke-width="1" stroke-linecap="round" stroke-opacity="0.58" class="wk-rn" style="animation-delay:{-rd:.2f}s"/>'
-        for rx, ry, rd in [(16, -8, 0.1), (36, -14, 0.7), (56, -6, 1.3), (76, -12, 0.4), (92, -8, 1.0), (26, 22, 1.5), (66, 18, 0.85), (84, 28, 1.2)]
-    )
-
-    card2 = f"""  <rect x="{x2}" y="{y2}" width="{cw}" height="{ch}" rx="14" fill="{t["art_bg"]}" stroke="{t["art_border"]}" stroke-width="1"/>
-  <rect x="{x2}" y="{y2 + 20}" width="3.2" height="32" rx="1.6" fill="{t["terracotta"]}"/>
-  <!-- Mini Visual Vignette: Extreme Rain Driving Scene & Headlight Cones -->
-  <g clip-path="url(#wk-r2-{s})">
-    <rect x="{vx2}" y="{vy2}" width="{vw}" height="{vh}" fill="url(#wk-road-{s})"/>
-    <!-- Wet perspective highway -->
-    <polygon points="{vx2 + 44},{vy2 + 64} {vx2 + 54},{vy2 + 64} {vx2 + 94},{vy2 + vh} {vx2 + 4},{vy2 + vh}" fill="#1E3038" opacity="0.85"/>
-    <line x1="{vx2 + 49}" y1="{vy2 + 68}" x2="{vx2 + 49}" y2="{vy2 + vh}" stroke="{t["road_beam"]}" stroke-width="1.2" stroke-dasharray="5 6" opacity="0.55"/>
-    <!-- Twin atmospheric headlight cones in heavy rain -->
-    <polygon points="{vx2 + 42},{vy2 + 78} {vx2 + 8},{vy2 + vh} {vx2 + 46},{vy2 + vh}" fill="url(#wk-cone-{s})"/>
-    <polygon points="{vx2 + 56},{vy2 + 78} {vx2 + 52},{vy2 + vh} {vx2 + 90},{vy2 + vh}" fill="url(#wk-cone-{s})"/>
-    <circle cx="{vx2 + 42}" cy="{vy2 + 78}" r="2.6" fill="#FFF4D4"/>
-    <circle cx="{vx2 + 56}" cy="{vy2 + 78}" r="2.6" fill="#FFF4D4"/>
-    <!-- Heavy diagonal rain streaks -->
-{hrig_rain}
-  </g>
-  <rect x="{vx2}" y="{vy2}" width="{vw}" height="{vh}" rx="10" fill="none" stroke="{t["rule_strong"]}" stroke-width="0.9"/>
-  <circle cx="{x2 + 24}" cy="{y2 + 137}" r="3.8" fill="{lcol2}"/>"""
-
-    els += [
-        at.text("FORK  ·  PATCH", x2 + 20, y2 + 30, "mono-600", 10.2, t["terracotta"], tracking=0.06),
-        at.text(it2["name"], x2 + 20, y2 + 58, "sans-600", 17.5, t["ink"], tracking=-0.02),
-        at.text(sp2["line1"], x2 + 20, y2 + 86, "sans-400", 13.5, t["ink_body"]),
-        at.text(sp2["line2"], x2 + 20, y2 + 108, "sans-400", 12.6, t["ink_muted"]),
-        at.text(it2["language"], x2 + 35, y2 + 141.5, "sans-500", 12.2, t["ink_body"]),
-        at.text(meta2, x2 + 276, y2 + 141.5, "mono-400", 11.6, t["ink_muted"], anchor="end"),
-    ]
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="204" viewBox="0 0 840 204" role="img" aria-label="More works: dsh-tray-restart-on-update and HRIG">
-  <title>More Works</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="106" viewBox="0 0 840 106" role="img" aria-label="Additional works: dsh-tray-restart-on-update and HRIG">
+  <title>Additional Works</title>
   <defs>
-    <clipPath id="wk-r2-{s}"><rect x="{vx2}" y="{vy2}" width="{vw}" height="{vh}" rx="10"/></clipPath>
-    <linearGradient id="wk-road-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{t["road_sky"]}"/>
-      <stop offset="100%" stop-color="{t["road_bot"]}"/>
-    </linearGradient>
-    <linearGradient id="wk-cone-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{t["road_beam"]}" stop-opacity="0.46"/>
-      <stop offset="100%" stop-color="{t["road_beam"]}" stop-opacity="0.02"/>
-    </linearGradient>
 {at.defs_xml()}
-    <style>
-      @keyframes wkRain {{ 0% {{ transform: translate(0px, 0px); opacity: 0; }} 15% {{ opacity: 1; }} 85% {{ opacity: 1; }} 100% {{ transform: translate(-28px, 118px); opacity: 0; }} }}
-      @keyframes wkDot {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.42; }} }}
-      .wk-rn {{ animation: wkRain 1.55s linear infinite; }}
-      .wk-dot {{ animation: wkDot 2.4s ease-in-out infinite; }}
-      @media (prefers-reduced-motion: reduce) {{ .wk-rn, .wk-dot {{ animation: none !important; }} }}
-    </style>
   </defs>
-{card1}
-{card2}
+{chr(10).join(lines)}
+{chr(10).join(dots)}
   {chr(10).join("  " + e for e in els)}
 </svg>
 """
 
 
 # ---------------------------------------------------------------------------
-# Spread 5: Giant Telemetry + Tall Living Canopy Topography + Colophon (840 x 424)
+# Spread 4: 《墨迹 · 五十三周山峦》 Ink Stats + Language + Topography + Colophon
+# (840 x 430)
 # ---------------------------------------------------------------------------
 
-def render_pulse(data: dict[str, Any], mode: str) -> str:
+def render_ink_pulse(data: dict[str, Any], mode: str) -> str:
     t = THEMES[mode]
     s = t["suffix"]
     dark = mode == "dark"
-    at = GlyphAtlas(f"pl{s}_")
+    at = GlyphAtlas(f"ip{s}_")
     m = data["metrics"]
     weeks = data["calendar_weeks"][-53:]
     n_weeks = len(weeks)
 
     els: list[str] = []
 
-    # 5 giant spacious stat columns (36px numerals + 12.2px labels!)
-    streak_val = f"{m['current_streak']}d" if m["current_streak"] > 0 else f"{m['longest_streak']}d"
-    streak_lbl = "streak" if m["current_streak"] > 0 else "best streak"
+    # Top 4 giant ink numerals (sparse, huge, calm!)
+    streak_v = f"{m['current_streak']}d" if m["current_streak"] > 0 else f"{m['longest_streak']}d"
     stat_cols = [
-        (fmt_int(m["contributions_total"]), "contributions", t["emerald"]),
-        (fmt_int(m["commits"]) if m["commits"] is not None else "-", "commits", t["ink"]),
-        (fmt_int(m["prs"]) if m["prs"] is not None else "-", "pull requests", t["ink"]),
-        (fmt_int(m["stars"]), "stars", t["amber"]),
-        (streak_val, streak_lbl, t["terracotta"]),
+        (fmt_int(m["contributions_total"]), "贡献", t["ink"]),
+        (fmt_int(m["commits"]) if m["commits"] is not None else "-", "提交", t["ink"]),
+        (fmt_int(m["stars"]), "星标", t["ink"]),
+        (streak_v, "连击", t["seal"]),
     ]
-    step = 832.0 / len(stat_cols)
+    step = 824.0 / len(stat_cols)
     for i, (val, lbl, vcol) in enumerate(stat_cols):
-        cx = 4.0 + i * step + step * 0.5
-        els.append(at.text(val, cx, 46, "sans-600", 36.0, vcol, anchor="middle", tracking=-0.03))
-        els.append(at.text(lbl, cx, 69, "mono-400", 12.0, t["ink_muted"], anchor="middle"))
+        cx = 8.0 + i * step + step * 0.5
+        els.append(at.text(val, cx, 44, "sans-600", 38.0, vcol, anchor="middle", tracking=-0.03))
+        els.append(at.text(lbl, cx, 68, "cjk-serif-400", 13.5, t["ink_soft"], anchor="middle", tracking=0.14))
         if i > 0:
-            sx = 4.0 + i * step
-            els.append(at.text("/", sx, 43, "serif-it", 24.0, t["ink_faint"] if dark else t["rule_strong"], anchor="middle"))
+            sx = 8.0 + i * step
+            els.append(at.text("/", sx, 41, "serif-it", 24.0, t["rule_strong"], anchor="middle"))
 
-    # Section caption above tall canopy topography
-    els.append(
-        at.rich_text(
-            [
-                ("Canopy Topography", "serif-it", 15.5, 0.0, t["ink_muted"]),
-                ("  ·  近一年贡献地形图", "sans-500", 13.2, 0.0, t["ink_faint"]),
-            ],
-            x=6, y=114, default_fill=t["ink_muted"],
+    # Minimal ink-wash Language Spectrum strip (y=96..132)
+    total_bytes = int(data["languages"]["total_bytes"])
+    raw_items = data["languages"]["items"]
+    if total_bytes > 0 and raw_items:
+        if len(raw_items) <= 5:
+            langs = [(it["name"], it["bytes"] * 100.0 / total_bytes) for it in raw_items]
+        else:
+            langs = [(it["name"], it["bytes"] * 100.0 / total_bytes) for it in raw_items[:4]]
+            rest = sum(it["bytes"] for it in raw_items[4:])
+            langs.append(("Other", rest * 100.0 / total_bytes))
+    else:
+        langs = [("Python", 100.0)]
+
+    bx, by, bw, bh = 8.0, 96.0, 824.0, 7.5
+    seg_gap = 2.5
+    usable = bw - seg_gap * max(0, len(langs) - 1)
+    cx = bx
+    lang_segs = []
+    for i, (lname, pct) in enumerate(langs):
+        col = t["langs"].get(lname, t["langs"]["Other"])
+        sw = (bx + bw - cx) if i == len(langs) - 1 else max(6.0, usable * pct / 100.0)
+        lang_segs.append(f'    <rect x="{cx:.2f}" y="{by:.1f}" width="{sw:.2f}" height="{bh:.1f}" fill="{col}"/>')
+        cx += sw + seg_gap
+
+    lang_dots = []
+    lx = 10.0
+    for lname, pct in langs[:5]:
+        col = t["langs"].get(lname, t["langs"]["Other"])
+        lang_dots.append(f'  <circle cx="{lx + 3.5:.1f}" cy="121.5" r="3.5" fill="{col}"/>')
+        els.append(
+            at.rich_text(
+                [
+                    (f"{lname} ", "sans-500", 12.6, -0.01, t["ink_deep"]),
+                    (f"{pct:.1f}%", "mono-400", 11.4, 0.0, t["ink_soft"]),
+                ],
+                x=lx + 12.0, y=126, default_fill=t["ink_deep"],
+            )
         )
-    )
-    els.append(at.text(f"synced {data['synced_date']} utc", 834, 114, "mono-400", 11.4, t["ink_faint"], anchor="end"))
+        lx += at.measure(f"{lname} {pct:.1f}%", "sans-500", 12.6) + 32.0
 
-    # 53-week landscape spanning x=44..836 (pitch = 15.0, cell = 11.4, gap = 3.6 -> 53*15 - 3.6 = 791.4 -> right=835.4!)
+    # 53-week Living Ink-Wash Mountain & Ink-Droplet Landscape (y=152..362)
     grid_x = 44.0
-    grid_y = 232.0
+    grid_y = 248.0
     cell = 11.4
     gap = 3.6
     pitch = cell + gap
     grid_w = max(1, n_weeks) * pitch - gap
     grid_right = grid_x + grid_w
 
-    sky_top = 132.0
-    sky_base = 200.0
+    sky_top = 152.0
+    sky_base = 216.0
     sky_h = sky_base - sky_top
 
     weekly_sums = [sum(d["count"] for d in w) for w in weeks]
@@ -1891,44 +1490,42 @@ def render_pulse(data: dict[str, Any], mode: str) -> str:
     pines_svg: list[str] = []
     for wi, wsum in enumerate(weekly_sums):
         cx = grid_x + wi * pitch + cell * 0.5
-        foothill = 3.0 + math.sin(wi * 0.31 + 0.6) * 1.6 + math.cos(wi * 0.64) * 0.9
+        foothill = 3.0 + math.sin(wi * 0.30 + 0.5) * 1.8 + math.cos(wi * 0.62) * 0.9
         norm = math.sqrt(wsum / max_week) if wsum > 0 else 0.0
         elev = foothill + norm * (sky_h - 10.0)
         py = sky_base - elev
         ridge_pts.append((cx, py))
-        echo_pts.append((cx, sky_base - (foothill * 1.45 + norm * (sky_h - 20.0) * 0.58)))
+        echo_pts.append((cx, sky_base - (foothill * 1.5 + norm * (sky_h - 18.0) * 0.60)))
         if wsum > 0:
-            ph = 9.0 + norm * 16.0
-            pw = 6.2 + norm * 5.2
-            pcol = t["terracotta"] if wsum >= max_week * 0.65 else t["emerald"]
-            pines_svg.append("    " + mini_pine(cx, py + 0.5, ph, pw, pcol, 0.62 + norm * 0.34))
+            ph = 9.0 + norm * 14.0
+            pcol = t["seal"] if wsum >= max_week * 0.65 else t["ink_deep"]
+            pines_svg.append("    " + mini_ink_pine(cx, py + 0.6, ph, pcol, 0.58 + norm * 0.36))
 
     ridge_line = smooth_path(ridge_pts)
     echo_line = smooth_path(echo_pts)
     ridge_area = f"{ridge_line} L{ridge_pts[-1][0]:.1f},{sky_base:.1f} L{ridge_pts[0][0]:.1f},{sky_base:.1f} Z" if ridge_pts else ""
     echo_area = f"{echo_line} L{echo_pts[-1][0]:.1f},{sky_base:.1f} L{echo_pts[0][0]:.1f},{sky_base:.1f} Z" if echo_pts else ""
 
-    # Peak annotation (large crisp 13.5px italic!)
+    # Peak vermilion blossom callout
     peak_svg = ""
     if m["peak_count"] > 0 and ridge_pts:
         pwi = min(max(0, m["peak_week_idx"]), len(ridge_pts) - 1)
         pkx, pky = ridge_pts[pwi]
-        p_note = f"peak {m['peak_count']}/d · {fmt_md(m['peak_date'])}"
-        if pkx > grid_right - 165:
+        p_note = f"peak {m['peak_count']} · {fmt_md(m['peak_date'])}"
+        if pkx > grid_right - 160:
             tx, anchor, lx_end = pkx - 22.0, "end", pkx - 16.0
         else:
             tx, anchor, lx_end = pkx + 22.0, "start", pkx + 16.0
-        els.append(at.text(p_note, tx, 144, "serif-it", 13.5, t["terracotta"], anchor=anchor))
+        els.append(at.text(p_note, tx, 165, "serif-it", 13.5, t["seal"], anchor=anchor))
         peak_svg = (
-            f'  <line x1="{pkx:.1f}" y1="{pky:.1f}" x2="{pkx:.1f}" y2="{sky_base:.1f}" stroke="{t["terracotta"]}" stroke-width="1" stroke-dasharray="2 2.5" opacity="0.65"/>\n'
-            f'  <line x1="{lx_end:.1f}" y1="140.5" x2="{pkx + (-5 if anchor == "end" else 5):.1f}" y2="{pky:.1f}" stroke="{t["terracotta"]}" stroke-width="0.9" opacity="0.60"/>\n'
-            f'  <circle cx="{pkx:.1f}" cy="{pky:.1f}" r="6" fill="none" stroke="{t["terracotta"]}" stroke-width="1.1" class="pk-ring"/>\n'
-            f'  <circle cx="{pkx:.1f}" cy="{pky:.1f}" r="3" fill="{t["terracotta"]}"/>'
+            f'  <line x1="{pkx:.1f}" y1="{pky:.1f}" x2="{pkx:.1f}" y2="{sky_base:.1f}" stroke="{t["seal"]}" stroke-width="0.95" stroke-dasharray="2 2.5" opacity="0.62"/>\n'
+            f'  <line x1="{lx_end:.1f}" y1="161.5" x2="{pkx + (-5 if anchor == "end" else 5):.1f}" y2="{pky:.1f}" stroke="{t["seal"]}" stroke-width="0.85" opacity="0.58"/>\n'
+            f'  <circle cx="{pkx:.1f}" cy="{pky:.1f}" r="6" fill="none" stroke="{t["seal"]}" stroke-width="1" class="pk-ring"/>\n'
+            f'  <circle cx="{pkx:.1f}" cy="{pky:.1f}" r="3" fill="{t["seal"]}"/>'
         )
 
-    # Month axis (crisp 11px!)
-    last_m = ""
-    last_mx = -100.0
+    # Month & weekday labels
+    last_m, last_mx = "", -100.0
     for wi, w in enumerate(weeks):
         if not w:
             continue
@@ -1936,35 +1533,35 @@ def render_pulse(data: dict[str, Any], mode: str) -> str:
         if ym != last_m:
             mx = grid_x + wi * pitch
             if mx - last_mx >= 40.0 and mx <= grid_right - 18.0:
-                els.append(at.text(MONTH_ABBR[int(ym[5:7])], mx, 221.5, "mono-400", 10.6, t["ink_muted"]))
+                els.append(at.text(MONTH_ABBR[int(ym[5:7])], mx, 237.5, "mono-400", 10.6, t["ink_soft"]))
                 last_mx = mx
             last_m = ym
 
-    # Weekday axis (crisp 10.2px!)
     for row_idx, wd in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
         wy = grid_y + row_idx * pitch + cell * 0.78
-        els.append(at.text(wd, 36, wy, "mono-400", 10.0, t["ink_faint"], anchor="end"))
+        els.append(at.text(wd, 36, wy, "mono-400", 10.0, t["ink_soft"], anchor="end"))
 
-    # 53 x 7 organic raindrop pebbles
+    # 53 x 7 Round Ink-Droplet Matrix (墨分五色 + 朱砂峰点)
     empty_els, active_els, active_pts = [], [], []
-    sweep_dur = 12.0
+    sweep_dur = 12.5
+    rad = cell * 0.5
     for wi, w in enumerate(weeks):
-        cx0 = grid_x + wi * pitch
+        cx0 = grid_x + wi * pitch + rad
         for d in w:
             d_obj = dt.date.fromisoformat(d["date"])
             slot = (d_obj.weekday() + 1) % 7
-            cy0 = grid_y + slot * pitch
+            cy0 = grid_y + slot * pitch + rad
             lvl = max(0, min(4, int(d["level"])))
             cnt = int(d["count"])
             if cnt == 0:
-                empty_els.append(f'<rect x="{cx0:.1f}" y="{cy0:.1f}" width="{cell}" height="{cell}" rx="4.2"/>')
+                empty_els.append(f'<circle cx="{cx0:.1f}" cy="{cy0:.1f}" r="{rad - 0.5:.1f}"/>')
             else:
                 delay = (wi / max(1, n_weeks)) * sweep_dur + slot * 0.05
                 active_els.append(
-                    f'    <rect x="{cx0:.1f}" y="{cy0:.1f}" width="{cell}" height="{cell}" rx="4.2" '
-                    f'fill="{t["levels"][lvl]}" class="pb-act" style="animation-delay:{delay:.2f}s"/>'
+                    f'    <circle cx="{cx0:.1f}" cy="{cy0:.1f}" r="{rad - 0.2:.1f}" '
+                    f'fill="{t["levels"][lvl]}" class="ink-dot" style="animation-delay:{delay:.2f}s"/>'
                 )
-                active_pts.append((cx0 + cell * 0.5, cy0 + cell * 0.5))
+                active_pts.append((cx0, cy0))
 
     trail_svg = ""
     if len(active_pts) >= 2:
@@ -1975,77 +1572,85 @@ def render_pulse(data: dict[str, Any], mode: str) -> str:
         trail_d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
         orb_dur = max(8.0, min(14.5, len(pts) * 0.44))
         trail_svg = (
-            f'  <path d="{trail_d}" fill="none" stroke="{t["terracotta"]}" stroke-width="0.95" '
-            f'stroke-dasharray="2 4.2" opacity="{"0.32" if dark else "0.26"}"/>\n'
+            f'  <path d="{trail_d}" fill="none" stroke="{t["seal"]}" stroke-width="0.9" '
+            f'stroke-dasharray="1.8 4.4" opacity="{"0.30" if dark else "0.24"}"/>\n'
             f'  <g class="ffly">\n'
-            f'    <circle r="8.5" fill="{t["terracotta"]}" opacity="0.22"/>\n'
-            f'    <circle r="3.4" fill="{t["terracotta"]}"/>\n'
-            f'    <circle r="1.4" fill="#FFFFFF" opacity="0.95"/>\n'
+            f'    <circle r="8.5" fill="{t["seal"]}" opacity="0.22"/>\n'
+            f'    <circle r="3.4" fill="{t["seal"]}"/>\n'
+            f'    <circle r="1.4" fill="#FFFFFF" opacity="0.94"/>\n'
             f'    <animateMotion dur="{orb_dur:.1f}s" repeatCount="indefinite" path="{trail_d}"/>\n'
             f'    <animate attributeName="opacity" values="0;1;1;1;0" keyTimes="0;0.06;0.5;0.94;1" dur="{orb_dur:.1f}s" repeatCount="indefinite"/>\n'
             f'  </g>'
         )
 
-    # Readable footer & legend (11.6px!)
-    foot = f"{m['active_days']} active days · {m['forks']} forks · {m['public_repos']} public repos · auto-synced daily"
-    els.append(at.text(foot, 44, 358, "mono-400", 11.2, t["ink_muted"]))
-    els.append(at.text("quiet", 706, 357.5, "mono-400", 10.6, t["ink_faint"], anchor="end"))
-    leg_pebbles = []
+    # Sparse ink legend
+    els.append(at.text(f"{m['active_days']} active days · synced {data['synced_date']}", 44, 372, "mono-400", 11.0, t["ink_soft"]))
+    els.append(at.text("淡", 724, 372, "cjk-serif-400", 11.4, t["ink_soft"], anchor="end"))
+    leg_dots = []
     for i, lc in enumerate(t["levels"]):
-        lx = 715 + i * 15.0
+        lx = 738 + i * 15.0
         st = f' stroke="{t["l0_stroke"]}" stroke-width="0.6"' if i == 0 else ""
-        leg_pebbles.append(f'  <rect x="{lx:.1f}" y="348" width="11" height="11" rx="4.2" fill="{lc}"{st}/>')
-    els.append(at.text("surge", 835, 357.5, "mono-400", 10.6, t["ink_faint"], anchor="end"))
+        leg_dots.append(f'  <circle cx="{lx:.1f}" cy="367.5" r="4.8" fill="{lc}"{st}/>')
+    els.append(at.text("浓", 826, 372, "cjk-serif-400", 11.4, t["ink_soft"], anchor="end"))
 
-    # Printed book colophon (13.5px italic + 12.2px Chinese)
-    els.append(at.text("“Vision under weather. Agents under watch.”", 6, 408, "serif-it", 13.5, t["ink_muted"]))
-    els.append(at.text(f"@{data['username']}  ·  欢迎交流多模态视觉、天气生成与 AI Agent", 834, 408, "sans-400", 12.2, t["ink_faint"], anchor="end"))
+    # Traditional painting inscription (落款 + 小朱印)
+    els.append(at.text("林境观雨，静察智行", 10, 418, "cjk-serif-400", 14.2, t["ink_mid"], tracking=0.14))
+    colophon_seal = vermilion_seal(at, 808, 400, 22, ["林"], t["seal"], t["seal_text"])
+    els.append(at.text(f"@{data['username']}", 798, 416, "mono-400", 11.4, t["ink_soft"], anchor="end"))
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="424" viewBox="0 0 840 424" role="img" aria-label="GitHub activity summary and 53-week canopy contribution topography: {fmt_int(m['contributions_total'])} contributions">
-  <title>Telemetry &amp; Canopy Topography</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="430" viewBox="0 0 840 430" role="img" aria-label="GitHub ink-wash activity scroll: {fmt_int(m['contributions_total'])} contributions across 53 weeks">
+  <title>墨迹 · 五十三周山峦</title>
   <defs>
-    <linearGradient id="pl-r-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{t["emerald"]}" stop-opacity="{"0.36" if dark else "0.26"}"/>
-      <stop offset="100%" stop-color="{t["emerald"]}" stop-opacity="0"/>
+    <clipPath id="ip-bar-{s}"><rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="3.75"/></clipPath>
+    <linearGradient id="ip-r-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{t["ink_deep"]}" stop-opacity="{"0.30" if dark else "0.26"}"/>
+      <stop offset="100%" stop-color="{t["ink_deep"]}" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="pl-e-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{t["slate_teal"]}" stop-opacity="{"0.24" if dark else "0.15"}"/>
-      <stop offset="100%" stop-color="{t["slate_teal"]}" stop-opacity="0"/>
+    <linearGradient id="ip-e-{s}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{t["mtn_1"]}" stop-opacity="{"0.24" if dark else "0.22"}"/>
+      <stop offset="100%" stop-color="{t["mtn_1"]}" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="pl-sw-{s}" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{t["emerald"]}" stop-opacity="0"/>
-      <stop offset="76%" stop-color="{t["emerald"]}" stop-opacity="{"0.11" if dark else "0.075"}"/>
-      <stop offset="100%" stop-color="{t["emerald"]}" stop-opacity="{"0.30" if dark else "0.20"}"/>
+    <linearGradient id="ip-sw-{s}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t["mtn_2"]}" stop-opacity="0"/>
+      <stop offset="76%" stop-color="{t["mtn_2"]}" stop-opacity="{"0.12" if dark else "0.08"}"/>
+      <stop offset="100%" stop-color="{t["ink_mid"]}" stop-opacity="{"0.26" if dark else "0.18"}"/>
     </linearGradient>
-    <clipPath id="pl-cl-{s}"><rect x="{grid_x:.1f}" y="124" width="{grid_w:.1f}" height="214"/></clipPath>
+    <clipPath id="ip-cl-{s}"><rect x="{grid_x:.1f}" y="144" width="{grid_w:.1f}" height="214"/></clipPath>
 {at.defs_xml()}
     <style>
-      @keyframes plSw {{ 0% {{ transform: translateX(-68px); opacity: 0; }} 5% {{ opacity: 1; }} 92% {{ opacity: 1; }} 100% {{ transform: translateX({grid_w + 18:.1f}px); opacity: 0; }} }}
-      @keyframes pbP {{ 0%, 100% {{ opacity: 0.88; }} 8% {{ opacity: 1; }} 22% {{ opacity: 0.85; }} }}
+      @keyframes ipSw {{ 0% {{ transform: translateX(-68px); opacity: 0; }} 5% {{ opacity: 1; }} 92% {{ opacity: 1; }} 100% {{ transform: translateX({grid_w + 18:.1f}px); opacity: 0; }} }}
+      @keyframes inkP {{ 0%, 100% {{ opacity: 0.90; }} 8% {{ opacity: 1; }} 22% {{ opacity: 0.85; }} }}
       @keyframes pkR {{ 0%, 100% {{ transform: scale(1); opacity: 0.72; }} 50% {{ transform: scale(1.95); opacity: 0; }} }}
-      .pl-sweep {{ animation: plSw {sweep_dur:.1f}s linear -2.6s infinite; }}
-      .pb-act {{ animation: pbP {sweep_dur:.1f}s ease-in-out infinite; }}
+      .ip-sweep {{ animation: ipSw {sweep_dur:.1f}s linear -2.8s infinite; }}
+      .ink-dot {{ animation: inkP {sweep_dur:.1f}s ease-in-out infinite; }}
       .pk-ring {{ transform-box: fill-box; transform-origin: center; animation: pkR 2.9s ease-out infinite; }}
       @media (prefers-reduced-motion: reduce) {{
-        .pl-sweep, .pb-act, .pk-ring {{ animation: none !important; }}
+        .ip-sweep, .ink-dot, .pk-ring {{ animation: none !important; }}
         .ffly {{ display: none; }}
       }}
     </style>
   </defs>
 
-  <line x1="4" y1="86" x2="836" y2="86" stroke="{t["rule"]}" stroke-width="0.9"/>
-  <line x1="{grid_x:.1f}" y1="158" x2="{grid_right:.1f}" y2="158" stroke="{t["rule"]}" stroke-width="0.7" stroke-dasharray="2 5"/>
-  <line x1="{grid_x:.1f}" y1="{sky_base:.1f}" x2="{grid_right:.1f}" y2="{sky_base:.1f}" stroke="{t["rule_strong"]}" stroke-width="0.85"/>
+  <!-- Language ink bar -->
+  <g clip-path="url(#ip-bar-{s})">
+{chr(10).join(lang_segs)}
+  </g>
+{chr(10).join(lang_dots)}
 
-  <path d="{echo_area}" fill="url(#pl-e-{s})"/>
-  <path d="{echo_line}" fill="none" stroke="{t["slate_teal"]}" stroke-width="0.95" opacity="0.44"/>
-  <path d="{ridge_area}" fill="url(#pl-r-{s})"/>
+  <!-- Subtle ink mountain baseline -->
+  <line x1="{grid_x:.1f}" y1="{sky_base:.1f}" x2="{grid_right:.1f}" y2="{sky_base:.1f}" stroke="{t["rule_strong"]}" stroke-width="0.8"/>
+
+  <!-- 53-week ink-wash mountain skyline -->
+  <path d="{echo_area}" fill="url(#ip-e-{s})"/>
+  <path d="{echo_line}" fill="none" stroke="{t["mtn_1"]}" stroke-width="0.9" opacity="0.52"/>
+  <path d="{ridge_area}" fill="url(#ip-r-{s})"/>
   <g>
 {chr(10).join(pines_svg)}
   </g>
-  <path d="{ridge_line}" fill="none" stroke="{t["emerald"]}" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="{ridge_line}" fill="none" stroke="{t["ink_deep"]}" stroke-width="1.5" stroke-linecap="round"/>
 {peak_svg}
 
+  <!-- 53 x 7 Round ink-droplet calendar -->
   <g fill="{t["levels"][0]}" stroke="{t["l0_stroke"]}" stroke-width="0.55">
     {"".join(empty_els)}
   </g>
@@ -2053,24 +1658,22 @@ def render_pulse(data: dict[str, Any], mode: str) -> str:
 {chr(10).join(active_els)}
   </g>
 
-  <g clip-path="url(#pl-cl-{s})">
-    <g class="pl-sweep">
-      <rect x="{grid_x:.1f}" y="124" width="60" height="214" fill="url(#pl-sw-{s})"/>
-      <line x1="{grid_x + 60:.1f}" y1="124" x2="{grid_x + 60:.1f}" y2="336" stroke="{t["emerald"]}" stroke-width="0.95" opacity="0.44"/>
-      <line x1="{grid_x + 42:.1f}" y1="138" x2="{grid_x + 38:.1f}" y2="152" stroke="{t["rain"]}" stroke-width="0.85" stroke-opacity="0.38" stroke-linecap="round"/>
-      <line x1="{grid_x + 24:.1f}" y1="164" x2="{grid_x + 20:.1f}" y2="177" stroke="{t["rain"]}" stroke-width="0.85" stroke-opacity="0.30" stroke-linecap="round"/>
-      <line x1="{grid_x + 49:.1f}" y1="176" x2="{grid_x + 45:.1f}" y2="188" stroke="{t["rain"]}" stroke-width="0.85" stroke-opacity="0.35" stroke-linecap="round"/>
+  <!-- Gentle rain-mist sweep across the ink landscape -->
+  <g clip-path="url(#ip-cl-{s})">
+    <g class="ip-sweep">
+      <rect x="{grid_x:.1f}" y="144" width="60" height="214" fill="url(#ip-sw-{s})"/>
+      <line x1="{grid_x + 60:.1f}" y1="144" x2="{grid_x + 60:.1f}" y2="356" stroke="{t["ink_mid"]}" stroke-width="0.85" opacity="0.34"/>
+      <line x1="{grid_x + 42:.1f}" y1="158" x2="{grid_x + 38:.1f}" y2="171" stroke="{t["rain"]}" stroke-width="0.8" stroke-opacity="0.34" stroke-linecap="round"/>
+      <line x1="{grid_x + 24:.1f}" y1="184" x2="{grid_x + 20:.1f}" y2="196" stroke="{t["rain"]}" stroke-width="0.8" stroke-opacity="0.28" stroke-linecap="round"/>
     </g>
   </g>
 
 {trail_svg}
-{chr(10).join(leg_pebbles)}
+{chr(10).join(leg_dots)}
 
-  <line x1="4" y1="384" x2="398" y2="384" stroke="{t["rule"]}" stroke-width="0.85"/>
-  <line x1="442" y1="384" x2="836" y2="384" stroke="{t["rule"]}" stroke-width="0.85"/>
-  {mini_pine(411.0, 386.5, 6.5, 4.2, t["slate_teal"], 0.58)}
-  {mini_pine(420.0, 386.5, 9.5, 5.8, t["emerald"], 0.84)}
-  {mini_pine(429.0, 386.5, 6.5, 4.2, t["slate_teal"], 0.58)}
+  <!-- Closing ink rule & traditional inscription seal -->
+  <line x1="8" y1="392" x2="832" y2="392" stroke="{t["rule"]}" stroke-width="0.85"/>
+{colophon_seal}
 
   {chr(10).join("  " + e for e in els)}
 </svg>
@@ -2080,11 +1683,10 @@ def render_pulse(data: dict[str, Any], mode: str) -> str:
 def write_all_assets(data: dict[str, Any]) -> list[Path]:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     renderers = [
-        ("cover", render_cover),
-        ("pillars", render_pillars),
+        ("scroll", render_scroll),
         ("flagship", render_flagship),
         ("works", render_works),
-        ("pulse", render_pulse),
+        ("ink-pulse", render_ink_pulse),
     ]
     written: list[Path] = []
     for base, fn in renderers:
@@ -2096,7 +1698,7 @@ def write_all_assets(data: dict[str, Any]) -> list[Path]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build Lyl101010 visual-first GitHub profile SVGs.")
+    parser = argparse.ArgumentParser(description="Build Lyl101010 Chinese ink-wash GitHub profile SVGs.")
     parser.add_argument("--username", default=os.environ.get("GITHUB_USERNAME", DEFAULT_USERNAME))
     parser.add_argument("--from-snapshot", action="store_true")
     parser.add_argument("--force-date", action="store_true")
@@ -2126,7 +1728,7 @@ def main() -> int:
     m = data["metrics"]
     fg = data["flagship"]
     print(
-        f"Rendered {len(written)} SVG spreads for @{data['username']} "
+        f"Rendered {len(written)} ink-wash SVGs for @{data['username']} "
         f"(stars={m['stars']}, forks={m['forks']}, repos={m['public_repos']}, "
         f"contribs={m['contributions_total']}, flagship={fg['latest_tag']} / {fg['stars']}★, "
         f"synced={data['synced_date']})"

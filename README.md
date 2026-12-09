@@ -2,17 +2,9 @@
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/cover-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/cover-light.svg" />
-    <img alt="Lyl101010 — Vision under weather, agents under watch" src="./assets/cover-light.svg" width="100%" />
-  </picture>
-</p>
-
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/pillars-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/pillars-light.svg" />
-    <img alt="Core focus areas and live language composition" src="./assets/pillars-light.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/scroll-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/scroll-light.svg" />
+    <img alt="Lyl101010 — 林雨长卷" src="./assets/scroll-light.svg" width="100%" />
   </picture>
 </p>
 
@@ -28,9 +20,7 @@
   <sub>
     <a href="https://github.com/Lyl101010/antigravity-codex-monitor"><strong>antigravity-codex-monitor</strong>&nbsp;↗</a>
     &nbsp;·
-    <a href="https://lyl101010.github.io/antigravity-codex-monitor/">Interactive&nbsp;Demo&nbsp;↗</a>
-    &nbsp;·
-    <a href="https://lyl101010.github.io/antigravity-codex-monitor/?theme=dark">Dark&nbsp;DSH&nbsp;Demo&nbsp;↗</a>
+    <a href="https://lyl101010.github.io/antigravity-codex-monitor/">在线试玩&nbsp;↗</a>
     &nbsp;·
     <a href="https://github.com/Lyl101010/antigravity-codex-monitor/releases/latest">Latest&nbsp;Release&nbsp;↗</a>
   </sub>
@@ -40,23 +30,23 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/works-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/works-light.svg" />
-    <img alt="More works: dsh-tray-restart-on-update and HRIG" src="./assets/works-light.svg" width="100%" />
+    <img alt="dsh-tray-restart-on-update and HRIG" src="./assets/works-light.svg" width="100%" />
   </picture>
   <br />
   <sub>
     <a href="https://github.com/Lyl101010/dsh-tray-restart-on-update">dsh-tray-restart-on-update&nbsp;↗</a>
     &nbsp;·
-    <a href="https://github.com/Lyl101010/HRIG">HRIG&nbsp;(Fork)&nbsp;↗</a>
+    <a href="https://github.com/Lyl101010/HRIG">HRIG&nbsp;↗</a>
     &nbsp;·
-    <a href="https://github.com/Lyl101010?tab=repositories">All&nbsp;Repositories&nbsp;↗</a>
+    <a href="https://github.com/Lyl101010?tab=repositories">全部仓库&nbsp;↗</a>
   </sub>
 </p>
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/pulse-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/pulse-light.svg" />
-    <img alt="GitHub telemetry and 53-week canopy contribution topography" src="./assets/pulse-light.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/ink-pulse-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/ink-pulse-light.svg" />
+    <img alt="墨迹 · 近一年贡献山水图" src="./assets/ink-pulse-light.svg" width="100%" />
   </picture>
 </p>
 
