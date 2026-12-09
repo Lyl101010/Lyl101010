@@ -4,14 +4,14 @@
   "synced_date": "2026-12-09",
   "metrics": {
     "stars": 96,
-    "forks": 6,
+    "forks": 5,
     "public_repos": 12,
     "own_repos": 5,
     "fork_repos": 7,
     "followers": 1,
     "following": 2,
-    "contributions_total": 213,
-    "commits": 159,
+    "contributions_total": 215,
+    "commits": 161,
     "prs": 38,
     "issues": 0,
     "reviews": 0,
@@ -23,11 +23,11 @@
     "longest_streak": 14
   },
   "languages": {
-    "total_bytes": 1668104,
+    "total_bytes": 1680796,
     "items": [
       {
         "name": "Python",
-        "bytes": 1262529
+        "bytes": 1275221
       },
       {
         "name": "TypeScript",
@@ -54,7 +54,7 @@
   "flagship": {
     "name": "antigravity-codex-monitor",
     "stars": 95,
-    "forks": 6,
+    "forks": 5,
     "open_issues": 0,
     "releases": 36,
     "latest_tag": "v2.6.0",
@@ -74,16 +74,6 @@
       "stars": 0,
       "forks": 0,
       "pushed_at": "2026-11"
-    },
-    {
-      "name": "IntrinsicWeather",
-      "kind": "Fork · Patch",
-      "accent": "emerald",
-      "tag": "CVPR '26",
-      "language": "Python",
-      "stars": 0,
-      "forks": 0,
-      "pushed_at": "2026-10"
     },
     {
       "name": "HRIG",
@@ -2039,7 +2029,7 @@
       },
       {
         "date": "2026-12-09",
-        "count": 11,
+        "count": 13,
         "level": 2
       }
     ]
