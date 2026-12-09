@@ -10,8 +10,8 @@
     "fork_repos": 7,
     "followers": 1,
     "following": 2,
-    "contributions_total": 212,
-    "commits": 158,
+    "contributions_total": 213,
+    "commits": 159,
     "prs": 38,
     "issues": 0,
     "reviews": 0,
@@ -67,12 +67,9 @@
   "companions": [
     {
       "name": "dsh-tray-restart-on-update",
-      "kind": "ORIGINAL",
+      "kind": "Original",
       "accent": "slate_teal",
       "tag": "v0.1.0",
-      "badge_extra": "MIT",
-      "summary_en": "Native Windows tray restart plugin for DSH.",
-      "summary_zh": "更新前恢复托盘重启菜单 · SHA-256 备份回退",
       "language": "JavaScript",
       "stars": 0,
       "forks": 0,
@@ -80,12 +77,9 @@
     },
     {
       "name": "IntrinsicWeather",
-      "kind": "FORK · PATCH",
+      "kind": "Fork · Patch",
       "accent": "emerald",
       "tag": "CVPR '26",
-      "badge_extra": "CVPR '26",
-      "summary_en": "Weather editing in intrinsic image space.",
-      "summary_zh": "补充 512px 渲染器推理校验与守护脚本",
       "language": "Python",
       "stars": 0,
       "forks": 0,
@@ -93,12 +87,9 @@
     },
     {
       "name": "HRIG",
-      "kind": "FORK · PATCH",
+      "kind": "Fork · Patch",
       "accent": "terracotta",
-      "tag": "RAIN SYNTH",
-      "badge_extra": "RAIN",
-      "summary_en": "Controllable extreme rainy image synthesis.",
-      "summary_zh": "修复实景推理种子、计时与掩码路径处理",
+      "tag": "Rain Synth",
       "language": "Python",
       "stars": 0,
       "forks": 0,
@@ -2048,7 +2039,7 @@
       },
       {
         "date": "2026-12-09",
-        "count": 10,
+        "count": 11,
         "level": 2
       }
     ]
