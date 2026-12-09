@@ -3,15 +3,15 @@
   "since_year": "2026",
   "synced_date": "2026-12-09",
   "metrics": {
-    "stars": 96,
+    "stars": 97,
     "forks": 5,
     "public_repos": 12,
     "own_repos": 5,
     "fork_repos": 7,
     "followers": 1,
     "following": 2,
-    "contributions_total": 215,
-    "commits": 161,
+    "contributions_total": 216,
+    "commits": 162,
     "prs": 38,
     "issues": 0,
     "reviews": 0,
@@ -53,11 +53,11 @@
   },
   "flagship": {
     "name": "antigravity-codex-monitor",
-    "stars": 95,
+    "stars": 96,
     "forks": 5,
     "open_issues": 0,
-    "releases": 36,
-    "latest_tag": "v2.6.0",
+    "releases": 37,
+    "latest_tag": "v2.6.1",
     "latest_date": "2026-12",
     "language": "Python",
     "license": "MIT",
@@ -67,8 +67,7 @@
   "companions": [
     {
       "name": "dsh-tray-restart-on-update",
-      "kind": "Original",
-      "accent": "slate_teal",
+      "kind": "原创",
       "tag": "v0.1.0",
       "language": "JavaScript",
       "stars": 0,
@@ -77,9 +76,8 @@
     },
     {
       "name": "HRIG",
-      "kind": "Fork · Patch",
-      "accent": "terracotta",
-      "tag": "Rain Synth",
+      "kind": "复现 · 补丁",
+      "tag": "2026-11",
       "language": "Python",
       "stars": 0,
       "forks": 0,
@@ -2029,7 +2027,7 @@
       },
       {
         "date": "2026-12-09",
-        "count": 13,
+        "count": 14,
         "level": 2
       }
     ]
