@@ -16,12 +16,10 @@ import html
 import json
 import math
 import os
-import random
 import re
 import sys
 import urllib.error
 import urllib.request
-from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -233,6 +231,9 @@ def _round_path(d: str) -> str:
 # Noto Serif SC 2.02, Adobe (2017-2023), SIL OFL 1.1, wght=440.
 # Keep these as vector outlines so snapshot builds need no extra font files.
 SERIF_OUTLINES = {
+    0x96F6: (1000, "M307 91Q396 85 458.5 69.5Q521 54 561.0 34.0Q601 14 621.5 -7.0Q642 -28 644.5 -45.5Q647 -63 636.0 -72.5Q625 -82 604 -79Q581 -58 544.5 -35.5Q508 -13 465.5 8.5Q423 30 380.5 47.5Q338 65 300 76ZM682 207 727 248 800 177Q794 171 784.0 170.0Q774 169 757 168Q728 148 684.0 120.0Q640 92 595.5 65.5Q551 39 516 20L504 30Q523 46 549.5 69.5Q576 93 603.5 118.0Q631 143 655.0 166.5Q679 190 694 207ZM440 342Q483 330 508.5 314.0Q534 298 546.0 281.5Q558 265 558.5 250.5Q559 236 551.5 227.0Q544 218 531.5 217.0Q519 216 506 226Q497 252 474.0 283.0Q451 314 429 335ZM509 432Q542 398 594.5 370.0Q647 342 710.5 322.0Q774 302 840.0 289.5Q906 277 964 274L962 261Q938 254 921.5 240.5Q905 227 900 206Q821 221 744.5 250.0Q668 279 602.5 322.0Q537 365 491 418ZM520 421Q468 377 395.0 332.5Q322 288 235.5 250.5Q149 213 55 189L45 203Q111 227 175.0 260.0Q239 293 296.5 330.5Q354 368 400.0 407.0Q446 446 476 481L567 435Q563 427 552.5 423.0Q542 419 520 421ZM721 207V177H206L197 207ZM905 665V636H139V665ZM787 478V448H578V478ZM769 567V537H578V567ZM405 480V451H190V480ZM405 569V539H209V569ZM528 501Q527 498 512.5 490.0Q498 482 473 482H463V776H528ZM788 834Q788 834 802.5 823.5Q817 813 837.5 797.0Q858 781 875 766Q871 750 849 750H150L141 779H741ZM853 665 893 706 966 635Q961 631 951.5 629.0Q942 627 928 625Q911 601 883.0 571.0Q855 541 832 520L818 528Q826 546 835.0 571.5Q844 597 852.0 622.5Q860 648 864 665ZM142 703Q161 653 160.0 614.5Q159 576 146.5 550.5Q134 525 116 513Q98 501 78.0 501.5Q58 502 50 519Q43 535 51.0 548.5Q59 562 74 570Q100 586 116.0 623.0Q132 660 124 702Z"),
+    0x4FA7: (1000, "M309 809Q306 801 297.0 794.5Q288 788 271 788Q245 698 210.0 614.0Q175 530 133.0 457.0Q91 384 42 328L27 336Q64 399 98.0 480.0Q132 561 160.5 653.0Q189 745 206 838ZM234 563Q231 556 223.5 551.0Q216 546 203 544V-53Q203 -56 195.0 -61.5Q187 -67 175.5 -71.5Q164 -76 152 -76H139V546L170 586ZM538 615Q535 607 526.0 600.5Q517 594 500 595Q498 489 495.5 400.5Q493 312 483.0 240.0Q473 168 449.5 110.0Q426 52 381.5 6.0Q337 -40 267 -76L252 -58Q325 -11 364.0 50.5Q403 112 419.5 194.0Q436 276 439.0 385.5Q442 495 442 640ZM498 186Q554 165 588.5 139.5Q623 114 640.0 89.0Q657 64 660.5 43.0Q664 22 656.5 8.5Q649 -5 635.0 -7.5Q621 -10 604 2Q598 32 578.5 64.0Q559 96 535.0 126.0Q511 156 486 178ZM311 792 379 762H572L603 801L673 744Q668 739 658.5 734.5Q649 730 633 728V242Q633 239 618.5 231.0Q604 223 584 223H576V733H367V221Q367 217 354.5 209.0Q342 201 319 201H311V762ZM948 807Q946 797 937.5 790.0Q929 783 911 781V13Q911 -12 905.0 -31.5Q899 -51 879.0 -62.5Q859 -74 816 -79Q815 -64 810.5 -53.0Q806 -42 796 -33Q786 -26 767.5 -20.0Q749 -14 720 -10V5Q720 5 734.0 4.0Q748 3 767.5 1.5Q787 0 804.0 -1.0Q821 -2 828 -2Q842 -2 846.5 2.5Q851 7 851 18V818ZM803 699Q802 689 794.0 682.0Q786 675 767 673V170Q767 166 760.5 161.0Q754 156 743.5 152.0Q733 148 721 148H710V709Z"),
+    0x680F: (1000, "M890 79Q890 79 898.5 72.0Q907 65 921.0 54.0Q935 43 950.0 30.0Q965 17 977 5Q973 -11 951 -11H330L322 19H842ZM817 366Q817 366 825.5 359.0Q834 352 847.5 341.5Q861 331 875.5 318.5Q890 306 903 294Q899 278 876 278H443L435 307H770ZM885 795Q881 788 872.0 782.5Q863 777 847 777Q816 715 777.0 648.5Q738 582 702 533L686 541Q701 578 719.0 626.5Q737 675 755.0 728.0Q773 781 787 830ZM452 819Q504 791 535.0 760.5Q566 730 580.5 702.0Q595 674 596.5 651.0Q598 628 590.0 613.5Q582 599 568.0 597.0Q554 595 538 609Q535 643 519.5 680.0Q504 717 483.0 752.0Q462 787 440 812ZM867 614Q867 614 875.5 607.0Q884 600 897.5 589.0Q911 578 925.5 565.5Q940 553 953 542Q949 526 926 526H394L386 555H820ZM249 483Q302 461 334.5 436.5Q367 412 382.0 389.5Q397 367 399.0 347.5Q401 328 393.5 316.0Q386 304 372.0 302.5Q358 301 341 312Q335 339 318.0 368.5Q301 398 279.5 426.5Q258 455 238 476ZM292 832Q291 821 283.5 813.5Q276 806 257 803V-55Q257 -59 249.0 -65.0Q241 -71 230.0 -75.5Q219 -80 208 -80H194V842ZM249 590Q225 462 174.5 349.5Q124 237 43 145L28 158Q69 221 99.0 294.0Q129 367 150.0 446.5Q171 526 183 606H249ZM335 662Q335 662 348.5 651.0Q362 640 380.5 623.5Q399 607 414 592Q410 576 388 576H48L40 606H291Z"),
     0x53CC: (1000, "M117 597Q203 533 268 464Q333 395 379 328Q424 262 450 203Q468 161 472 130Q476 99 470 80Q463 61 452 55Q440 50 426 60Q411 71 400 99Q388 149 362 212Q336 275 297 343Q258 410 209 473Q160 537 103 587ZM574 747Q594 569 644 423Q695 277 778 166Q861 55 977 -18L974 -28Q949 -30 930 -44Q912 -58 906 -80Q747 40 661 250Q574 459 551 741ZM360 750 403 795 481 723Q476 715 467 713Q459 711 442 709Q427 601 402 492Q376 383 332 279Q288 175 219 83Q149 -8 47 -81L33 -69Q114 6 173 101Q232 196 272 303Q311 411 335 524Q359 638 370 750ZM827 750 873 797 953 722Q947 715 938 712Q930 709 912 707Q896 611 870 518Q844 425 804 339Q765 252 707 175Q649 98 570 33Q490 -33 383 -83L371 -70Q481 -3 562 86Q643 176 698 282Q754 389 788 507Q821 625 839 750ZM409 750V721H60L51 750ZM872 750V721H494L485 750Z"),
     0x6267: (1000, "M740 598 780 642 863 572Q852 560 821 555Q818 501 818 438Q818 375 822 312Q825 249 834 192Q843 136 858 94Q873 53 895 33Q907 22 913 39Q921 62 928 87Q935 112 941 138L953 136L942 -3Q957 -25 960 -41Q963 -57 955 -66Q939 -84 913 -75Q887 -67 863 -46Q821 -11 798 56Q774 124 764 212Q753 301 751 400Q749 499 749 598ZM42 324Q72 333 127 353Q182 372 253 399Q324 425 398 454L403 440Q350 409 276 364Q202 318 104 264Q100 245 83 238ZM293 828Q291 817 283 810Q274 803 256 801V18Q256 -10 250 -30Q244 -50 224 -62Q204 -75 161 -79Q160 -63 157 -50Q153 -37 145 -29Q136 -19 121 -14Q106 -8 80 -4V12Q80 12 91 11Q103 10 119 9Q135 8 149 7Q164 6 169 6Q181 6 185 10Q189 14 189 23V839ZM333 668Q333 668 341 661Q348 654 360 643Q372 632 385 619Q398 606 408 595Q404 579 382 579H51L43 608H291ZM422 417Q509 390 567 357Q624 324 657 291Q690 258 703 229Q716 201 713 181Q710 160 695 154Q680 147 658 159Q645 192 617 226Q590 261 555 294Q521 327 483 356Q446 386 412 406ZM662 819Q660 808 652 801Q645 794 626 792Q624 684 618 580Q613 475 597 379Q581 282 547 196Q514 111 456 41Q398 -29 307 -80L295 -63Q368 -10 416 62Q463 134 490 221Q518 308 530 407Q543 505 547 612Q550 719 551 831ZM791 598V568H414L405 598Z"),
     0x5668: (1000, "M606 541Q652 535 680 522Q708 508 721 492Q735 477 736 462Q738 448 731 437Q724 426 711 424Q698 422 682 431Q671 456 645 485Q620 515 595 533ZM579 420Q641 361 736 322Q831 282 976 266L974 255Q959 250 950 231Q940 213 937 186Q839 212 771 245Q703 278 654 320Q606 362 566 413ZM537 507Q530 489 498 492Q462 431 400 370Q339 309 249 259Q160 208 36 173L28 185Q138 228 218 286Q298 345 352 412Q406 478 437 545ZM870 482Q870 482 879 475Q888 468 902 456Q916 445 932 432Q948 419 961 407Q957 391 934 391H51L43 421H820ZM769 230 806 272 890 208Q885 202 873 197Q862 192 847 188V-42Q847 -45 837 -50Q827 -55 814 -59Q801 -63 789 -63H779V230ZM610 -58Q610 -61 602 -67Q593 -72 581 -76Q568 -80 553 -80H543V230V263L615 230H811V201H610ZM813 17V-12H574V17ZM370 230 407 271 488 209Q484 203 473 198Q462 193 447 190V-36Q447 -39 437 -44Q428 -49 415 -54Q402 -58 390 -58H380V230ZM221 -63Q221 -66 213 -72Q204 -77 192 -81Q179 -85 164 -85H155V230V241L174 254L226 230H417V201H221ZM415 17V-12H189V17ZM788 777 826 818 909 755Q905 749 893 743Q881 738 867 735V527Q867 525 857 520Q847 515 834 511Q821 507 809 507H798V777ZM620 536Q620 533 612 528Q603 523 590 519Q578 515 563 515H553V777V808L625 777H826V747H620ZM832 585V555H579V585ZM367 777 405 817 486 755Q481 749 470 744Q459 739 445 736V545Q445 542 435 537Q425 532 413 527Q400 523 388 523H377V777ZM209 504Q209 501 200 495Q192 490 179 486Q167 482 152 482H142V777V809L213 777H413V747H209ZM414 585V555H175V585Z"),
@@ -851,11 +852,11 @@ def render_scroll(_data: dict[str, Any], mode: str) -> str:
     masthead = at.text(focus, 32, 59, "cjk-serif-600", 27, t["ink_deep"], tracking=.045)
     seal_x = 32 + at.measure(focus, "cjk-serif-600", 27, .045) + 24
     seal = embedded_png("seal-linyu", mode, seal_x, 24, 45, 45)
-    painting = embedded_png("scroll-painting", mode, 0, 82, 840, 238.4)
+    painting = embedded_png("scroll-painting", mode, 0, 72, 840, 238.4)
     rain = []
     for i in range(20):
         x = 58 + i * 39 + (i % 4) * 4
-        y = 101 + (i * 17) % 61
+        y = 91 + (i * 17) % 61
         length = 11 + (i % 4) * 4
         rain.append(
             f'<line class="rain" x1="{x}" y1="{y}" x2="{x - length * .24:.1f}" y2="{y + length}" '
@@ -864,9 +865,9 @@ def render_scroll(_data: dict[str, Any], mode: str) -> str:
     waves = "".join(
         f'<ellipse class="ripple" cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" '
         f'style="animation-delay:{delay}s"/>'
-        for x, y, rx, ry, delay in ((306, 253, 14, 2, -2.8), (398, 254, 18, 2.4, -1.4), (492, 268, 13, 1.8, -4.3))
+        for x, y, rx, ry, delay in ((306, 243, 14, 2, -2.8), (398, 244, 18, 2.4, -1.4), (492, 258, 13, 1.8, -4.3))
     )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="356" viewBox="0 0 840 356" role="img" aria-label="{focus} · 林雨长卷">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="316" viewBox="0 0 840 316" role="img" aria-label="{focus} · 林雨长卷">
 <defs>
 {at.defs_xml()}
 <style>
@@ -889,7 +890,7 @@ def render_scroll(_data: dict[str, Any], mode: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Spread 2: Flagship (840 x 296)
+# Spread 2: Flagship (840 x 316)
 # ---------------------------------------------------------------------------
 
 def render_flagship(data: dict[str, Any], mode: str) -> str:
@@ -897,566 +898,75 @@ def render_flagship(data: dict[str, Any], mode: str) -> str:
     at = GlyphAtlas(f"fg{t['suffix']}_")
     fg = data["flagship"]
     tag = fg["latest_tag"]
-    badge_width = at.measure(tag, "mono-600", 18) + 26
-    seal = embedded_png("seal-zhu", mode, 32, 22, 28, 28)
+    badge_width = at.measure(tag, "mono-600", 15) + 26
     stars = fmt_int(fg["stars"])
-    stars_right = 32 + at.measure(stars, "sans-600", 54, -0.03)
-    divider_x = max(188, stars_right + 17)
-    releases_x = divider_x + 43
+    star_size = min(44, 143 / at.measure(stars, "sans-700", 1))
     labels = [
-        at.text("代表作品", 72, 43, "cjk-serif-600", 18, t["ink_deep"], tracking=0.08),
-        at.text(tag, 808 - badge_width / 2, 43, "mono-600", 18, t["seal"], anchor="middle"),
-        at.text(FLAGSHIP_REPO, 32, 108, "sans-600", 42, t["ink"], tracking=-0.03),
-        at.text("Antigravity 原生双执行器调度与监控面板", 32, 146, "cjk-serif-400", 21, t["ink_deep"]),
-        at.text(stars, 32, 234, "sans-600", 54, t["ink"], tracking=-0.03),
-        at.text("Stars", 54, 263, "sans-500", 17, t["ink_mid"]),
-        at.text(fmt_int(fg["releases"]), releases_x, 234, "sans-600", 54, t["ink"], tracking=-0.03),
-        at.text("Releases", releases_x + 22, 263, "sans-500", 17, t["ink_mid"]),
-        at.text("Codex", 479, 224, "sans-600", 18, t["seal"], anchor="middle"),
-        at.text("DSH", 756, 197, "sans-600", 18, t["mineral"], anchor="middle"),
+        at.text("代表作品", 48, 33, "cjk-serif-600", 17, t["ink_deep"], tracking=.08),
+        at.text(tag, 808 - badge_width / 2, 32, "mono-600", 15, t["seal"], anchor="middle"),
+        at.text(FLAGSHIP_REPO, 32, 113, "sans-600", 30, t["ink"], tracking=-.02),
+        at.text("Antigravity 原生双执行器调度与监控面板", 32, 145, "cjk-serif-400", 16.5, t["ink_deep"]),
+        at.text(stars, 32, 232, "sans-700", star_size, t["ink"]),
+        at.text("Stars", 54, 260, "sans-500", 16, t["ink_mid"]),
     ]
-    equalizer = "".join(
-        f'<rect class="eq" x="{704 + 10 * i}" y="{258 - h}" width="4" height="{h}" rx="2" '
-        f'style="animation-delay:{-0.17 * i:.2f}s"/>'
-        for i, h in enumerate((10, 22, 15, 26, 12))
-    )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="296" viewBox="0 0 840 296" role="img" aria-label="{FLAGSHIP_REPO}">
-  <defs>
-{at.defs_xml()}
-    <linearGradient id="sweep">
-      <stop stop-color="{t['seal']}" stop-opacity="0"/>
-      <stop offset=".45" stop-color="{t['seal']}"/>
-      <stop offset=".8" stop-color="{t['ochre']}"/>
-      <stop offset="1" stop-color="{t['ochre']}" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="metric-divider" x2="0" y2="1">
-      <stop stop-color="{t['ink_soft']}" stop-opacity="0"/>
-      <stop offset=".48" stop-color="{t['ink_soft']}" stop-opacity=".63"/>
-      <stop offset="1" stop-color="{t['ink_soft']}" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="track"><rect x="444" y="254" width="222" height="5" rx="2.5"/></clipPath>
-    <style>
-      @keyframes sweep {{0%{{transform:translateX(0)}} 100%{{transform:translateX(280px)}}}}
-      @keyframes pulse {{0%{{opacity:.45}} 50%{{opacity:1}} 100%{{opacity:.45}}}}
-      @keyframes equalize {{0%{{transform:scaleY(.55)}} 50%{{transform:scaleY(1)}} 100%{{transform:scaleY(.55)}}}}
-      .sweep {{ animation:sweep 3.4s linear infinite; }}
-      .dot {{ animation:pulse 2.4s ease-in-out infinite; }}
-      .eq {{ transform-box:fill-box; transform-origin:bottom; animation:equalize 1.8s ease-in-out infinite; }}
-      @media(prefers-reduced-motion:reduce) {{
-        .sweep,.dot,.eq {{ animation:none; }}
-        .sweep {{ transform:translateX(126px); }}
-      }}
-    </style>
-  </defs>
-  <rect x=".5" y=".5" width="839" height="295" rx="15" fill="{t['paper']}" stroke="{t['paper_border']}"/>
-  <rect x="{808 - badge_width:.2f}" y="22" width="{badge_width:.2f}" height="28" rx="14" fill="{t['seal_soft']}"/>
-  <path d="M32 62H808M32 167H808" stroke="{t['paper_border']}"/>
-  <rect x="{divider_x:.1f}" y="185" width="1" height="87" fill="url(#metric-divider)"/>
-  <path d="m40 250 2.05 4.3 4.75.55-3.5 3.2.96 4.65L40 260.35l-4.26 2.35.96-4.65-3.5-3.2 4.75-.55Z" fill="{t['seal']}"/>
-  <g transform="translate({releases_x + 2:.1f} 250)" fill="none" stroke="{t['mineral']}" stroke-width="1.25" stroke-linejoin="round">
-    <path d="M0 6.5 6.5 0H12v5.5L5.5 12Z"/><circle cx="9.2" cy="2.8" r=".65" fill="{t['mineral']}"/>
-  </g>
-  <path d="M33 276h22m{releases_x - 54:.1f} 0h22" stroke="{t['rule_strong']}" stroke-width=".8"/>
-  <rect x="464" y="174" width="344" height="86" rx="10" fill="{t['fx_back_bg']}" stroke="{t['fx_back_line']}"/>
-  <rect x="482" y="188" width="114" height="6" rx="3" fill="{t['fx_back_muted']}" opacity=".7"/>
-  <rect x="608" y="188" width="56" height="6" rx="3" fill="{t['fx_back_muted']}" opacity=".38"/>
-  <rect x="722" y="178" width="68" height="26" rx="13" fill="{t['mineral_soft']}"/>
-  <rect x="424" y="208" width="350" height="72" rx="10" fill="{t['fx_shadow']}" opacity=".11"/>
-  <rect x="420" y="205" width="350" height="72" rx="10" fill="{t['fx_front_bg']}" stroke="{t['fx_front_line']}"/>
-  <rect x="438" y="207" width="82" height="25" rx="12.5" fill="{t['seal_soft']}"/>
-  <circle class="dot" cx="744" cy="217" r="4" fill="{t['seal']}"/>
-  <rect x="444" y="236" width="146" height="6" rx="3" fill="{t['ink_soft']}" opacity=".55"/>
-  <rect x="601" y="236" width="65" height="6" rx="3" fill="{t['ink_soft']}" opacity=".26"/>
-  <rect x="444" y="254" width="222" height="5" rx="2.5" fill="{t['fx_front_line']}"/>
-  <g clip-path="url(#track)"><rect class="sweep" x="386" y="254" width="58" height="5" fill="url(#sweep)"/></g>
-  <g fill="{t['mineral']}" opacity=".78">{equalizer}</g>
-{seal}
-{chr(10).join(labels)}
-</svg>
-"""
-
-
-# ---------------------------------------------------------------------------
-# Spread 3: contribution animation
-# ---------------------------------------------------------------------------
-
-GRID_COLS, GRID_ROWS = 53, 7
-CELL, PITCH = 12, 15.2
-GRID_W, GRID_X, GRID_Y = 802.4, 18.8, 18
-GRID_RIGHT = GRID_X + GRID_W
-PADDLE_Y, PADDLE_HALF, BALL_RADIUS = 142, 29, 4.6
-Point = tuple[float, float]
-Slot = tuple[int, int]
-Waypoint = tuple[float, Point]
-
-
-@dataclass(frozen=True)
-class Hit:
-    at: float
-    slot: Slot
-    lane: int
-
-
-@dataclass
-class Timeline:
-    duration: float
-    hits: list[Hit]
-    routes: list[list[Waypoint]]
-
-
-def center(slot: Slot) -> Point:
-    col, row = slot
-    return GRID_X + col * PITCH + CELL / 2, GRID_Y + row * PITCH + CELL / 2
-
-
-def active_cells(data: dict[str, Any]) -> dict[Slot, int]:
-    cells = {}
-    weeks = data["calendar_weeks"][-GRID_COLS:]
-    for col, week in enumerate(weeks, start=GRID_COLS - len(weeks)):
-        for day in week:
-            row = (dt.date.fromisoformat(day["date"]).weekday() + 1) % GRID_ROWS
-            level = max(0, min(4, int(day["level"])))
-            if level:
-                cells[col, row] = level
-    return cells
-
-
-def synthetic_cells() -> dict[Slot, int]:
-    rng = random.Random(101010)
-    # Bursts of weekday activity separated by quiet weeks, with rarer weekend work.
-    activity = [0.12 + rng.random() ** 2 * 0.88 for _ in range(GRID_COLS)]
-    activity[0] = activity[-1] = 1
-    scores = [
-        (rng.random() ** (1 / (strength * (0.50 if row in (0, 6) else 1))), (col, row))
-        for col, strength in enumerate(activity)
-        for row in range(GRID_ROWS)
-    ]
-    slots = [slot for _, slot in sorted(scores, reverse=True)[:92]]
-    return dict(zip(slots, rng.choices([1, 2, 3, 4], weights=[46, 28, 17, 9], k=len(slots))))
-
-
-def snake_route(slots: list[Slot], lane: int) -> tuple[list[Waypoint], list[Hit]]:
-    edge = slots[0] if lane == 0 else slots[-1]
-    direction = -1 if lane == 0 else 1
-    col, row = edge
-    current = (max(0, min(GRID_COLS - 1, col + direction * 2)), row)
-    remaining = set(slots)
-    clock = 0.0
-    points = [(clock, center(current))]
-    hits = []
-    while remaining:
-        col, row = current
-        target = min(remaining, key=lambda s: (abs(col - s[0]) + abs(row - s[1]), s[0], s[1]))
-        # A full horizontal or vertical run is one linear CSS segment.
-        for corner in ((target[0], row), target):
-            if corner != current:
-                clock += abs(current[0] - corner[0]) + abs(current[1] - corner[1])
-                points.append((clock, center(corner)))
-                current = corner
-        hits.append(Hit(clock, target, lane))
-        remaining.remove(target)
-        if remaining:
-            clock += 3
-            points.append((clock, center(current)))
-    return points, hits
-
-
-def snake_timeline(slots: list[Slot]) -> Timeline:
-    duration = min(26.0, 9 + len(slots) * .17)
-    start, finish = .035 * duration, .92 * duration
-    middle = (len(slots) + 1) // 2
-    routes, result = [], []
-    for lane, group in enumerate((slots[:middle], slots[middle:])):
-        if not group:
-            continue
-        points, hits = snake_route(group, lane)
-        span = points[-1][0]
-        factor = (finish - start) / span if span else 0
-        origin = start if span else finish
-        routes.append([(origin + at * factor, point) for at, point in points])
-        result.extend(Hit(origin + hit.at * factor, hit.slot, lane) for hit in hits)
-    return Timeline(duration, sorted(result, key=lambda hit: (hit.at, hit.lane)), routes)
-
-
-def koi_timeline(slots: list[Slot]) -> Timeline:
-    duration = min(26.0, 9 + len(slots) * .17)
-    if not slots:
-        return Timeline(duration, [], [])
-    positions = {slot: center(slot) for slot in slots}
-    first_x, first_y = positions[slots[0]]
-    start = (max(GRID_X + 2, first_x - 25), first_y)
-    route = [start]
-    order = []
-    remaining = set(slots)
-    while remaining:
-        slot = min(remaining, key=lambda s: (math.dist(route[-1], positions[s]), s))
-        remaining.remove(slot)
-        order.append(slot)
-        route.append(positions[slot])
-    # Shorten the nearest-neighbor route by uncrossing pairs of edges.
-    while True:
-        improved = False
-        for i in range(len(order) - 1):
-            for j in range(i + 1, len(order)):
-                a, b, c = route[i], route[i + 1], route[j + 1]
-                saving = math.dist(a, b) - math.dist(a, c)
-                if j + 2 < len(route):
-                    d = route[j + 2]
-                    saving += math.dist(c, d) - math.dist(b, d)
-                if saving > .01:
-                    route[i + 1:j + 2] = reversed(route[i + 1:j + 2])
-                    order[i:j + 1] = reversed(order[i:j + 1])
-                    improved = True
-        if not improved:
-            break
-    # Allocate extra travel time locally around painted cells.
-    weights = [math.dist(a, b) / PITCH + 2 for a, b in zip(route, route[1:])]
-    at = .35
-    scale = (duration - 1.8 - at) / sum(weights)
-    points, hits = [(at, start)], []
-    for slot, point, weight in zip(order, route[1:], weights):
-        at += weight * scale
-        points.append((at, point))
-        hits.append(Hit(at, slot, 0))
-    return Timeline(duration, hits, [points])
-
-
-def brick_collision(ball: Point, velocity: Point, slot: Slot) -> tuple[float, Point] | None:
-    """Sweep the orb against the brick's faces and rounded contact corners."""
-    x, y = ball
-    dx, dy = velocity
-    cx, cy = center(slot)
-    left, right = cx - CELL / 2, cx + CELL / 2
-    top, bottom = cy - CELL / 2, cy + CELL / 2
-    r = BALL_RADIUS
-    candidates = []
-    if (x < left - r and dx <= 0 or x > right + r and dx >= 0
-            or y < top - r and dy <= 0 or y > bottom + r and dy >= 0):
-        return None
-    if dx:
-        nx = -1 if dx > 0 else 1
-        travel = ((left if dx > 0 else right) + nx * r - x) / dx
-        if travel > 1e-7 and top <= y + travel * dy <= bottom:
-            candidates.append((travel, (nx, 0)))
-    if dy:
-        ny = -1 if dy > 0 else 1
-        travel = ((top if dy > 0 else bottom) + ny * r - y) / dy
-        if travel > 1e-7 and left <= x + travel * dx <= right:
-            candidates.append((travel, (0, ny)))
-    for corner_x, sx in ((left, -1), (right, 1)):
-        for corner_y, sy in ((top, -1), (bottom, 1)):
-            ox, oy = x - corner_x, y - corner_y
-            along = ox * dx + oy * dy
-            discriminant = along ** 2 - (ox ** 2 + oy ** 2 - r ** 2)
-            if discriminant <= 0 or along >= 0:
-                continue
-            travel = -along - math.sqrt(discriminant)
-            nx, ny = ox + travel * dx, oy + travel * dy
-            if travel > 1e-7 and sx * nx >= 0 and sy * ny >= 0:
-                candidates.append((travel, (nx / r, ny / r)))
-    return min(candidates, default=None)
-
-
-def aim_rebound(ball: Point, dx_in: float, bricks: set[Slot]) -> tuple[Point, Point]:
-    x, y = ball
-    slot = min(bricks, key=lambda s: (math.dist(ball, center(s)), s))
-    cx, cy = center(slot)
-    # A small English adjustment still sends the orb through the chosen brick.
-    vx, vy = cx - x + 2.5 * dx_in, cy - y
-    length = math.hypot(vx, vy)
-    dx, dy = vx / length, vy / length
-    paddle_x = min(GRID_RIGHT - PADDLE_HALF, max(GRID_X + PADDLE_HALF, x - 23 * dx))
-    return (dx, dy), (paddle_x, PADDLE_Y)
-
-
-def breakout_timeline(slots: list[Slot]) -> Timeline:
-    duration = 18 + min(1, len(slots) / 92) * 3.6
-    remaining = set(slots)
-    if not remaining:
-        return Timeline(duration, [], [])
-    paddle_line = PADDLE_Y - BALL_RADIUS
-    left_wall, right_wall = GRID_X + BALL_RADIUS, GRID_RIGHT - BALL_RADIUS
-    anchor_x = center(slots[len(slots) // 2])[0]
-    ball = (min(right_wall - 1, anchor_x), paddle_line)
-    velocity, paddle = aim_rebound(ball, 0, remaining)
-    traveled = 0.0
-    vertices, bounces, impacts = [(0.0, ball)], [(0.0, paddle)], []
-    while remaining:
-        x, y = ball
-        dx, dy = velocity
-        collisions = []
-        if dx:
-            wall = right_wall if dx > 0 else left_wall
-            collisions.append(((wall - x) / dx, (-1 if dx > 0 else 1, 0), None))
-        if dy < 0:
-            collisions.append(((10 - y) / dy, (0, 1), None))
-        if dy > 0:
-            collisions.append(((paddle_line - y) / dy, (0, -1), None))
-        for slot in sorted(remaining):
-            impact = brick_collision(ball, velocity, slot)
-            if impact:
-                collisions.append((*impact, slot))
-        distance, normal, slot = min(collisions, key=lambda c: c[0])
-        ball = (x + distance * dx, y + distance * dy)
-        # Weight the incoming leg at each hit while keeping every leg linear.
-        traveled += distance / PITCH + (1.7 if slot is not None else 0)
-        vertices.append((traveled, ball))
-        if slot is not None:
-            remaining.remove(slot)
-            impacts.append((traveled, slot))
-        if slot is None and dy > 0 and normal == (0, -1):
-            velocity, paddle = aim_rebound(ball, dx, remaining)
-            bounces.append((traveled, paddle))
-            continue
-        nx, ny = normal
-        dot = dx * nx + dy * ny
-        vx, vy = dx - 2 * dot * nx, dy - 2 * dot * ny
-        if slot is not None and abs(vy) < .08:
-            # Preserve the reflected direction with enough lift to leave shallow ricochets.
-            vy = math.copysign(.08, vy)
-            vx = math.copysign(math.sqrt(1 - vy ** 2), vx)
-        velocity = vx, vy
-    scale = (duration - 1.35 - .45) / traveled
-    routes = [[(.45 + at * scale, point) for at, point in path] for path in (vertices, bounces)]
-    hits = [Hit(.45 + at * scale, slot, 0) for at, slot in impacts]
-    return Timeline(duration, hits, routes)
-
-
-TIMELINES = {"a": snake_timeline, "b": koi_timeline, "c": breakout_timeline}
-
-
-def pct(at: float, duration: float) -> str:
-    return f"{100 * at / duration:.5f}".rstrip("0").rstrip(".") + "%"
-
-
-def translations(name: str, route: list[Waypoint], duration: float, horizontal: bool = False) -> str:
-    frames = [(0.0, route[0][1]), *route, (duration, route[-1][1])]
-    # Keep holds and corners. Repeated positions at the same rounded time share a frame.
-    positions = {}
-    for at, (x, y) in frames:
-        positions[pct(at, duration)] = (
-            f"translateX({x:.2f}px)" if horizontal else f"translate({x:.2f}px,{y:.2f}px)"
-        )
-    return f"@keyframes {name}{{" + "".join(
-        f"{at}{{transform:{position}}}" for at, position in positions.items()
-    ) + "}"
-
-
-def brush_body(scheme: str, tone: str, theme: dict[str, Any], name: str) -> str:
-    koi = scheme == "b"
-    colors = ([theme["ink_deep"]] * 3 + [theme["ink_mid"]] * 2 + [theme["ink_soft"]] * 2
-              if koi else [tone] * 5)
-    parts = []
-    for i, color in reversed(list(enumerate(colors, start=1))):
-        radius = 5.75 - (0.59 if koi else .72) * i
-        opacity = .92 - i * .085
-        delay = i * (.029 if koi else .043)
-        fins = (
-            f'<path d="M-2-1q-3-6-7-5l3 5M2 1q3 6 7 5l-3-5" fill="{tone}" opacity=".72"/>'
-            if koi and i == 1 else ""
-        )
-        parts.append(
-            f'<g class="move" style="--move:{name};--lag:{delay:.3f}s">{fins}'
-            f'<circle r="{radius:.2f}" fill="{color}" opacity="{opacity:.2f}"/></g>'
-        )
-    parts.append(
-        f'<g class="move" style="--move:{name}"><circle r="5.85" fill="{tone}"/>'
-        f'<path d="M-3 .2Q-2.5-3.5 1-3.6" stroke="{theme["seal_text"]}" stroke-width="1" '
-        f'stroke-linecap="round" fill="none" opacity=".65"/>'
-        f'<circle cx="2.35" cy="-1.2" r="1.1" fill="{theme["seal_text"]}"/></g>'
-    )
-    return '<g class="actor">' + "".join(parts) + '</g>'
-
-
-def progress_color(scheme: str, theme: dict[str, Any], level: int, lane: int, index: int, size: int) -> str:
-    if scheme != "a":
-        return theme["levels"][level]
-    tone = theme["seal" if lane == 0 else "mineral"]
-    ink = theme["levels"][1]
-    mix = .66 + .34 * (index + 1) / size
-    return "#" + "".join(
-        f"{round(int(ink[i:i + 2], 16) * (1 - mix) + int(tone[i:i + 2], 16) * mix):02x}"
-        for i in (1, 3, 5)
-    )
-
-
-def render_ink_pulse(cells: dict[Slot, int], mode: str, scheme: str, plan: Timeline) -> str:
-    t = THEMES[mode]
-    koi, breakout = scheme == "b", scheme == "c"
-    height, bar_y = (236, 168) if breakout else (216, 146)
-    duration, hits = plan.duration, plan.hits
-    seal = embedded_png("seal-lin", mode, GRID_RIGHT - 30, bar_y + 24, 30, 30)
-    css = [
-        f"svg{{--cycle:{duration:.5f}s}}",
-        ".e{animation:var(--event) var(--cycle) step-end infinite}",
-        ".f{opacity:0;animation:var(--flash) var(--cycle) linear infinite}",
-        ".move{animation:var(--move) var(--cycle) linear var(--lag,0s) infinite backwards}",
-        ".actor{animation:presence var(--cycle) linear infinite}",
-    ]
-    empty = [
-        f'<use href="#cell" x="{GRID_X + col * PITCH:.1f}" y="{GRID_Y + row * PITCH:.1f}"/>'
-        for col in range(GRID_COLS) for row in range(GRID_ROWS)
-    ]
-    active, progress, actors, cursor = [], [], [], []
-    lane_sizes = [sum(hit.lane == lane for hit in hits) for lane in (0, 1)]
-    counts = [0, 0]
-    for n, hit in enumerate(hits):
-        time = pct(hit.at, duration)
-        after = pct(hit.at + (.33 if koi else .21), duration)
-        x, y = center(hit.slot)
-        tone = t["mineral"] if hit.lane == 1 else t["seal"]
-        level = cells[hit.slot]
-        css.append(f"@keyframes e{n}{{0%{{opacity:var(--off,0)}}{time},100%{{opacity:var(--on,1)}}}}")
-        effect = f'<rect x="{x - 6:.1f}" y="{y - 6:.1f}" width="12" height="12" rx="3.2" fill="{tone}"'
-        if koi:
-            active.append(f'<circle class="e" style="--event:e{n};--off:1;--on:0" cx="{x:.1f}" cy="{y:.1f}" r="1.45" fill="{t["levels"][2]}"/>')
-            effect = f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="none" stroke="{t["levels"][level]}"'
-        css.append(
-            f"@keyframes f{n}{{0%{{opacity:0;animation-timing-function:step-end}}"
-            f"{time}{{opacity:.96{';r:4px' if koi else ''}}}"
-            f"{after},100%{{opacity:0{';r:10px' if koi else ''}}}}}"
-        )
-        active.append(
-            f'<use class="e" href="#square" x="{x - 6:.1f}" y="{y - 6:.1f}" '
-            f'fill="{t["levels"][level]}" style="--event:e{n}{";--off:1;--on:0" if not koi else ""}"/>'
-            f'{effect} class="f" style="--flash:f{n}"/>'
-        )
-        step = GRID_W / len(hits)
-        index = counts[hit.lane]
-        counts[hit.lane] += 1
-        start = GRID_RIGHT - (index + 1) * step if hit.lane == 1 else GRID_X + index * step
-        color = progress_color(scheme, t, level, hit.lane, index, lane_sizes[hit.lane])
-        progress.append(
-            f'<rect class="e" x="{start:.4f}" y="{bar_y}" width="{step:.4f}" height="14" '
-            f'fill="{color}" style="--event:e{n}"/>'
-        )
-        cursor.append((hit.at, (start + step, bar_y + 7)))
-    if hits:
-        fade_in = pct(min(.26, plan.routes[0][0][0]), duration)
-        fade_out = pct(min(duration, hits[-1].at + .48), duration)
-        css.append(
-            f"@keyframes presence{{0%{{opacity:0}}{fade_in},{pct(hits[-1].at, duration)}"
-            f"{{opacity:1}}{fade_out},100%{{opacity:0}}}}"
-        )
-    if breakout:
-        actors.append(f'<path d="M{GRID_X} 145H{GRID_RIGHT}" stroke="{t["rule"]}"/>')
-        if hits:
-            css.extend([
-                translations("orb", plan.routes[0], duration),
-                translations("paddle", plan.routes[1], duration, horizontal=True),
-            ])
-            actors.append(
-                f'<g class="actor"><rect class="move" style="--move:paddle" '
-                f'x="-{PADDLE_HALF}" y="{PADDLE_Y}" width="{2 * PADDLE_HALF}" height="6" rx="3" fill="{t["ink_deep"]}"/>'
-                f'<circle class="move" style="--move:orb;--lag:.052s" r="2.1" fill="{t["seal"]}" opacity=".26"/>'
-                f'<circle class="move" style="--move:orb;--lag:.028s" r="3.25" fill="{t["seal"]}" opacity=".43"/>'
-                f'<g class="move" style="--move:orb"><circle r="{BALL_RADIUS}" fill="{t["seal"]}"/>'
-                f'<circle cx="-1.2" cy="-1.5" r="1.2" fill="{t["seal_text"]}" opacity=".76"/></g></g>'
-            )
-    else:
-        for i, route in enumerate(plan.routes):
-            name = f"brush{i}"
-            css.append(translations(name, route, duration))
-            actors.append(brush_body(scheme, t["seal"] if i == 0 else t["mineral"], t, name))
-    bar_finish = ""
-    if koi and hits:
-        css.append(translations("tip", [(0, (GRID_X, bar_y + 7)), *cursor], duration))
-        bar_finish = f'<g class="actor"><circle class="move" style="--move:tip" r="3.5" fill="{t["seal"]}"/></g>'
-    if scheme == "a" and all(lane_sizes):
-        seam = GRID_X + GRID_W * lane_sizes[0] / len(hits)
-        css.append(
-            "@keyframes meet{0%{opacity:0}92%{opacity:0}94%{opacity:.62}99%,100%{opacity:0}}"
-            ".meet{animation:meet var(--cycle) linear infinite}"
-        )
-        bar_finish = f'<rect class="meet" x="{seam - 15:.3f}" y="{bar_y}" width="30" height="14" fill="url(#seam)" opacity="0"/>'
-    css.append(
-        "@media(prefers-reduced-motion:reduce){.e{animation:none;opacity:var(--on,1)}"
-        ".f,.actor,.meet{display:none}.move{animation:none}}"
-    )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="{height}" viewBox="0 0 840 {height}" role="img">
+    for y, heading, detail in ((196, "Codex · DSH", "双执行器并发调度"), (252, "MCP App", "零 CDP 原生侧栏")):
+        labels.append(at.text(heading, 208, y, "sans-600", 18, t["ink_deep"]))
+        labels.append(at.text(detail, 208, y + 21, "cjk-serif-400", 14, t["ink_mid"]))
+    preview = embedded_png("flagship-preview", mode, 422, 72, 386, 220)
+    frame = 'x="422" y="72" width="386" height="220" rx="10"'
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="316" viewBox="0 0 840 316" role="img" aria-label="{FLAGSHIP_REPO} · {esc(tag)} · {stars} Stars · Codex · DSH">
 <defs>
-<rect id="square" width="12" height="12" rx="3.2"/>
-<use id="cell" href="#square" fill="{t['levels'][0]}" stroke="{t['l0_stroke']}" stroke-width=".5"/>
-<clipPath id="bar"><rect x="{GRID_X}" y="{bar_y}" width="{GRID_W}" height="14" rx="7"/></clipPath>
-<linearGradient id="seam"><stop stop-color="{t['seal_text']}" stop-opacity="0"/><stop offset=".5" stop-color="{t['seal_text']}"/><stop offset="1" stop-color="{t['seal_text']}" stop-opacity="0"/></linearGradient>
-<style>
-{chr(10).join(css)}
-</style>
+{at.defs_xml()}
+  <clipPath id="preview"><rect {frame}/></clipPath>
+  <filter id="shadow" x="-5%" y="-8%" width="110%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+  <linearGradient id="divider" x2="0" y2="1">
+    <stop stop-color="{t['rule_strong']}" stop-opacity="0"/>
+    <stop offset=".5" stop-color="{t['rule_strong']}"/>
+    <stop offset="1" stop-color="{t['rule_strong']}" stop-opacity="0"/>
+  </linearGradient>
 </defs>
-{chr(10).join(empty)}
-{chr(10).join(active)}
-{chr(10).join(actors)}
-<rect x="{GRID_X}" y="{bar_y}" width="{GRID_W}" height="14" rx="7" fill="{t['levels'][0]}" stroke="{t['l0_stroke']}" stroke-width=".5"/>
-<g clip-path="url(#bar)" shape-rendering="crispEdges">
-{chr(10).join(progress)}
-{bar_finish}
-</g>
-{seal}
+<rect x=".5" y=".5" width="839" height="315" rx="15" fill="{t['paper']}" stroke="{t['paper_border']}"/>
+<circle cx="36" cy="27" r="4" fill="{t['seal']}"/>
+<rect x="{808 - badge_width:.2f}" y="14" width="{badge_width:.2f}" height="26" rx="13" fill="{t['seal_soft']}"/>
+<path d="M32 54H808" stroke="{t['paper_border']}"/>
+<rect x="183" y="172" width="1" height="108" fill="url(#divider)"/>
+<path d="m40 247 2.05 4.3 4.75.55-3.5 3.2.96 4.65L40 257.35l-4.26 2.35.96-4.65-3.5-3.2 4.75-.55Z" fill="{t['seal']}"/>
+{chr(10).join(labels)}
+<rect {frame} transform="translate(0 2)" fill="{t['fx_shadow']}" opacity=".14" filter="url(#shadow)"/>
+<g clip-path="url(#preview)">{preview}</g>
+<rect {frame} fill="none" stroke="{t['fx_front_line']}" stroke-width="1"/>
 </svg>
 """
 
 
 NAV_PLAQUES = {
-    "monitor": (FLAGSHIP_REPO, 248, "sans-600", "seal"),
-    "demo": ("在线试玩", 128, "cjk-serif-400", "seal"),
-    "dsh": ("dsh-tray", 129, "sans-600", "mineral"),
-    "hrig": ("HRIG", 97, "sans-600", "ochre"),
-    "all": ("全部仓库", 146, "cjk-serif-400", "mineral"),
+    "monitor": (FLAGSHIP_REPO, "sans-600"),
+    "demo": ("在线试玩", "cjk-serif-400"),
+    "dsh": ("dsh-tray", "sans-600"),
+    "hrig": ("HRIG", "sans-600"),
 }
 
 
 def render_nav(key: str, mode: str) -> str:
-    label, width, font, accent = NAV_PLAQUES[key]
+    label, font = NAV_PLAQUES[key]
     t = THEMES[mode]
     at = GlyphAtlas(f"nv{t['suffix']}_")
-    size = 16
-    label_width = at.measure(label, font, size, .015)
-    arrow_x = (width + label_width) / 2 + 3
-    label_x = arrow_x - label_width - 8
-    if key in ("monitor", "demo"):
-        ink = "#F8F2E8"
-        seam = NAV_PLAQUES["monitor"][1]
-        offset = 0 if key == "monitor" else -seam
-        wash = "#26312E" if mode == "light" else "#31403A"
-        vermilion = "#903B2D" if mode == "light" else "#9C4434"
-        join = '<path d="M.5 10v20" stroke="#F8F2E8" stroke-width="1" opacity=".19"/>' if key == "demo" else ""
-        marks = f"""
-<defs>
-  <linearGradient id="slip" gradientUnits="userSpaceOnUse" x1="0" x2="376">
-    <stop stop-color="{wash}" stop-opacity=".64"/>
-    <stop offset=".07" stop-color="{wash}"/>
-    <stop offset=".59" stop-color="{wash}"/>
-    <stop offset=".72" stop-color="{vermilion}"/>
-    <stop offset=".93" stop-color="{vermilion}"/>
-    <stop offset="1" stop-color="{vermilion}" stop-opacity=".82"/>
-  </linearGradient>
-</defs>
-<g transform="translate({offset} 0)">
-  <path d="M26 6.5H344C362 6.5 374 10.2 375 18.2C376 28 365 33.5 344 33.5H22C10 33.5 1.2 29.1 1.4 21.1C1.7 13.7 10 7.3 26 6.5Z" fill="url(#slip)"/>
-  <path d="M11 30.7C27 30.2 42 30.4 67 30.3H320Q350 30.3 364 29.5Q350 31.9 323 31.9H65Q29 32.1 11 30.7Z" fill="{t['seal']}" opacity=".78"/>
-  <path d="M18 10.3Q33 8.3 68 8.8" fill="none" stroke="{ink}" opacity=".18" stroke-width=".7"/>
-</g>
-{join}
-"""
-    else:
-        ink = t["ink_deep"]
-        marks = f"""
-<circle cx="{label_x - 9:.2f}" cy="20" r="1.9" fill="{t[accent]}"/>
-<path d="M12 33Q{width * .39:.1f} 31 {width - 12} 32Q{width * .67:.1f} 32.6 {width * .45:.1f} 33.5Z" fill="{t['mineral']}" opacity=".47"/>
-<path d="M{width - 11} 10h3v6" stroke="{t['ink_soft']}" stroke-width=".7" opacity=".55" fill="none"/>
-"""
-    text = at.text(label, label_x, 25.4, font, size, ink, tracking=.015)
-    arrow = (
-        f'<path transform="translate({arrow_x:.2f} 16)" d="M1 8 8 1m-5 0h5v5" '
-        f'fill="none" stroke="{ink}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>'
-    )
+    label_width = at.measure(label, font, 16, .015)
+    gap, arrow_width, padding = 8, 8, 15
+    content_width = label_width + gap + arrow_width
+    width = math.ceil(content_width + 2 * padding)
+    label_x = (width - content_width) / 2
+    arrow_x = label_x + label_width + gap
+    solid = key == "demo"
+    ink = t["seal_text"] if solid else t["ink_deep"]
+    text = at.text(label, label_x, 25.4, font, 16, ink, tracking=.015)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="40" viewBox="0 0 {width} 40" role="img" aria-label="{esc(label)} ↗">
 <defs>
 {at.defs_xml()}
 </defs>
-{marks}
+<rect x=".5" y="3" width="{width - 1}" height="34" rx="17" fill="{t['seal'] if solid else t['paper']}" stroke="{t['seal'] if solid else t['rule_strong']}" stroke-width="1"/>
 {text}
-{arrow}
+<path transform="translate({arrow_x:.2f} 16)" d="M0 8 8 0M2 0h6v6" fill="none" stroke="{ink}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 """
 
@@ -1471,63 +981,17 @@ def write_svg(directory: Path, stem: str, mode: str, svg: str) -> Path:
     return output
 
 
-def write_all_assets(data: dict[str, Any], scheme: str = "b") -> list[Path]:
-    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+def write_all_assets(data: dict[str, Any], directory: Path = ASSETS_DIR) -> list[Path]:
+    directory.mkdir(parents=True, exist_ok=True)
     written = [
-        write_svg(ASSETS_DIR, stem, mode, renderer(data, mode))
+        write_svg(directory, stem, mode, renderer(data, mode))
         for stem, renderer in PROFILE_SPREADS for mode in THEME_MODES
     ]
-    cells = active_cells(data)
-    plan = TIMELINES[scheme](sorted(cells))
     written.extend(
-        write_svg(ASSETS_DIR, "ink-pulse", mode, render_ink_pulse(cells, mode, scheme, plan))
-        for mode in THEME_MODES
-    )
-    written.extend(
-        write_svg(ASSETS_DIR, f"nav-{key}", mode, render_nav(key, mode))
+        write_svg(directory, f"nav-{key}", mode, render_nav(key, mode))
         for key in NAV_PLAQUES for mode in THEME_MODES
     )
     return written
-
-
-def write_preview(data: dict[str, Any], directory: Path) -> int:
-    directory.mkdir(parents=True, exist_ok=True)
-    calendars = {"real": active_cells(data), "dense": synthetic_cells()}
-    files = []
-
-    def record(stem: str, mode: str, svg: str, active: int | None, duration: float | None) -> None:
-        output = write_svg(directory, stem, mode, svg)
-        css = svg.partition("<style>")[2].partition("</style>")[0]
-        files.append({
-            "path": output.name,
-            "bytes": output.stat().st_size,
-            "active_cells": active,
-            "cycle_seconds": round(duration, 5) if duration is not None else None,
-            "animation_seconds": (
-                [round(duration, 5)] if duration is not None
-                else sorted({float(s) for s in re.findall(r"animation:[^;}]*?([\d.]+)s", css)})
-            ),
-            "keyframe_blocks": css.count("@keyframes"),
-            "keyframes": len(re.findall(r"\d+(?:\.\d+)?%(?=[,\s{])", css)),
-        })
-
-    for stem, renderer in PROFILE_SPREADS:
-        for mode in THEME_MODES:
-            record(stem, mode, renderer(data, mode), None, None)
-    for key in NAV_PLAQUES:
-        for mode in THEME_MODES:
-            record(f"nav-{key}", mode, render_nav(key, mode), None, None)
-    for name, cells in calendars.items():
-        for scheme, timeline in TIMELINES.items():
-            plan = timeline(sorted(cells))
-            for mode in THEME_MODES:
-                record(
-                    f"scheme-{scheme}-{name}", mode, render_ink_pulse(cells, mode, scheme, plan),
-                    len(cells), plan.duration,
-                )
-    manifest = {"calendars": {name: len(cells) for name, cells in calendars.items()}, "files": files}
-    (directory / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
-    return len(files)
 
 
 def main() -> int:
@@ -1535,7 +999,6 @@ def main() -> int:
     parser.add_argument("--username", default=os.environ.get("GITHUB_USERNAME", DEFAULT_USERNAME))
     parser.add_argument("--from-snapshot", action="store_true")
     parser.add_argument("--force-date", action="store_true")
-    parser.add_argument("--scheme", choices=tuple(TIMELINES), default="b")
     parser.add_argument("--preview-all", action="store_true")
     parser.add_argument("--preview-dir", type=Path, default=ROOT / "preview")
     args = parser.parse_args()
@@ -1562,11 +1025,13 @@ def main() -> int:
             )
 
     if args.preview_all:
-        count = write_preview(data, args.preview_dir)
-        print(f"Rendered {count} preview SVGs and manifest.json in {args.preview_dir}")
+        files = write_all_assets(data, args.preview_dir)
+        manifest = {"files": [{"path": p.name, "bytes": p.stat().st_size} for p in files]}
+        (args.preview_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        print(f"Rendered {len(files)} preview SVGs and manifest.json in {args.preview_dir}")
         return 0
 
-    written = write_all_assets(data, args.scheme)
+    written = write_all_assets(data)
     m = data["metrics"]
     fg = data["flagship"]
     print(

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="248" height="40" viewBox="0 0 248 40" role="img" aria-label="antigravity-codex-monitor ↗">
+<svg xmlns="http://www.w3.org/2000/svg" width="253" height="40" viewBox="0 0 253 40" role="img" aria-label="antigravity-codex-monitor ↗">
 <defs>
     <path id="nvl_0" d="M385 0Q380 20 378 44Q375 68 375 102H371V344Q371 384 348 404Q326 425 280 425Q235 425 208 408Q182 392 176 361H55Q63 432 123 476Q183 520 284 520Q389 520 443 472Q497 425 497 333V102Q497 78 500 53Q504 28 511 0ZM208 -10Q131 -10 86 28Q40 67 40 132Q40 202 91 243Q142 284 235 298L394 322V242L256 221Q211 214 188 196Q166 178 166 146Q166 117 187 102Q208 86 245 86Q299 86 335 113Q371 140 371 179L385 102Q365 47 320 18Q274 -10 208 -10Z"/>
     <path id="nvl_1" d="M67 0V510H190V390H193V0ZM425 0V322Q425 369 401 393Q377 417 331 417Q291 417 260 399Q228 381 210 349Q193 317 193 275L180 397Q206 453 256 486Q306 520 376 520Q459 520 506 473Q552 426 552 348V0Z"/>
@@ -16,24 +16,7 @@
     <path id="nvl_13" d="M417 0 260 228 48 510H191L333 303L560 0ZM270 307 413 510H553L331 219ZM320 213 166 0H27L260 302Z"/>
     <path id="nvl_14" d="M67 0V510H190V390H193V0ZM410 0V329Q410 374 388 396Q365 417 324 417Q288 417 258 400Q228 383 210 352Q193 321 193 280L180 397Q206 453 255 486Q304 520 369 520Q447 520 492 476Q537 431 537 361V0ZM753 0V329Q753 374 731 396Q709 417 668 417Q631 417 601 400Q571 383 554 352Q537 321 537 280L515 397Q540 453 591 486Q642 520 709 520Q789 520 834 474Q880 429 880 354V0Z"/>
 </defs>
-
-<defs>
-  <linearGradient id="slip" gradientUnits="userSpaceOnUse" x1="0" x2="376">
-    <stop stop-color="#26312E" stop-opacity=".64"/>
-    <stop offset=".07" stop-color="#26312E"/>
-    <stop offset=".59" stop-color="#26312E"/>
-    <stop offset=".72" stop-color="#903B2D"/>
-    <stop offset=".93" stop-color="#903B2D"/>
-    <stop offset="1" stop-color="#903B2D" stop-opacity=".82"/>
-  </linearGradient>
-</defs>
-<g transform="translate(0 0)">
-  <path d="M26 6.5H344C362 6.5 374 10.2 375 18.2C376 28 365 33.5 344 33.5H22C10 33.5 1.2 29.1 1.4 21.1C1.7 13.7 10 7.3 26 6.5Z" fill="url(#slip)"/>
-  <path d="M11 30.7C27 30.2 42 30.4 67 30.3H320Q350 30.3 364 29.5Q350 31.9 323 31.9H65Q29 32.1 11 30.7Z" fill="#B83B28" opacity=".78"/>
-  <path d="M18 10.3Q33 8.3 68 8.8" fill="none" stroke="#F8F2E8" opacity=".18" stroke-width=".7"/>
-</g>
-
-
-<g data-font-size="16" fill="#F8F2E8" transform="translate(15.68,25.40) scale(0.01600,-0.01600)"><use href="#nvl_0" x="0.0"/><use href="#nvl_1" x="573.0"/><use href="#nvl_2" x="1181.0"/><use href="#nvl_3" x="1599.0"/><use href="#nvl_4" x="1870.0"/><use href="#nvl_5" x="2506.0"/><use href="#nvl_0" x="2893.0"/><use href="#nvl_6" x="3437.0"/><use href="#nvl_3" x="3980.0"/><use href="#nvl_2" x="4249.0"/><use href="#nvl_7" x="4674.0"/><use href="#nvl_8" x="5167.0"/><use href="#nvl_9" x="5656.0"/><use href="#nvl_10" x="6220.0"/><use href="#nvl_11" x="6839.0"/><use href="#nvl_12" x="7475.0"/><use href="#nvl_13" x="8019.0"/><use href="#nvl_8" x="8525.0"/><use href="#nvl_14" x="9033.0"/><use href="#nvl_10" x="9989.0"/><use href="#nvl_1" x="10601.0"/><use href="#nvl_3" x="11224.0"/><use href="#nvl_2" x="11493.0"/><use href="#nvl_10" x="11898.0"/><use href="#nvl_5" x="12510.0"/></g>
-<path transform="translate(230.32 16)" d="M1 8 8 1m-5 0h5v5" fill="none" stroke="#F8F2E8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
+<rect x=".5" y="3" width="252" height="34" rx="17" fill="#F7F4EC" stroke="#CBC4B6" stroke-width="1"/>
+<g data-font-size="16" fill="#2E332F" transform="translate(15.18,25.40) scale(0.01600,-0.01600)"><use href="#nvl_0" x="0.0"/><use href="#nvl_1" x="573.0"/><use href="#nvl_2" x="1181.0"/><use href="#nvl_3" x="1599.0"/><use href="#nvl_4" x="1870.0"/><use href="#nvl_5" x="2506.0"/><use href="#nvl_0" x="2893.0"/><use href="#nvl_6" x="3437.0"/><use href="#nvl_3" x="3980.0"/><use href="#nvl_2" x="4249.0"/><use href="#nvl_7" x="4674.0"/><use href="#nvl_8" x="5167.0"/><use href="#nvl_9" x="5656.0"/><use href="#nvl_10" x="6220.0"/><use href="#nvl_11" x="6839.0"/><use href="#nvl_12" x="7475.0"/><use href="#nvl_13" x="8019.0"/><use href="#nvl_8" x="8525.0"/><use href="#nvl_14" x="9033.0"/><use href="#nvl_10" x="9989.0"/><use href="#nvl_1" x="10601.0"/><use href="#nvl_3" x="11224.0"/><use href="#nvl_2" x="11493.0"/><use href="#nvl_10" x="11898.0"/><use href="#nvl_5" x="12510.0"/></g>
+<path transform="translate(229.82 16)" d="M0 8 8 0M2 0h6v6" fill="none" stroke="#2E332F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
