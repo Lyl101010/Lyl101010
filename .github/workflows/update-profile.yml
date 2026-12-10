@@ -55,7 +55,7 @@ jobs:
           python -c "
           import pathlib, xml.etree.ElementTree as ET
           files = sorted(pathlib.Path('assets').glob('*.svg'))
-          assert len(files) == 12, f'Expected 12 SVGs, found {len(files)}'
+          assert len(files) == 14, f'Expected 14 SVGs, found {len(files)}'
           for f in files:
               ET.parse(f)
           print(f'Validated {len(files)} SVG files.')

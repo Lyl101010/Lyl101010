@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+from bisect import bisect_left
 import datetime as dt
 import html
 import json
@@ -20,6 +21,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -176,8 +178,8 @@ THEMES: dict[str, dict[str, Any]] = {
         "fx_back_muted": "#829CA2",
         "fx_back_accent": "#76AEB8",
         # Five shades of night-ink + Lantern Vermilion peak
-        "levels": ["#1A201E", "#2C3833", "#4F6058", "#8EA096", "#DF654B"],
-        "l0_stroke": "#242C29",
+        "levels": ["#1D2421", "#2C3833", "#4F6058", "#8EA096", "#DF654B"],
+        "l0_stroke": "#2E3934",
         "langs": {
             "Python": "#C9CFC6",
             "TypeScript": "#76AEB8",
@@ -939,6 +941,436 @@ def render_flagship(data: dict[str, Any], mode: str) -> str:
 """
 
 
+GRID_COLS, GRID_ROWS = 53, 7
+CELL, PITCH = 12, 15.2
+GRID_W, GRID_X, GRID_Y = 802.4, 18.8, 18
+GRID_RIGHT = GRID_X + GRID_W
+Point = tuple[float, float]
+Slot = tuple[int, int]
+Waypoint = tuple[float, Point]
+
+
+@dataclass(frozen=True)
+class Hit:
+    at: float
+    slot: Slot
+    lane: int
+
+
+@dataclass
+class Timeline:
+    duration: float
+    hits: list[Hit]
+    route: list[tuple[float, Point, float]]
+
+
+def center(slot: Slot) -> Point:
+    col, row = slot
+    return GRID_X + col * PITCH + CELL / 2, GRID_Y + row * PITCH + CELL / 2
+
+
+def active_cells(data: dict[str, Any]) -> dict[Slot, int]:
+    cells = {}
+    weeks = data["calendar_weeks"][-GRID_COLS:]
+    for col, week in enumerate(weeks, start=GRID_COLS - len(weeks)):
+        for day in week:
+            row = (dt.date.fromisoformat(day["date"]).weekday() + 1) % GRID_ROWS
+            level = max(0, min(4, int(day["level"])))
+            if level:
+                cells[col, row] = level
+    return cells
+
+
+def pond_point(x: float, y: float) -> Point:
+    return max(18, min(822, x)), max(14, min(132, y))
+
+
+def course(a: Point, b: Point) -> Point:
+    length = math.dist(a, b)
+    return (b[0] - a[0]) / length, (b[1] - a[1]) / length
+
+
+def pond_route(slots: list[Slot]) -> list[tuple[Point, Slot | None]]:
+    columns: dict[int, list[Slot]] = {}
+    for slot in sorted(slots):
+        columns.setdefault(slot[0], []).append(slot)
+    order = []
+    downward = True
+    last_run = None
+    for column in columns.values():
+        if len(column) > 1:
+            if last_run and column[0][0] - last_run[0] <= 2:
+                downward = last_run[1]
+            elif order and order[-1][1] != (column[0][1] + column[-1][1]) / 2:
+                downward = abs(order[-1][1] - column[0][1]) < abs(order[-1][1] - column[-1][1])
+            order.extend(column if downward else reversed(column))
+            last_run = (column[0][0], downward)
+            downward = not downward
+        else:
+            order.extend(column)
+
+    points = [center(slot) for slot in order]
+    first, last = points[0], points[-1]
+    enter = course(first, points[1]) if len(points) > 1 else (1, 0)
+    leave = course(points[-2], last) if len(points) > 1 else enter
+    knots = [(pond_point(first[0] - 40 * enter[0], first[1] - 40 * enter[1]), None)]
+    for i, (point, slot) in enumerate(zip(points, order)):
+        knots.append((point, slot))
+        if i + 1 == len(points):
+            continue
+        if slot[0] == order[i + 1][0]:
+            # A faint side-to-side drift keeps long collinear runs alive.
+            nx, ny = points[i + 1]
+            drift = .52 if i % 2 else -.52
+            knots.append((pond_point(nx + drift, (point[1] + ny) / 2), None))
+            continue
+        nxt = points[i + 1]
+        dx, dy = course(point, nxt)
+        incoming = course(points[i - 1], point) if i else enter
+        outgoing = course(nxt, points[i + 2]) if i + 2 < len(points) else leave
+        if (nxt[0] - point[0] <= 2 * PITCH + .01 and incoming[0] == outgoing[0] == 0
+                and incoming[1] == outgoing[1]):
+            # Return through open water, leaving room to turn between close parallel runs.
+            side = -1 if point[0] > 420 else 1
+            direction = incoming[1]
+            controls = [
+                pond_point(point[0] + side * 22, point[1] + direction * 16),
+                pond_point(point[0] + side * 48, (point[1] + nxt[1]) / 2),
+                pond_point(nxt[0] + side * abs(point[0] + side * 48 - nxt[0]) * .45, nxt[1] - direction * 16),
+            ]
+            knots.extend((control, None) for control in controls)
+            continue
+        # Bend the connector outward from either column before entering the next run.
+        limit = math.cos(math.radians(70))
+        bend_in = incoming[0] * dx + incoming[1] * dy < limit
+        bend_out = outgoing[0] * dx + outgoing[1] * dy < limit
+        if bend_in or bend_out:
+            side = (incoming[1] * dx - incoming[0] * dy if bend_in
+                    else outgoing[0] * dy - outgoing[1] * dx)
+            bow = math.copysign(min(20, math.dist(point, nxt) * .5), side)
+            along = math.dist(point, nxt) / 2
+            if bend_in != bend_out:
+                along = min(22, along) if bend_in else math.dist(point, nxt) - min(22, along)
+            waypoint = pond_point(point[0] + dx * along - dy * bow, point[1] + dy * along + dx * bow)
+            if waypoint not in (point, nxt):
+                knots.append((waypoint, None))
+    exit_point = pond_point(last[0] + 38 * leave[0], last[1] + 38 * leave[1])
+    # Follow the bank when the final straight glide would run out of water.
+    remaining = max(0., 38**2 - math.dist(last, exit_point)**2) ** .5
+    if remaining > 1:
+        x, y = exit_point
+        bank = exit_point
+        exit_point = (pond_point(x + math.copysign(remaining, 420-x), y) if abs(leave[1]) > abs(leave[0])
+                      else pond_point(x, y + math.copysign(remaining, 73-y)))
+        if remaining > 18:
+            lead = (bank[0] + .3*(exit_point[0]-bank[0]), bank[1] + .3*(exit_point[1]-bank[1]))
+            knots.append((lead, None))
+    knots.append((exit_point, None))
+    return knots
+
+
+def spline_segment(a: Point, b: Point, c: Point, d: Point):
+    # Nonuniform Catmull-Rom tangents, expressed in the local Hermite parameter.
+    ab, bc, cd = (math.sqrt(math.dist(p, q)) for p, q in ((a, b), (b, c), (c, d)))
+    m = [bc * ((v-u)/ab - (w-u)/(ab+bc) + (w-v)/bc) for u, v, w in zip(a, b, c)]
+    n = [bc * ((w-v)/bc - (z-v)/(bc+cd) + (z-w)/cd) for v, w, z in zip(b, c, d)]
+    p = [3*(w-v) - 2*i - j for v, w, i, j in zip(b, c, m, n)]
+    q = [2*(v-w) + i + j for v, w, i, j in zip(b, c, m, n)]
+
+    def sample(u: float) -> tuple[Point, float]:
+        x, y = (v + u*(i + u*(j + u*k)) for v, i, j, k in zip(b, m, p, q))
+        dx, dy = (i + u*(2*j + 3*u*k) for i, j, k in zip(m, p, q))
+        return (x, y), math.degrees(math.atan2(dy, dx))
+    return sample
+
+
+def koi_timeline(slots: list[Slot]) -> Timeline:
+    duration = min(28.0, 13.5 + len(slots) * .18)
+    if not slots:
+        return Timeline(duration, [], [])
+    knots = pond_route(slots)
+    points = [p for p, _ in knots]
+    first, second, previous, last = points[0], points[1], points[-2], points[-1]
+    padded = [(2*first[0]-second[0], 2*first[1]-second[1]), *points,
+              (2*last[0]-previous[0], 2*last[1]-previous[1])]
+    distances, bearings, positions = [], [], []
+    arrivals = []
+    for i, (_, slot) in enumerate(knots[1:]):
+        curve = spline_segment(*padded[i:i+4])
+        # Invert a local arc-length table before thinning to CSS frames.
+        dense = [curve(j / 64)[0] for j in range(65)]
+        lengths = [0.]
+        for a, b in zip(dense, dense[1:]):
+            lengths.append(lengths[-1] + math.dist(a, b))
+        length = lengths[-1]
+        count = max(5, math.ceil(length / 2))
+        base = distances[-1] if distances else 0.
+        j = 1
+        for k in range(0 if i == 0 else 1, count + 1):
+            target = length * k / count
+            while j < 64 and lengths[j] < target:
+                j += 1
+            f = (target - lengths[j-1]) / (lengths[j] - lengths[j-1])
+            pos, angle = curve((j - 1 + f) / 64)
+            if bearings:
+                angle = bearings[-1] + (angle - bearings[-1] + 180) % 360 - 180
+            bearings.append(angle)
+            distances.append(base + target)
+            positions.append(pos)
+        if slot is not None:
+            arrivals.append((len(positions) - 1, slot))
+    times = [duration * s / distances[-1] for s in distances]
+    # Average neighboring tangent bearings over the length of the front body.
+    # Distances (instead of indices) keep the angular filter uniform across knots.
+    def bearing_at(distance: float) -> float:
+        j = min(len(distances)-1, max(1, bisect_left(distances, distance)))
+        f = max(0., min(1., (distance-distances[j-1]) / (distances[j]-distances[j-1])))
+        return bearings[j-1] + f * (bearings[j]-bearings[j-1])
+
+    angles = [sum(bearing_at(d + k) * (13 - abs(k)) for k in range(-12, 13)) / 169
+              for d in distances]
+    angles = [(angles[max(0, i-1)] + 2*a + angles[min(len(angles)-1, i+1)]) / 4
+              for i, a in enumerate(angles)]
+    # Keep the hit frames and enough intermediate poses to bound both linear
+    # interpolation error and angular steps, including on a long shallow curve.
+    keep = {0, len(times)-1, *(i for i, _ in arrivals)}
+    def refine(lo: int, hi: int) -> None:
+        if hi <= lo + 1:
+            return
+        x, y = positions[lo]
+        dx, dy = positions[hi][0] - x, positions[hi][1] - y
+        da = angles[hi] - angles[lo]
+        best, split = 0., (lo + hi) // 2
+        for i in range(lo+1, hi):
+            f = (times[i]-times[lo]) / (times[hi]-times[lo])
+            error = max(math.dist(positions[i], (x+f*dx, y+f*dy)) / .40,
+                        abs(angles[i] - angles[lo] - f*da) / 2.2)
+            if error > best:
+                best, split = error, i
+        if best <= 1 and abs(da) <= 18 and distances[hi] - distances[lo] <= 18:
+            return
+        if best <= 1:
+            split = (lo+hi)//2
+        keep.add(split)
+        refine(lo, split)
+        refine(split, hi)
+    anchors = sorted(keep)
+    for lo, hi in zip(anchors, anchors[1:]):
+        refine(lo, hi)
+    route = [(times[i], positions[i], angles[i]) for i in sorted(keep)]
+    return Timeline(duration, [Hit(times[i], slot, 0) for i, slot in arrivals], route)
+
+
+def pct(at: float, duration: float) -> str:
+    return f"{100 * at / duration:.5f}".rstrip("0").rstrip(".") + "%"
+
+
+def translations(name: str, route: list[Waypoint], duration: float, horizontal: bool = False) -> str:
+    frames = [(0.0, route[0][1]), *route, (duration, route[-1][1])]
+    # Keep holds and corners. Repeated positions at the same rounded time share a frame.
+    positions = {}
+    for at, (x, y) in frames:
+        positions[pct(at, duration)] = (
+            f"translateX({x:.2f}px)" if horizontal else f"translate({x:.2f}px,{y:.2f}px)"
+        )
+    return f"@keyframes {name}{{" + "".join(
+        f"{at}{{transform:{position}}}" for at, position in positions.items()
+    ) + "}"
+
+
+def koi_motion(name: str, route: list[tuple[float, Point, float]], duration: float) -> str:
+    return f"@keyframes {name}{{" + "".join(
+        f"{pct(at, duration)}{{transform:translate({x:.2f}px,{y:.2f}px) rotate({angle:.2f}deg)}}"
+        for at, (x, y), angle in route
+    ) + "}"
+
+
+KOI_SWIM_CSS = """
+.joint{transform-origin:0 0;animation-duration:.94s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.head{animation-name:head-yaw;animation-delay:-.45s}
+.mid{animation-name:body-wave;animation-delay:-.15s}
+.tail{animation-name:tail-wag;animation-delay:-.30s}
+.oar{animation-name:fin-row;animation-delay:-.18s}
+.oar.far{animation-delay:-.28s}
+@keyframes head-yaw{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+@keyframes body-wave{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
+@keyframes tail-wag{0%,100%{transform:rotate(21deg)}50%{transform:rotate(-21deg)}}
+@keyframes fin-row{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
+"""
+
+
+def koi_art(t: dict[str, Any]) -> str:
+    red = t["seal"]
+    torso = "M12 0C11.4-1.8 9.2-3.7 6-4.5C2.4-5.5-1.6-5.1-4.3-3.5Q-6.2 0-4.3 3.5C-.9 5.4 3.6 5.3 6.5 4.3C9.5 3.2 11.5 1.6 12 0Z"
+    return f"""<linearGradient id="pearl" x2=".12" y2="1">
+  <stop stop-color="#847e70"/><stop offset=".18" stop-color="#e2d8c3"/>
+  <stop offset=".45" stop-color="#fff9e9"/><stop offset=".7" stop-color="#f3e9d5"/><stop offset="1" stop-color="#a69b88"/>
+</linearGradient>
+<linearGradient id="veil" x2="1" y2=".28">
+  <stop stop-color="#a1aaa5" stop-opacity=".66"/><stop offset=".46" stop-color="#faf2dc" stop-opacity=".86"/>
+  <stop offset="1" stop-color="#c9b99e" stop-opacity=".93"/>
+</linearGradient>
+<clipPath id="mantle"><path d="{torso}"/></clipPath>
+<g id="pectoral">
+  <path d="M.8 0C-.2 1.6-3.1 5.5-6.1 5.8Q-7.3 5.6-6 3.5Q-4.3.4-1.6-.6Z" fill="url(#veil)" stroke="#837e70" stroke-width=".4"/>
+  <path d="M-.3.2Q-2.3 3-5.7 5M-.8.1Q-3 2.1-5.8 3.8" fill="none" stroke="#8d8575" stroke-width=".32"/>
+</g>
+<g id="koi" stroke-linecap="round" stroke-linejoin="round">
+ <path class="bow" transform="translate(-12 0)" d="M9-5.1Q14-3.1 14.6-.6M14.6.6Q14 3.1 9 5.1" fill="none" stroke="{t['mineral']}" stroke-width=".66"/>
+ <g transform="translate(0 0)"><g class="joint head"><g transform="translate(-12 0)">
+  <g transform="translate(-3 0)"><g class="joint mid">
+   <g transform="translate(-9 0)"><g class="joint tail">
+    <path d="M1.8-1.45Q-1.5-1.7-4-3.9Q-7.5-7.2-11.3-6.5Q-9.1-5.2-8.4-3.7Q-6.5-.7-4.8 0Q-7.3 1.6-8.6 3.8Q-9.6 5.9-11 6.8Q-7.8 7-4 3.9Q-1.5 1.6 1.8 1.5Q3.5 0 1.8-1.45Z" fill="url(#veil)" stroke="#8c887d" stroke-width=".42"/>
+    <path d="M-3-2.5Q-6.7-6.6-10.7-6.4M-4.5 3.8Q-7.3 6.4-10 6.6" fill="none" stroke="{red}" opacity=".76" stroke-width=".64"/>
+    <path d="M0-.7Q-5.8-2.4-9.3-5.7M-1.2-.6Q-5.3-1.7-7.7-4M-.7 1Q-5.5 2.2-9.4 5.9M-2 .8Q-4.8 1.6-7.5 3.8" fill="none" stroke="#837d72" stroke-width=".34"/>
+   </g></g>
+   <path d="M-2-2Q-3.3-4.6-6.4-5.3Q-6-3.2-4-1.8M-2 2Q-3 4.5-6.5 5.2Q-5.8 3.2-4 1.7" fill="url(#veil)" stroke="#999080" stroke-width=".35"/>
+   <path d="M2.1-3.3C-1.5-5.4-5.1-2.2-9.7-1.5Q-11.1 0-9.7 1.5C-6.1 1.8-2.7 4.4.4 4.05Q4.3 3.3 3.7-.3Q3.6-2.6 2.1-3.3Z" fill="url(#pearl)" stroke="#938b79" stroke-width=".48"/>
+   <path d="M-2.8-2.7Q-4.5-2.6-6.1-1.5Q-7 .2-5.4.5Q-3.8-.2-3.1 1.3Q-1.4.9-1.5-.8Z" fill="{red}"/>
+  </g></g>
+  <g transform="translate(3 3.6)"><g class="joint oar"><use href="#pectoral"/></g></g>
+  <g transform="translate(3 -3.6)"><g transform="scale(1 -1)"><g class="joint oar far"><use href="#pectoral"/></g></g></g>
+  <path d="{torso}" fill="url(#pearl)" stroke="#807968" stroke-width=".55"/>
+  <g clip-path="url(#mantle)">
+   <path d="M10.4-.1C10.3-1.7 9.1-2.5 7.7-2.1C6.5-2.5 5.3-1.4 5.6-.1Q5.3 1.8 7 2.1C8.5 2.8 10.5 1.4 10.4-.1Z" fill="{red}"/>
+   <path d="M2.6-5.2Q3.5-2.9 1.3-2Q-.2-1.6.4.1Q.2 2.4-1.5 1.8Q-3.1.5-4.8 2.5L-6-3.4Q-2.2-4.9 2.6-5.2Z" fill="{red}"/>
+   <path d="M-.9 2.6Q.6 1.7 1.5 2.9Q.8 3.9-.4 3.7Z" fill="#413c36"/>
+   <path d="M3.9-.3Q1.5-1.5-3.5-.8Q-.8.6 2.3.4Z" fill="#eee6d2" opacity=".81" stroke="#948876" stroke-width=".32"/>
+  </g>
+  <g fill="#302e29"><ellipse cx="8.9" cy="-2.65" rx=".83" ry=".57"/><ellipse cx="8.9" cy="2.65" rx=".83" ry=".57"/></g>
+  <g fill="#fffaf0"><circle cx="9.17" cy="-2.78" r=".23"/><circle cx="9.17" cy="2.5" r=".23"/></g>
+  <path d="M11.1-.95Q13.1-1.25 12.9-2.85M11.1.95Q13 1.45 12.75 2.9" fill="none" stroke="#a09683" stroke-width=".45"/>
+ </g></g></g>
+</g>
+<filter id="pond-shadow" x="-40%" y="-80%" width="180%" height="260%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="1.05"/>
+</filter>"""
+
+
+def water_art(t: dict[str, Any]) -> str:
+    return f"""<g id="splash-burst" fill="none" stroke-linecap="round">
+  <path d="M-2-4Q-3-6-4.7-6.8M2.4-4.2Q3-6.6 4.4-7.2M4.7-1.1Q7-2.3 8.3-1.6M2.6 3.6Q4.6 5 4.7 6.2M-3.4 3Q-5.1 4.6-6.3 4.5M-4.2-.5Q-6.2-1.3-7.6-.7" stroke="{t['mineral']}" stroke-width=".95"/>
+  <path d="M-4.9-7l-.6-.3M4.4-7.3l.4-.6M8.5-1.7l.7.2M4.8 6.4v.6M-6.4 4.5h-.6M-7.8-.6l-.6.2" stroke="#d1e5df" stroke-width="1.15"/>
+</g>
+<g id="wake-trace" fill="none" stroke="{t['mineral']}" stroke-linecap="round">
+  <path d="M3-3Q.8-5.7-4.2-7.5M2.2 3.5Q-.8 6-4.6 6.8" stroke-width=".77"/>
+  <path d="M-5.8-7.7l-.9-.25M-5.5 7l-1 .18" stroke-width="1.15"/>
+</g>"""
+
+
+def water_css(duration: float) -> str:
+    rules = []
+    for name, seconds, start, finish, opacity in (
+        ("outer-ring", .78, "r:3.5px", "r:16.5px", .72),
+        ("inner-ring", .62, "r:2px", "r:10.5px", .85),
+        ("spray", .52, "transform:scale(.28)", "transform:scale(1.32)", .9),
+    ):
+        rules.append(f"@keyframes {name}{{0%{{{start};opacity:{opacity}}}"
+                     f"{pct(seconds, duration)},100%{{{finish};opacity:0}}}}")
+    return "\n".join(rules) + """
+.touch{opacity:0;transform-origin:0 0;animation:var(--water) var(--cycle) ease-out var(--hit) infinite}
+.bow{animation:bow-breath .94s ease-in-out infinite alternate}
+@keyframes bow-breath{from{opacity:.18}to{opacity:.45}}
+.wake-trace{transform-origin:0 0;animation:wake-beat .94s ease-out var(--beat) infinite}
+@keyframes wake-beat{0%{transform:scale(.82);opacity:.1}45%{opacity:.42}100%{transform:scale(1.24);opacity:.06}}
+"""
+
+
+def render_ink_pulse(cells: dict[Slot, int], mode: str, plan: Timeline) -> str:
+    t = THEMES[mode]
+    height, bar_y = 176, 146
+    duration, hits = plan.duration, plan.hits
+    css = [
+        f"svg{{--cycle:{duration:.5f}s}}",
+        ".e{animation:var(--event) var(--cycle) step-end infinite}",
+        ".move{animation:var(--move) var(--cycle) linear var(--lag,0s) infinite backwards}",
+        KOI_SWIM_CSS,
+        water_css(duration),
+        ".actor{animation:presence var(--cycle) linear infinite}",
+    ]
+    empty = [
+        f'<use href="#cell" x="{GRID_X + col * PITCH:.1f}" y="{GRID_Y + row * PITCH:.1f}"/>'
+        for col in range(GRID_COLS) for row in range(GRID_ROWS)
+    ]
+    active, progress, actors, cursor, water = [], [], [], [], []
+    for n, hit in enumerate(hits):
+        time = pct(hit.at, duration)
+        x, y = center(hit.slot)
+        level = cells[hit.slot]
+        css.append(f"@keyframes e{n}{{0%{{opacity:var(--off,0)}}{time},100%{{opacity:var(--on,1)}}}}")
+        active.append(f'<circle class="e" style="--event:e{n};--off:1;--on:0" cx="{x:.1f}" cy="{y:.1f}" r="1.45" fill="{t["levels"][2]}"/>')
+        active.append(
+            f'<use class="e" href="#square" x="{x - 6:.1f}" y="{y - 6:.1f}" '
+            f'fill="{t["levels"][level]}" style="--event:e{n}"/>'
+        )
+        water.append(
+            f'<g transform="translate({x:.1f} {y:.1f})" fill="none" stroke="{t["mineral"]}" style="--hit:{hit.at:.6f}s">'
+            '<circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/>'
+            f'<circle class="touch" style="--water:inner-ring;--hit:{hit.at+.11:.6f}s" r="2" stroke-width=".84"/>'
+            f'<g transform="rotate({n * 137 % 360})"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>'
+        )
+        step = GRID_W / len(hits)
+        start = GRID_X + n * step
+        color = t["levels"][level]
+        progress.append(
+            f'<rect class="e" x="{start:.4f}" y="{bar_y}" width="{step:.4f}" height="14" '
+            f'fill="{color}" style="--event:e{n}"/>'
+        )
+        cursor.append((hit.at, (start + step, bar_y + 7)))
+    if hits:
+        fade_in = pct(.40, duration)
+        fade_out = pct(duration, duration)
+        css.append(
+            f"@keyframes presence{{0%{{opacity:0}}{fade_in},{pct(hits[-1].at, duration)}"
+            f"{{opacity:1}}{fade_out}{{opacity:0}}}}"
+        )
+    if plan.route:
+        route = plan.route
+        name = "brush0"
+        css.append(koi_motion(name, route, duration))
+        for lag, gain in ((.24, .86), (.50, .63), (.78, .40)):
+            actors.append(
+                f'<g class="actor"><g class="move" style="--move:{name};--lag:{lag}s">'
+                f'<g transform="translate(-31 0) scale({1 + lag:.2f})" opacity="{gain}">'
+                f'<g class="wake-trace" style="--beat:-{lag}s"><use href="#wake-trace"/></g></g></g></g>'
+            )
+        actors.append(
+            f'<g class="actor"><g class="move" style="--move:{name}">'
+            '<g transform="translate(1.5 4)" opacity=".22" filter="url(#pond-shadow)"><use href="#koi"/></g>'
+            '<use href="#koi"/></g></g>'
+        )
+    bar_finish = ""
+    if hits:
+        css.append(translations("tip", [(0, (GRID_X, bar_y + 7)), *cursor], duration))
+        bar_finish = f'<g class="actor"><circle class="move" style="--move:tip" r="3.5" fill="{t["seal"]}"/></g>'
+    css.append(
+        "@media(prefers-reduced-motion:reduce){.e{animation:none;opacity:var(--on,1)}"
+        ".touch,.actor,.wake-trace,.bow{display:none}.touch,.move,.joint,.wake-trace,.bow{animation:none}}"
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="{height}" viewBox="0 0 840 {height}" role="img">
+<defs>
+{koi_art(t)}
+{water_art(t)}
+<rect id="square" width="12" height="12" rx="3.2"/>
+<use id="cell" href="#square" fill="{t['levels'][0]}" stroke="{t['l0_stroke']}" stroke-width=".5"/>
+<clipPath id="bar"><rect x="{GRID_X}" y="{bar_y}" width="{GRID_W}" height="14" rx="7"/></clipPath>
+<style>
+{chr(10).join(css)}
+</style>
+</defs>
+{chr(10).join(empty)}
+{chr(10).join(active)}
+{chr(10).join(water)}
+{chr(10).join(actors)}
+<rect x="{GRID_X}" y="{bar_y}" width="{GRID_W}" height="14" rx="7" fill="{t['levels'][0]}" stroke="{t['l0_stroke']}" stroke-width=".5"/>
+<g clip-path="url(#bar)" shape-rendering="crispEdges">
+{chr(10).join(progress)}
+{bar_finish}
+</g>
+</svg>
+"""
+
+
 NAV_PLAQUES = {
     "monitor": (FLAGSHIP_REPO, "sans-600"),
     "demo": ("在线试玩", "cjk-serif-400"),
@@ -990,6 +1422,12 @@ def write_all_assets(data: dict[str, Any], directory: Path = ASSETS_DIR) -> list
     written.extend(
         write_svg(directory, f"nav-{key}", mode, render_nav(key, mode))
         for key in NAV_PLAQUES for mode in THEME_MODES
+    )
+    cells = active_cells(data)
+    plan = koi_timeline(sorted(cells))
+    written.extend(
+        write_svg(directory, "ink-pulse", mode, render_ink_pulse(cells, mode, plan))
+        for mode in THEME_MODES
     )
     return written
 

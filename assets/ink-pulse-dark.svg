@@ -1,0 +1,568 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="176" viewBox="0 0 840 176" role="img">
+<defs>
+<linearGradient id="pearl" x2=".12" y2="1">
+  <stop stop-color="#847e70"/><stop offset=".18" stop-color="#e2d8c3"/>
+  <stop offset=".45" stop-color="#fff9e9"/><stop offset=".7" stop-color="#f3e9d5"/><stop offset="1" stop-color="#a69b88"/>
+</linearGradient>
+<linearGradient id="veil" x2="1" y2=".28">
+  <stop stop-color="#a1aaa5" stop-opacity=".66"/><stop offset=".46" stop-color="#faf2dc" stop-opacity=".86"/>
+  <stop offset="1" stop-color="#c9b99e" stop-opacity=".93"/>
+</linearGradient>
+<clipPath id="mantle"><path d="M12 0C11.4-1.8 9.2-3.7 6-4.5C2.4-5.5-1.6-5.1-4.3-3.5Q-6.2 0-4.3 3.5C-.9 5.4 3.6 5.3 6.5 4.3C9.5 3.2 11.5 1.6 12 0Z"/></clipPath>
+<g id="pectoral">
+  <path d="M.8 0C-.2 1.6-3.1 5.5-6.1 5.8Q-7.3 5.6-6 3.5Q-4.3.4-1.6-.6Z" fill="url(#veil)" stroke="#837e70" stroke-width=".4"/>
+  <path d="M-.3.2Q-2.3 3-5.7 5M-.8.1Q-3 2.1-5.8 3.8" fill="none" stroke="#8d8575" stroke-width=".32"/>
+</g>
+<g id="koi" stroke-linecap="round" stroke-linejoin="round">
+ <path class="bow" transform="translate(-12 0)" d="M9-5.1Q14-3.1 14.6-.6M14.6.6Q14 3.1 9 5.1" fill="none" stroke="#76AEB8" stroke-width=".66"/>
+ <g transform="translate(0 0)"><g class="joint head"><g transform="translate(-12 0)">
+  <g transform="translate(-3 0)"><g class="joint mid">
+   <g transform="translate(-9 0)"><g class="joint tail">
+    <path d="M1.8-1.45Q-1.5-1.7-4-3.9Q-7.5-7.2-11.3-6.5Q-9.1-5.2-8.4-3.7Q-6.5-.7-4.8 0Q-7.3 1.6-8.6 3.8Q-9.6 5.9-11 6.8Q-7.8 7-4 3.9Q-1.5 1.6 1.8 1.5Q3.5 0 1.8-1.45Z" fill="url(#veil)" stroke="#8c887d" stroke-width=".42"/>
+    <path d="M-3-2.5Q-6.7-6.6-10.7-6.4M-4.5 3.8Q-7.3 6.4-10 6.6" fill="none" stroke="#DF654B" opacity=".76" stroke-width=".64"/>
+    <path d="M0-.7Q-5.8-2.4-9.3-5.7M-1.2-.6Q-5.3-1.7-7.7-4M-.7 1Q-5.5 2.2-9.4 5.9M-2 .8Q-4.8 1.6-7.5 3.8" fill="none" stroke="#837d72" stroke-width=".34"/>
+   </g></g>
+   <path d="M-2-2Q-3.3-4.6-6.4-5.3Q-6-3.2-4-1.8M-2 2Q-3 4.5-6.5 5.2Q-5.8 3.2-4 1.7" fill="url(#veil)" stroke="#999080" stroke-width=".35"/>
+   <path d="M2.1-3.3C-1.5-5.4-5.1-2.2-9.7-1.5Q-11.1 0-9.7 1.5C-6.1 1.8-2.7 4.4.4 4.05Q4.3 3.3 3.7-.3Q3.6-2.6 2.1-3.3Z" fill="url(#pearl)" stroke="#938b79" stroke-width=".48"/>
+   <path d="M-2.8-2.7Q-4.5-2.6-6.1-1.5Q-7 .2-5.4.5Q-3.8-.2-3.1 1.3Q-1.4.9-1.5-.8Z" fill="#DF654B"/>
+  </g></g>
+  <g transform="translate(3 3.6)"><g class="joint oar"><use href="#pectoral"/></g></g>
+  <g transform="translate(3 -3.6)"><g transform="scale(1 -1)"><g class="joint oar far"><use href="#pectoral"/></g></g></g>
+  <path d="M12 0C11.4-1.8 9.2-3.7 6-4.5C2.4-5.5-1.6-5.1-4.3-3.5Q-6.2 0-4.3 3.5C-.9 5.4 3.6 5.3 6.5 4.3C9.5 3.2 11.5 1.6 12 0Z" fill="url(#pearl)" stroke="#807968" stroke-width=".55"/>
+  <g clip-path="url(#mantle)">
+   <path d="M10.4-.1C10.3-1.7 9.1-2.5 7.7-2.1C6.5-2.5 5.3-1.4 5.6-.1Q5.3 1.8 7 2.1C8.5 2.8 10.5 1.4 10.4-.1Z" fill="#DF654B"/>
+   <path d="M2.6-5.2Q3.5-2.9 1.3-2Q-.2-1.6.4.1Q.2 2.4-1.5 1.8Q-3.1.5-4.8 2.5L-6-3.4Q-2.2-4.9 2.6-5.2Z" fill="#DF654B"/>
+   <path d="M-.9 2.6Q.6 1.7 1.5 2.9Q.8 3.9-.4 3.7Z" fill="#413c36"/>
+   <path d="M3.9-.3Q1.5-1.5-3.5-.8Q-.8.6 2.3.4Z" fill="#eee6d2" opacity=".81" stroke="#948876" stroke-width=".32"/>
+  </g>
+  <g fill="#302e29"><ellipse cx="8.9" cy="-2.65" rx=".83" ry=".57"/><ellipse cx="8.9" cy="2.65" rx=".83" ry=".57"/></g>
+  <g fill="#fffaf0"><circle cx="9.17" cy="-2.78" r=".23"/><circle cx="9.17" cy="2.5" r=".23"/></g>
+  <path d="M11.1-.95Q13.1-1.25 12.9-2.85M11.1.95Q13 1.45 12.75 2.9" fill="none" stroke="#a09683" stroke-width=".45"/>
+ </g></g></g>
+</g>
+<filter id="pond-shadow" x="-40%" y="-80%" width="180%" height="260%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="1.05"/>
+</filter>
+<g id="splash-burst" fill="none" stroke-linecap="round">
+  <path d="M-2-4Q-3-6-4.7-6.8M2.4-4.2Q3-6.6 4.4-7.2M4.7-1.1Q7-2.3 8.3-1.6M2.6 3.6Q4.6 5 4.7 6.2M-3.4 3Q-5.1 4.6-6.3 4.5M-4.2-.5Q-6.2-1.3-7.6-.7" stroke="#76AEB8" stroke-width=".95"/>
+  <path d="M-4.9-7l-.6-.3M4.4-7.3l.4-.6M8.5-1.7l.7.2M4.8 6.4v.6M-6.4 4.5h-.6M-7.8-.6l-.6.2" stroke="#d1e5df" stroke-width="1.15"/>
+</g>
+<g id="wake-trace" fill="none" stroke="#76AEB8" stroke-linecap="round">
+  <path d="M3-3Q.8-5.7-4.2-7.5M2.2 3.5Q-.8 6-4.6 6.8" stroke-width=".77"/>
+  <path d="M-5.8-7.7l-.9-.25M-5.5 7l-1 .18" stroke-width="1.15"/>
+</g>
+<rect id="square" width="12" height="12" rx="3.2"/>
+<use id="cell" href="#square" fill="#1D2421" stroke="#2E3934" stroke-width=".5"/>
+<clipPath id="bar"><rect x="18.8" y="146" width="802.4" height="14" rx="7"/></clipPath>
+<style>
+svg{--cycle:17.10000s}
+.e{animation:var(--event) var(--cycle) step-end infinite}
+.move{animation:var(--move) var(--cycle) linear var(--lag,0s) infinite backwards}
+
+.joint{transform-origin:0 0;animation-duration:.94s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.head{animation-name:head-yaw;animation-delay:-.45s}
+.mid{animation-name:body-wave;animation-delay:-.15s}
+.tail{animation-name:tail-wag;animation-delay:-.30s}
+.oar{animation-name:fin-row;animation-delay:-.18s}
+.oar.far{animation-delay:-.28s}
+@keyframes head-yaw{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+@keyframes body-wave{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
+@keyframes tail-wag{0%,100%{transform:rotate(21deg)}50%{transform:rotate(-21deg)}}
+@keyframes fin-row{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
+
+@keyframes outer-ring{0%{r:3.5px;opacity:0.72}4.5614%,100%{r:16.5px;opacity:0}}
+@keyframes inner-ring{0%{r:2px;opacity:0.85}3.62573%,100%{r:10.5px;opacity:0}}
+@keyframes spray{0%{transform:scale(.28);opacity:0.9}3.04094%,100%{transform:scale(1.32);opacity:0}}
+.touch{opacity:0;transform-origin:0 0;animation:var(--water) var(--cycle) ease-out var(--hit) infinite}
+.bow{animation:bow-breath .94s ease-in-out infinite alternate}
+@keyframes bow-breath{from{opacity:.18}to{opacity:.45}}
+.wake-trace{transform-origin:0 0;animation:wake-beat .94s ease-out var(--beat) infinite}
+@keyframes wake-beat{0%{transform:scale(.82);opacity:.1}45%{opacity:.42}100%{transform:scale(1.24);opacity:.06}}
+
+.actor{animation:presence var(--cycle) linear infinite}
+@keyframes e0{0%{opacity:var(--off,0)}3.31094%,100%{opacity:var(--on,1)}}
+@keyframes e1{0%{opacity:var(--off,0)}20.30105%,100%{opacity:var(--on,1)}}
+@keyframes e2{0%{opacity:var(--off,0)}21.57255%,100%{opacity:var(--on,1)}}
+@keyframes e3{0%{opacity:var(--off,0)}22.84483%,100%{opacity:var(--on,1)}}
+@keyframes e4{0%{opacity:var(--off,0)}45.22281%,100%{opacity:var(--on,1)}}
+@keyframes e5{0%{opacity:var(--off,0)}54.73634%,100%{opacity:var(--on,1)}}
+@keyframes e6{0%{opacity:var(--off,0)}56.00783%,100%{opacity:var(--on,1)}}
+@keyframes e7{0%{opacity:var(--off,0)}57.28072%,100%{opacity:var(--on,1)}}
+@keyframes e8{0%{opacity:var(--off,0)}69.95161%,100%{opacity:var(--on,1)}}
+@keyframes e9{0%{opacity:var(--off,0)}71.22715%,100%{opacity:var(--on,1)}}
+@keyframes e10{0%{opacity:var(--off,0)}72.48832%,100%{opacity:var(--on,1)}}
+@keyframes e11{0%{opacity:var(--off,0)}73.7495%,100%{opacity:var(--on,1)}}
+@keyframes e12{0%{opacity:var(--off,0)}75.01067%,100%{opacity:var(--on,1)}}
+@keyframes e13{0%{opacity:var(--off,0)}76.27185%,100%{opacity:var(--on,1)}}
+@keyframes e14{0%{opacity:var(--off,0)}77.54702%,100%{opacity:var(--on,1)}}
+@keyframes e15{0%{opacity:var(--off,0)}91.53913%,100%{opacity:var(--on,1)}}
+@keyframes e16{0%{opacity:var(--off,0)}92.8138%,100%{opacity:var(--on,1)}}
+@keyframes e17{0%{opacity:var(--off,0)}94.07498%,100%{opacity:var(--on,1)}}
+@keyframes e18{0%{opacity:var(--off,0)}95.33616%,100%{opacity:var(--on,1)}}
+@keyframes e19{0%{opacity:var(--off,0)}96.60546%,100%{opacity:var(--on,1)}}
+@keyframes presence{0%{opacity:0}2.33918%,96.60546%{opacity:1}100%{opacity:0}}
+@keyframes brush0{0%{transform:translate(182.40px,115.20px) rotate(-0.37deg)}0.78832%{transform:translate(191.93px,115.07px) rotate(-1.03deg)}1.57664%{transform:translate(201.45px,114.86px) rotate(-0.70deg)}2.36495%{transform:translate(210.97px,114.84px) rotate(0.76deg)}3.31094%{transform:translate(222.40px,115.20px) rotate(3.16deg)}4.29812%{transform:translate(234.28px,116.18px) rotate(5.94deg)}5.44984%{transform:translate(248.09px,117.88px) rotate(7.60deg)}6.2725%{transform:translate(257.94px,119.26px) rotate(8.15deg)}7.25969%{transform:translate(269.74px,120.99px) rotate(8.50deg)}8.24688%{transform:translate(281.54px,122.78px) rotate(8.60deg)}9.23406%{transform:translate(293.34px,124.56px) rotate(8.54deg)}10.05672%{transform:translate(303.17px,126.03px) rotate(8.37deg)}11.04391%{transform:translate(314.98px,127.73px) rotate(8.02deg)}12.0311%{transform:translate(326.80px,129.35px) rotate(7.49deg)}13.01829%{transform:translate(338.64px,130.83px) rotate(6.73deg)}14.00547%{transform:translate(350.50px,132.14px) rotate(5.64deg)}14.99266%{transform:translate(362.38px,133.17px) rotate(4.02deg)}16.47344%{transform:translate(380.26px,133.86px) rotate(-0.70deg)}17.62516%{transform:translate(394.13px,132.86px) rotate(-11.13deg)}18.42359%{transform:translate(403.32px,130.04px) rotate(-24.43deg)}18.89296%{transform:translate(408.29px,127.32px) rotate(-32.91deg)}19.36232%{transform:translate(412.81px,123.90px) rotate(-41.62deg)}19.83169%{transform:translate(416.78px,119.85px) rotate(-53.17deg)}20.30105%{transform:translate(420.00px,115.20px) rotate(-68.64deg)}20.55742%{transform:translate(420.80px,112.23px) rotate(-78.08deg)}20.94196%{transform:translate(420.52px,107.60px) rotate(-88.22deg)}21.57255%{transform:translate(420.00px,100.00px) rotate(-93.88deg)}22.20313%{transform:translate(419.48px,92.40px) rotate(-88.20deg)}22.58815%{transform:translate(419.18px,87.76px) rotate(-77.96deg)}22.84483%{transform:translate(420.00px,84.80px) rotate(-68.44deg)}23.31929%{transform:translate(423.30px,80.12px) rotate(-52.89deg)}23.9519%{transform:translate(428.78px,74.81px) rotate(-38.43deg)}24.58451%{transform:translate(435.20px,70.69px) rotate(-26.83deg)}25.05896%{transform:translate(440.50px,68.50px) rotate(-18.09deg)}25.54066%{transform:translate(446.15px,67.15px) rotate(-9.92deg)}26.03685%{transform:translate(452.12px,66.61px) rotate(-3.36deg)}27.52542%{transform:translate(470.06px,67.43px) rotate(5.77deg)}28.5178%{transform:translate(481.96px,68.96px) rotate(8.39deg)}29.67557%{transform:translate(495.77px,71.26px) rotate(10.31deg)}31.16413%{transform:translate(513.41px,74.75px) rotate(11.89deg)}32.6527%{transform:translate(530.98px,78.63px) rotate(12.93deg)}33.81047%{transform:translate(544.60px,81.84px) rotate(13.50deg)}35.13364%{transform:translate(560.13px,85.64px) rotate(13.98deg)}36.29141%{transform:translate(573.69px,89.06px) rotate(14.28deg)}37.61458%{transform:translate(589.18px,93.04px) rotate(14.50deg)}38.77236%{transform:translate(602.73px,96.56px) rotate(14.58deg)}40.09553%{transform:translate(618.20px,100.58px) rotate(14.55deg)}41.41869%{transform:translate(633.68px,104.58px) rotate(14.34deg)}42.74186%{transform:translate(649.19px,108.49px) rotate(13.87deg)}43.89964%{transform:translate(662.79px,111.77px) rotate(13.10deg)}45.22281%{transform:translate(678.40px,115.20px) rotate(12.16deg)}46.68867%{transform:translate(695.65px,119.22px) rotate(14.46deg)}47.99166%{transform:translate(710.84px,123.38px) rotate(15.69deg)}49.45752%{transform:translate(727.90px,128.13px) rotate(14.58deg)}50.7605%{transform:translate(743.25px,131.62px) rotate(9.30deg)}51.73775%{transform:translate(754.99px,132.80px) rotate(-1.24deg)}52.38924%{transform:translate(762.80px,132.00px) rotate(-13.64deg)}53.17161%{transform:translate(771.48px,128.36px) rotate(-30.32deg)}53.95397%{transform:translate(778.93px,122.57px) rotate(-45.11deg)}54.26692%{transform:translate(781.52px,119.82px) rotate(-53.05deg)}54.73634%{transform:translate(784.80px,115.20px) rotate(-68.42deg)}54.9927%{transform:translate(785.60px,112.23px) rotate(-77.92deg)}55.37724%{transform:translate(785.32px,107.60px) rotate(-88.17deg)}56.00783%{transform:translate(784.80px,100.00px) rotate(-92.84deg)}56.76688%{transform:translate(784.46px,90.86px) rotate(-93.85deg)}57.0238%{transform:translate(785.16px,87.84px) rotate(-99.50deg)}57.28072%{transform:translate(784.80px,84.80px) rotate(-108.80deg)}57.5919%{transform:translate(782.74px,81.66px) rotate(-120.28deg)}58.05867%{transform:translate(778.93px,77.51px) rotate(-134.51deg)}58.83661%{transform:translate(771.58px,71.68px) rotate(-151.94deg)}59.14779%{transform:translate(768.27px,69.90px) rotate(-163.03deg)}59.45897%{transform:translate(764.67px,68.83px) rotate(-177.07deg)}59.77459%{transform:translate(760.93px,69.26px) rotate(-192.27deg)}60.09465%{transform:translate(757.47px,70.97px) rotate(-205.51deg)}60.41472%{transform:translate(754.30px,73.19px) rotate(-215.15deg)}61.53495%{transform:translate(744.78px,82.78px) rotate(-231.73deg)}62.49515%{transform:translate(738.58px,92.55px) rotate(-249.61deg)}62.81522%{transform:translate(737.25px,96.18px) rotate(-260.61deg)}63.13528%{transform:translate(736.80px,100.00px) rotate(-273.80deg)}63.45747%{transform:translate(737.77px,103.75px) rotate(-286.97deg)}63.77965%{transform:translate(739.57px,107.20px) rotate(-297.83deg)}64.26292%{transform:translate(743.02px,111.91px) rotate(-308.52deg)}64.90728%{transform:translate(748.38px,117.55px) rotate(-316.56deg)}66.03492%{transform:translate(759.11px,125.92px) rotate(-328.39deg)}66.51819%{transform:translate(764.19px,128.79px) rotate(-336.75deg)}67.00147%{transform:translate(769.65px,130.85px) rotate(-350.04deg)}67.49068%{transform:translate(775.51px,131.01px) rotate(-366.37deg)}67.8188%{transform:translate(779.33px,129.99px) rotate(-376.05deg)}68.31099%{transform:translate(784.77px,127.60px) rotate(-386.55deg)}69.29536%{transform:translate(794.64px,120.99px) rotate(-403.76deg)}69.62348%{transform:translate(797.55px,118.31px) rotate(-415.05deg)}69.95161%{transform:translate(800.00px,115.20px) rotate(-428.44deg)}70.20959%{transform:translate(800.41px,112.17px) rotate(-439.09deg)}70.46757%{transform:translate(799.67px,109.14px) rotate(-445.61deg)}71.22715%{transform:translate(800.00px,100.00px) rotate(-447.68deg)}71.85773%{transform:translate(800.52px,92.40px) rotate(-450.00deg)}72.48832%{transform:translate(800.00px,84.80px) rotate(-452.90deg)}73.11891%{transform:translate(799.48px,77.20px) rotate(-450.00deg)}73.7495%{transform:translate(800.00px,69.60px) rotate(-447.10deg)}74.38009%{transform:translate(800.52px,62.00px) rotate(-450.00deg)}75.01067%{transform:translate(800.00px,54.40px) rotate(-452.90deg)}75.64126%{transform:translate(799.48px,46.80px) rotate(-450.00deg)}76.27185%{transform:translate(800.00px,39.20px) rotate(-446.56deg)}76.90244%{transform:translate(800.52px,31.60px) rotate(-452.55deg)}77.28919%{transform:translate(800.87px,26.94px) rotate(-465.29deg)}77.54702%{transform:translate(800.00px,24.00px) rotate(-477.56deg)}77.86697%{transform:translate(797.32px,21.23px) rotate(-491.55deg)}78.18692%{transform:translate(794.22px,18.92px) rotate(-503.34deg)}78.82682%{transform:translate(787.41px,15.28px) rotate(-521.29deg)}79.30674%{transform:translate(781.83px,13.76px) rotate(-539.10deg)}79.62669%{transform:translate(778.00px,14.00px) rotate(-553.44deg)}79.79206%{transform:translate(776.15px,14.75px) rotate(-560.57deg)}80.12281%{transform:translate(772.81px,16.93px) rotate(-572.91deg)}80.61893%{transform:translate(768.40px,20.99px) rotate(-584.92deg)}81.28042%{transform:translate(763.29px,27.13px) rotate(-593.28deg)}81.94191%{transform:translate(758.89px,33.79px) rotate(-599.77deg)}82.60341%{transform:translate(755.24px,40.90px) rotate(-607.33deg)}83.09953%{transform:translate(753.17px,46.53px) rotate(-615.70deg)}83.59565%{transform:translate(752.04px,52.40px) rotate(-627.40deg)}83.92166%{transform:translate(752.17px,56.33px) rotate(-635.92deg)}84.40359%{transform:translate(753.58px,61.97px) rotate(-646.87deg)}85.04616%{transform:translate(756.65px,69.10px) rotate(-656.31deg)}86.3313%{transform:translate(764.94px,82.21px) rotate(-667.06deg)}87.13451%{transform:translate(771.17px,89.65px) rotate(-673.53deg)}87.77708%{transform:translate(776.77px,95.03px) rotate(-681.46deg)}88.09836%{transform:translate(779.83px,97.41px) rotate(-688.28deg)}88.58029%{transform:translate(784.90px,100.24px) rotate(-703.97deg)}88.74093%{transform:translate(786.76px,100.80px) rotate(-710.41deg)}89.07013%{transform:translate(790.72px,100.85px) rotate(-723.67deg)}89.39933%{transform:translate(794.57px,99.86px) rotate(-735.23deg)}89.72853%{transform:translate(798.23px,98.31px) rotate(-743.93deg)}90.22233%{transform:translate(803.40px,95.34px) rotate(-752.53deg)}90.88073%{transform:translate(809.76px,90.57px) rotate(-763.47deg)}91.20993%{transform:translate(812.66px,87.85px) rotate(-773.08deg)}91.53913%{transform:translate(815.20px,84.80px) rotate(-785.31deg)}91.79677%{transform:translate(816.08px,81.85px) rotate(-796.23deg)}92.18322%{transform:translate(815.72px,77.20px) rotate(-807.82deg)}92.8138%{transform:translate(815.20px,69.60px) rotate(-813.44deg)}93.44439%{transform:translate(814.68px,62.00px) rotate(-810.00deg)}94.07498%{transform:translate(815.20px,54.40px) rotate(-807.10deg)}94.70557%{transform:translate(815.72px,46.80px) rotate(-810.00deg)}95.33616%{transform:translate(815.20px,39.20px) rotate(-812.46deg)}96.09449%{transform:translate(814.83px,30.07px) rotate(-813.86deg)}96.34997%{transform:translate(815.44px,27.04px) rotate(-819.49deg)}96.60546%{transform:translate(815.20px,24.00px) rotate(-829.22deg)}96.91983%{transform:translate(813.22px,20.77px) rotate(-842.61deg)}97.07701%{transform:translate(811.96px,19.35px) rotate(-849.57deg)}97.39138%{transform:translate(809.13px,16.82px) rotate(-862.68deg)}97.70575%{transform:translate(805.93px,14.78px) rotate(-874.03deg)}98.02733%{transform:translate(802.30px,13.43px) rotate(-884.40deg)}98.84927%{transform:translate(792.41px,13.05px) rotate(-901.33deg)}100%{transform:translate(778.54px,14.00px) rotate(-901.75deg)}}
+@keyframes tip{0%{transform:translate(18.80px,153.00px)}3.31094%{transform:translate(58.92px,153.00px)}20.30105%{transform:translate(99.04px,153.00px)}21.57255%{transform:translate(139.16px,153.00px)}22.84483%{transform:translate(179.28px,153.00px)}45.22281%{transform:translate(219.40px,153.00px)}54.73634%{transform:translate(259.52px,153.00px)}56.00783%{transform:translate(299.64px,153.00px)}57.28072%{transform:translate(339.76px,153.00px)}69.95161%{transform:translate(379.88px,153.00px)}71.22715%{transform:translate(420.00px,153.00px)}72.48832%{transform:translate(460.12px,153.00px)}73.7495%{transform:translate(500.24px,153.00px)}75.01067%{transform:translate(540.36px,153.00px)}76.27185%{transform:translate(580.48px,153.00px)}77.54702%{transform:translate(620.60px,153.00px)}91.53913%{transform:translate(660.72px,153.00px)}92.8138%{transform:translate(700.84px,153.00px)}94.07498%{transform:translate(740.96px,153.00px)}95.33616%{transform:translate(781.08px,153.00px)}96.60546%{transform:translate(821.20px,153.00px)}100%{transform:translate(821.20px,153.00px)}}
+@media(prefers-reduced-motion:reduce){.e{animation:none;opacity:var(--on,1)}.touch,.actor,.wake-trace,.bow{display:none}.touch,.move,.joint,.wake-trace,.bow{animation:none}}
+</style>
+</defs>
+<use href="#cell" x="18.8" y="18.0"/>
+<use href="#cell" x="18.8" y="33.2"/>
+<use href="#cell" x="18.8" y="48.4"/>
+<use href="#cell" x="18.8" y="63.6"/>
+<use href="#cell" x="18.8" y="78.8"/>
+<use href="#cell" x="18.8" y="94.0"/>
+<use href="#cell" x="18.8" y="109.2"/>
+<use href="#cell" x="34.0" y="18.0"/>
+<use href="#cell" x="34.0" y="33.2"/>
+<use href="#cell" x="34.0" y="48.4"/>
+<use href="#cell" x="34.0" y="63.6"/>
+<use href="#cell" x="34.0" y="78.8"/>
+<use href="#cell" x="34.0" y="94.0"/>
+<use href="#cell" x="34.0" y="109.2"/>
+<use href="#cell" x="49.2" y="18.0"/>
+<use href="#cell" x="49.2" y="33.2"/>
+<use href="#cell" x="49.2" y="48.4"/>
+<use href="#cell" x="49.2" y="63.6"/>
+<use href="#cell" x="49.2" y="78.8"/>
+<use href="#cell" x="49.2" y="94.0"/>
+<use href="#cell" x="49.2" y="109.2"/>
+<use href="#cell" x="64.4" y="18.0"/>
+<use href="#cell" x="64.4" y="33.2"/>
+<use href="#cell" x="64.4" y="48.4"/>
+<use href="#cell" x="64.4" y="63.6"/>
+<use href="#cell" x="64.4" y="78.8"/>
+<use href="#cell" x="64.4" y="94.0"/>
+<use href="#cell" x="64.4" y="109.2"/>
+<use href="#cell" x="79.6" y="18.0"/>
+<use href="#cell" x="79.6" y="33.2"/>
+<use href="#cell" x="79.6" y="48.4"/>
+<use href="#cell" x="79.6" y="63.6"/>
+<use href="#cell" x="79.6" y="78.8"/>
+<use href="#cell" x="79.6" y="94.0"/>
+<use href="#cell" x="79.6" y="109.2"/>
+<use href="#cell" x="94.8" y="18.0"/>
+<use href="#cell" x="94.8" y="33.2"/>
+<use href="#cell" x="94.8" y="48.4"/>
+<use href="#cell" x="94.8" y="63.6"/>
+<use href="#cell" x="94.8" y="78.8"/>
+<use href="#cell" x="94.8" y="94.0"/>
+<use href="#cell" x="94.8" y="109.2"/>
+<use href="#cell" x="110.0" y="18.0"/>
+<use href="#cell" x="110.0" y="33.2"/>
+<use href="#cell" x="110.0" y="48.4"/>
+<use href="#cell" x="110.0" y="63.6"/>
+<use href="#cell" x="110.0" y="78.8"/>
+<use href="#cell" x="110.0" y="94.0"/>
+<use href="#cell" x="110.0" y="109.2"/>
+<use href="#cell" x="125.2" y="18.0"/>
+<use href="#cell" x="125.2" y="33.2"/>
+<use href="#cell" x="125.2" y="48.4"/>
+<use href="#cell" x="125.2" y="63.6"/>
+<use href="#cell" x="125.2" y="78.8"/>
+<use href="#cell" x="125.2" y="94.0"/>
+<use href="#cell" x="125.2" y="109.2"/>
+<use href="#cell" x="140.4" y="18.0"/>
+<use href="#cell" x="140.4" y="33.2"/>
+<use href="#cell" x="140.4" y="48.4"/>
+<use href="#cell" x="140.4" y="63.6"/>
+<use href="#cell" x="140.4" y="78.8"/>
+<use href="#cell" x="140.4" y="94.0"/>
+<use href="#cell" x="140.4" y="109.2"/>
+<use href="#cell" x="155.6" y="18.0"/>
+<use href="#cell" x="155.6" y="33.2"/>
+<use href="#cell" x="155.6" y="48.4"/>
+<use href="#cell" x="155.6" y="63.6"/>
+<use href="#cell" x="155.6" y="78.8"/>
+<use href="#cell" x="155.6" y="94.0"/>
+<use href="#cell" x="155.6" y="109.2"/>
+<use href="#cell" x="170.8" y="18.0"/>
+<use href="#cell" x="170.8" y="33.2"/>
+<use href="#cell" x="170.8" y="48.4"/>
+<use href="#cell" x="170.8" y="63.6"/>
+<use href="#cell" x="170.8" y="78.8"/>
+<use href="#cell" x="170.8" y="94.0"/>
+<use href="#cell" x="170.8" y="109.2"/>
+<use href="#cell" x="186.0" y="18.0"/>
+<use href="#cell" x="186.0" y="33.2"/>
+<use href="#cell" x="186.0" y="48.4"/>
+<use href="#cell" x="186.0" y="63.6"/>
+<use href="#cell" x="186.0" y="78.8"/>
+<use href="#cell" x="186.0" y="94.0"/>
+<use href="#cell" x="186.0" y="109.2"/>
+<use href="#cell" x="201.2" y="18.0"/>
+<use href="#cell" x="201.2" y="33.2"/>
+<use href="#cell" x="201.2" y="48.4"/>
+<use href="#cell" x="201.2" y="63.6"/>
+<use href="#cell" x="201.2" y="78.8"/>
+<use href="#cell" x="201.2" y="94.0"/>
+<use href="#cell" x="201.2" y="109.2"/>
+<use href="#cell" x="216.4" y="18.0"/>
+<use href="#cell" x="216.4" y="33.2"/>
+<use href="#cell" x="216.4" y="48.4"/>
+<use href="#cell" x="216.4" y="63.6"/>
+<use href="#cell" x="216.4" y="78.8"/>
+<use href="#cell" x="216.4" y="94.0"/>
+<use href="#cell" x="216.4" y="109.2"/>
+<use href="#cell" x="231.6" y="18.0"/>
+<use href="#cell" x="231.6" y="33.2"/>
+<use href="#cell" x="231.6" y="48.4"/>
+<use href="#cell" x="231.6" y="63.6"/>
+<use href="#cell" x="231.6" y="78.8"/>
+<use href="#cell" x="231.6" y="94.0"/>
+<use href="#cell" x="231.6" y="109.2"/>
+<use href="#cell" x="246.8" y="18.0"/>
+<use href="#cell" x="246.8" y="33.2"/>
+<use href="#cell" x="246.8" y="48.4"/>
+<use href="#cell" x="246.8" y="63.6"/>
+<use href="#cell" x="246.8" y="78.8"/>
+<use href="#cell" x="246.8" y="94.0"/>
+<use href="#cell" x="246.8" y="109.2"/>
+<use href="#cell" x="262.0" y="18.0"/>
+<use href="#cell" x="262.0" y="33.2"/>
+<use href="#cell" x="262.0" y="48.4"/>
+<use href="#cell" x="262.0" y="63.6"/>
+<use href="#cell" x="262.0" y="78.8"/>
+<use href="#cell" x="262.0" y="94.0"/>
+<use href="#cell" x="262.0" y="109.2"/>
+<use href="#cell" x="277.2" y="18.0"/>
+<use href="#cell" x="277.2" y="33.2"/>
+<use href="#cell" x="277.2" y="48.4"/>
+<use href="#cell" x="277.2" y="63.6"/>
+<use href="#cell" x="277.2" y="78.8"/>
+<use href="#cell" x="277.2" y="94.0"/>
+<use href="#cell" x="277.2" y="109.2"/>
+<use href="#cell" x="292.4" y="18.0"/>
+<use href="#cell" x="292.4" y="33.2"/>
+<use href="#cell" x="292.4" y="48.4"/>
+<use href="#cell" x="292.4" y="63.6"/>
+<use href="#cell" x="292.4" y="78.8"/>
+<use href="#cell" x="292.4" y="94.0"/>
+<use href="#cell" x="292.4" y="109.2"/>
+<use href="#cell" x="307.6" y="18.0"/>
+<use href="#cell" x="307.6" y="33.2"/>
+<use href="#cell" x="307.6" y="48.4"/>
+<use href="#cell" x="307.6" y="63.6"/>
+<use href="#cell" x="307.6" y="78.8"/>
+<use href="#cell" x="307.6" y="94.0"/>
+<use href="#cell" x="307.6" y="109.2"/>
+<use href="#cell" x="322.8" y="18.0"/>
+<use href="#cell" x="322.8" y="33.2"/>
+<use href="#cell" x="322.8" y="48.4"/>
+<use href="#cell" x="322.8" y="63.6"/>
+<use href="#cell" x="322.8" y="78.8"/>
+<use href="#cell" x="322.8" y="94.0"/>
+<use href="#cell" x="322.8" y="109.2"/>
+<use href="#cell" x="338.0" y="18.0"/>
+<use href="#cell" x="338.0" y="33.2"/>
+<use href="#cell" x="338.0" y="48.4"/>
+<use href="#cell" x="338.0" y="63.6"/>
+<use href="#cell" x="338.0" y="78.8"/>
+<use href="#cell" x="338.0" y="94.0"/>
+<use href="#cell" x="338.0" y="109.2"/>
+<use href="#cell" x="353.2" y="18.0"/>
+<use href="#cell" x="353.2" y="33.2"/>
+<use href="#cell" x="353.2" y="48.4"/>
+<use href="#cell" x="353.2" y="63.6"/>
+<use href="#cell" x="353.2" y="78.8"/>
+<use href="#cell" x="353.2" y="94.0"/>
+<use href="#cell" x="353.2" y="109.2"/>
+<use href="#cell" x="368.4" y="18.0"/>
+<use href="#cell" x="368.4" y="33.2"/>
+<use href="#cell" x="368.4" y="48.4"/>
+<use href="#cell" x="368.4" y="63.6"/>
+<use href="#cell" x="368.4" y="78.8"/>
+<use href="#cell" x="368.4" y="94.0"/>
+<use href="#cell" x="368.4" y="109.2"/>
+<use href="#cell" x="383.6" y="18.0"/>
+<use href="#cell" x="383.6" y="33.2"/>
+<use href="#cell" x="383.6" y="48.4"/>
+<use href="#cell" x="383.6" y="63.6"/>
+<use href="#cell" x="383.6" y="78.8"/>
+<use href="#cell" x="383.6" y="94.0"/>
+<use href="#cell" x="383.6" y="109.2"/>
+<use href="#cell" x="398.8" y="18.0"/>
+<use href="#cell" x="398.8" y="33.2"/>
+<use href="#cell" x="398.8" y="48.4"/>
+<use href="#cell" x="398.8" y="63.6"/>
+<use href="#cell" x="398.8" y="78.8"/>
+<use href="#cell" x="398.8" y="94.0"/>
+<use href="#cell" x="398.8" y="109.2"/>
+<use href="#cell" x="414.0" y="18.0"/>
+<use href="#cell" x="414.0" y="33.2"/>
+<use href="#cell" x="414.0" y="48.4"/>
+<use href="#cell" x="414.0" y="63.6"/>
+<use href="#cell" x="414.0" y="78.8"/>
+<use href="#cell" x="414.0" y="94.0"/>
+<use href="#cell" x="414.0" y="109.2"/>
+<use href="#cell" x="429.2" y="18.0"/>
+<use href="#cell" x="429.2" y="33.2"/>
+<use href="#cell" x="429.2" y="48.4"/>
+<use href="#cell" x="429.2" y="63.6"/>
+<use href="#cell" x="429.2" y="78.8"/>
+<use href="#cell" x="429.2" y="94.0"/>
+<use href="#cell" x="429.2" y="109.2"/>
+<use href="#cell" x="444.4" y="18.0"/>
+<use href="#cell" x="444.4" y="33.2"/>
+<use href="#cell" x="444.4" y="48.4"/>
+<use href="#cell" x="444.4" y="63.6"/>
+<use href="#cell" x="444.4" y="78.8"/>
+<use href="#cell" x="444.4" y="94.0"/>
+<use href="#cell" x="444.4" y="109.2"/>
+<use href="#cell" x="459.6" y="18.0"/>
+<use href="#cell" x="459.6" y="33.2"/>
+<use href="#cell" x="459.6" y="48.4"/>
+<use href="#cell" x="459.6" y="63.6"/>
+<use href="#cell" x="459.6" y="78.8"/>
+<use href="#cell" x="459.6" y="94.0"/>
+<use href="#cell" x="459.6" y="109.2"/>
+<use href="#cell" x="474.8" y="18.0"/>
+<use href="#cell" x="474.8" y="33.2"/>
+<use href="#cell" x="474.8" y="48.4"/>
+<use href="#cell" x="474.8" y="63.6"/>
+<use href="#cell" x="474.8" y="78.8"/>
+<use href="#cell" x="474.8" y="94.0"/>
+<use href="#cell" x="474.8" y="109.2"/>
+<use href="#cell" x="490.0" y="18.0"/>
+<use href="#cell" x="490.0" y="33.2"/>
+<use href="#cell" x="490.0" y="48.4"/>
+<use href="#cell" x="490.0" y="63.6"/>
+<use href="#cell" x="490.0" y="78.8"/>
+<use href="#cell" x="490.0" y="94.0"/>
+<use href="#cell" x="490.0" y="109.2"/>
+<use href="#cell" x="505.2" y="18.0"/>
+<use href="#cell" x="505.2" y="33.2"/>
+<use href="#cell" x="505.2" y="48.4"/>
+<use href="#cell" x="505.2" y="63.6"/>
+<use href="#cell" x="505.2" y="78.8"/>
+<use href="#cell" x="505.2" y="94.0"/>
+<use href="#cell" x="505.2" y="109.2"/>
+<use href="#cell" x="520.4" y="18.0"/>
+<use href="#cell" x="520.4" y="33.2"/>
+<use href="#cell" x="520.4" y="48.4"/>
+<use href="#cell" x="520.4" y="63.6"/>
+<use href="#cell" x="520.4" y="78.8"/>
+<use href="#cell" x="520.4" y="94.0"/>
+<use href="#cell" x="520.4" y="109.2"/>
+<use href="#cell" x="535.6" y="18.0"/>
+<use href="#cell" x="535.6" y="33.2"/>
+<use href="#cell" x="535.6" y="48.4"/>
+<use href="#cell" x="535.6" y="63.6"/>
+<use href="#cell" x="535.6" y="78.8"/>
+<use href="#cell" x="535.6" y="94.0"/>
+<use href="#cell" x="535.6" y="109.2"/>
+<use href="#cell" x="550.8" y="18.0"/>
+<use href="#cell" x="550.8" y="33.2"/>
+<use href="#cell" x="550.8" y="48.4"/>
+<use href="#cell" x="550.8" y="63.6"/>
+<use href="#cell" x="550.8" y="78.8"/>
+<use href="#cell" x="550.8" y="94.0"/>
+<use href="#cell" x="550.8" y="109.2"/>
+<use href="#cell" x="566.0" y="18.0"/>
+<use href="#cell" x="566.0" y="33.2"/>
+<use href="#cell" x="566.0" y="48.4"/>
+<use href="#cell" x="566.0" y="63.6"/>
+<use href="#cell" x="566.0" y="78.8"/>
+<use href="#cell" x="566.0" y="94.0"/>
+<use href="#cell" x="566.0" y="109.2"/>
+<use href="#cell" x="581.2" y="18.0"/>
+<use href="#cell" x="581.2" y="33.2"/>
+<use href="#cell" x="581.2" y="48.4"/>
+<use href="#cell" x="581.2" y="63.6"/>
+<use href="#cell" x="581.2" y="78.8"/>
+<use href="#cell" x="581.2" y="94.0"/>
+<use href="#cell" x="581.2" y="109.2"/>
+<use href="#cell" x="596.4" y="18.0"/>
+<use href="#cell" x="596.4" y="33.2"/>
+<use href="#cell" x="596.4" y="48.4"/>
+<use href="#cell" x="596.4" y="63.6"/>
+<use href="#cell" x="596.4" y="78.8"/>
+<use href="#cell" x="596.4" y="94.0"/>
+<use href="#cell" x="596.4" y="109.2"/>
+<use href="#cell" x="611.6" y="18.0"/>
+<use href="#cell" x="611.6" y="33.2"/>
+<use href="#cell" x="611.6" y="48.4"/>
+<use href="#cell" x="611.6" y="63.6"/>
+<use href="#cell" x="611.6" y="78.8"/>
+<use href="#cell" x="611.6" y="94.0"/>
+<use href="#cell" x="611.6" y="109.2"/>
+<use href="#cell" x="626.8" y="18.0"/>
+<use href="#cell" x="626.8" y="33.2"/>
+<use href="#cell" x="626.8" y="48.4"/>
+<use href="#cell" x="626.8" y="63.6"/>
+<use href="#cell" x="626.8" y="78.8"/>
+<use href="#cell" x="626.8" y="94.0"/>
+<use href="#cell" x="626.8" y="109.2"/>
+<use href="#cell" x="642.0" y="18.0"/>
+<use href="#cell" x="642.0" y="33.2"/>
+<use href="#cell" x="642.0" y="48.4"/>
+<use href="#cell" x="642.0" y="63.6"/>
+<use href="#cell" x="642.0" y="78.8"/>
+<use href="#cell" x="642.0" y="94.0"/>
+<use href="#cell" x="642.0" y="109.2"/>
+<use href="#cell" x="657.2" y="18.0"/>
+<use href="#cell" x="657.2" y="33.2"/>
+<use href="#cell" x="657.2" y="48.4"/>
+<use href="#cell" x="657.2" y="63.6"/>
+<use href="#cell" x="657.2" y="78.8"/>
+<use href="#cell" x="657.2" y="94.0"/>
+<use href="#cell" x="657.2" y="109.2"/>
+<use href="#cell" x="672.4" y="18.0"/>
+<use href="#cell" x="672.4" y="33.2"/>
+<use href="#cell" x="672.4" y="48.4"/>
+<use href="#cell" x="672.4" y="63.6"/>
+<use href="#cell" x="672.4" y="78.8"/>
+<use href="#cell" x="672.4" y="94.0"/>
+<use href="#cell" x="672.4" y="109.2"/>
+<use href="#cell" x="687.6" y="18.0"/>
+<use href="#cell" x="687.6" y="33.2"/>
+<use href="#cell" x="687.6" y="48.4"/>
+<use href="#cell" x="687.6" y="63.6"/>
+<use href="#cell" x="687.6" y="78.8"/>
+<use href="#cell" x="687.6" y="94.0"/>
+<use href="#cell" x="687.6" y="109.2"/>
+<use href="#cell" x="702.8" y="18.0"/>
+<use href="#cell" x="702.8" y="33.2"/>
+<use href="#cell" x="702.8" y="48.4"/>
+<use href="#cell" x="702.8" y="63.6"/>
+<use href="#cell" x="702.8" y="78.8"/>
+<use href="#cell" x="702.8" y="94.0"/>
+<use href="#cell" x="702.8" y="109.2"/>
+<use href="#cell" x="718.0" y="18.0"/>
+<use href="#cell" x="718.0" y="33.2"/>
+<use href="#cell" x="718.0" y="48.4"/>
+<use href="#cell" x="718.0" y="63.6"/>
+<use href="#cell" x="718.0" y="78.8"/>
+<use href="#cell" x="718.0" y="94.0"/>
+<use href="#cell" x="718.0" y="109.2"/>
+<use href="#cell" x="733.2" y="18.0"/>
+<use href="#cell" x="733.2" y="33.2"/>
+<use href="#cell" x="733.2" y="48.4"/>
+<use href="#cell" x="733.2" y="63.6"/>
+<use href="#cell" x="733.2" y="78.8"/>
+<use href="#cell" x="733.2" y="94.0"/>
+<use href="#cell" x="733.2" y="109.2"/>
+<use href="#cell" x="748.4" y="18.0"/>
+<use href="#cell" x="748.4" y="33.2"/>
+<use href="#cell" x="748.4" y="48.4"/>
+<use href="#cell" x="748.4" y="63.6"/>
+<use href="#cell" x="748.4" y="78.8"/>
+<use href="#cell" x="748.4" y="94.0"/>
+<use href="#cell" x="748.4" y="109.2"/>
+<use href="#cell" x="763.6" y="18.0"/>
+<use href="#cell" x="763.6" y="33.2"/>
+<use href="#cell" x="763.6" y="48.4"/>
+<use href="#cell" x="763.6" y="63.6"/>
+<use href="#cell" x="763.6" y="78.8"/>
+<use href="#cell" x="763.6" y="94.0"/>
+<use href="#cell" x="763.6" y="109.2"/>
+<use href="#cell" x="778.8" y="18.0"/>
+<use href="#cell" x="778.8" y="33.2"/>
+<use href="#cell" x="778.8" y="48.4"/>
+<use href="#cell" x="778.8" y="63.6"/>
+<use href="#cell" x="778.8" y="78.8"/>
+<use href="#cell" x="778.8" y="94.0"/>
+<use href="#cell" x="778.8" y="109.2"/>
+<use href="#cell" x="794.0" y="18.0"/>
+<use href="#cell" x="794.0" y="33.2"/>
+<use href="#cell" x="794.0" y="48.4"/>
+<use href="#cell" x="794.0" y="63.6"/>
+<use href="#cell" x="794.0" y="78.8"/>
+<use href="#cell" x="794.0" y="94.0"/>
+<use href="#cell" x="794.0" y="109.2"/>
+<use href="#cell" x="809.2" y="18.0"/>
+<use href="#cell" x="809.2" y="33.2"/>
+<use href="#cell" x="809.2" y="48.4"/>
+<use href="#cell" x="809.2" y="63.6"/>
+<use href="#cell" x="809.2" y="78.8"/>
+<use href="#cell" x="809.2" y="94.0"/>
+<use href="#cell" x="809.2" y="109.2"/>
+<circle class="e" style="--event:e0;--off:1;--on:0" cx="222.4" cy="115.2" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="216.4" y="109.2" fill="#2C3833" style="--event:e0"/>
+<circle class="e" style="--event:e1;--off:1;--on:0" cx="420.0" cy="115.2" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="414.0" y="109.2" fill="#2C3833" style="--event:e1"/>
+<circle class="e" style="--event:e2;--off:1;--on:0" cx="420.0" cy="100.0" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="414.0" y="94.0" fill="#2C3833" style="--event:e2"/>
+<circle class="e" style="--event:e3;--off:1;--on:0" cx="420.0" cy="84.8" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="414.0" y="78.8" fill="#2C3833" style="--event:e3"/>
+<circle class="e" style="--event:e4;--off:1;--on:0" cx="678.4" cy="115.2" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="672.4" y="109.2" fill="#2C3833" style="--event:e4"/>
+<circle class="e" style="--event:e5;--off:1;--on:0" cx="784.8" cy="115.2" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="778.8" y="109.2" fill="#2C3833" style="--event:e5"/>
+<circle class="e" style="--event:e6;--off:1;--on:0" cx="784.8" cy="100.0" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="778.8" y="94.0" fill="#4F6058" style="--event:e6"/>
+<circle class="e" style="--event:e7;--off:1;--on:0" cx="784.8" cy="84.8" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="778.8" y="78.8" fill="#4F6058" style="--event:e7"/>
+<circle class="e" style="--event:e8;--off:1;--on:0" cx="800.0" cy="115.2" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="794.0" y="109.2" fill="#4F6058" style="--event:e8"/>
+<circle class="e" style="--event:e9;--off:1;--on:0" cx="800.0" cy="100.0" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="794.0" y="94.0" fill="#DF654B" style="--event:e9"/>
+<circle class="e" style="--event:e10;--off:1;--on:0" cx="800.0" cy="84.8" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="794.0" y="78.8" fill="#DF654B" style="--event:e10"/>
+<circle class="e" style="--event:e11;--off:1;--on:0" cx="800.0" cy="69.6" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="794.0" y="63.6" fill="#4F6058" style="--event:e11"/>
+<circle class="e" style="--event:e12;--off:1;--on:0" cx="800.0" cy="54.4" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="794.0" y="48.4" fill="#DF654B" style="--event:e12"/>
+<circle class="e" style="--event:e13;--off:1;--on:0" cx="800.0" cy="39.2" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="794.0" y="33.2" fill="#4F6058" style="--event:e13"/>
+<circle class="e" style="--event:e14;--off:1;--on:0" cx="800.0" cy="24.0" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="794.0" y="18.0" fill="#2C3833" style="--event:e14"/>
+<circle class="e" style="--event:e15;--off:1;--on:0" cx="815.2" cy="84.8" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="809.2" y="78.8" fill="#4F6058" style="--event:e15"/>
+<circle class="e" style="--event:e16;--off:1;--on:0" cx="815.2" cy="69.6" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="809.2" y="63.6" fill="#4F6058" style="--event:e16"/>
+<circle class="e" style="--event:e17;--off:1;--on:0" cx="815.2" cy="54.4" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="809.2" y="48.4" fill="#2C3833" style="--event:e17"/>
+<circle class="e" style="--event:e18;--off:1;--on:0" cx="815.2" cy="39.2" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="809.2" y="33.2" fill="#4F6058" style="--event:e18"/>
+<circle class="e" style="--event:e19;--off:1;--on:0" cx="815.2" cy="24.0" r="1.45" fill="#4F6058"/>
+<use class="e" href="#square" x="809.2" y="18.0" fill="#2C3833" style="--event:e19"/>
+<g transform="translate(222.4 115.2)" fill="none" stroke="#76AEB8" style="--hit:0.566170s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:0.676170s" r="2" stroke-width=".84"/><g transform="rotate(0)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(420.0 115.2)" fill="none" stroke="#76AEB8" style="--hit:3.471480s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:3.581480s" r="2" stroke-width=".84"/><g transform="rotate(137)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(420.0 100.0)" fill="none" stroke="#76AEB8" style="--hit:3.688905s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:3.798905s" r="2" stroke-width=".84"/><g transform="rotate(274)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(420.0 84.8)" fill="none" stroke="#76AEB8" style="--hit:3.906467s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:4.016467s" r="2" stroke-width=".84"/><g transform="rotate(51)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(678.4 115.2)" fill="none" stroke="#76AEB8" style="--hit:7.733100s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:7.843100s" r="2" stroke-width=".84"/><g transform="rotate(188)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(784.8 115.2)" fill="none" stroke="#76AEB8" style="--hit:9.359914s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:9.469914s" r="2" stroke-width=".84"/><g transform="rotate(325)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(784.8 100.0)" fill="none" stroke="#76AEB8" style="--hit:9.577339s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:9.687339s" r="2" stroke-width=".84"/><g transform="rotate(102)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(784.8 84.8)" fill="none" stroke="#76AEB8" style="--hit:9.795003s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:9.905003s" r="2" stroke-width=".84"/><g transform="rotate(239)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(800.0 115.2)" fill="none" stroke="#76AEB8" style="--hit:11.961725s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:12.071725s" r="2" stroke-width=".84"/><g transform="rotate(16)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(800.0 100.0)" fill="none" stroke="#76AEB8" style="--hit:12.179842s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:12.289842s" r="2" stroke-width=".84"/><g transform="rotate(153)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(800.0 84.8)" fill="none" stroke="#76AEB8" style="--hit:12.395503s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:12.505503s" r="2" stroke-width=".84"/><g transform="rotate(290)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(800.0 69.6)" fill="none" stroke="#76AEB8" style="--hit:12.611164s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:12.721164s" r="2" stroke-width=".84"/><g transform="rotate(67)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(800.0 54.4)" fill="none" stroke="#76AEB8" style="--hit:12.826825s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:12.936825s" r="2" stroke-width=".84"/><g transform="rotate(204)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(800.0 39.2)" fill="none" stroke="#76AEB8" style="--hit:13.042486s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:13.152486s" r="2" stroke-width=".84"/><g transform="rotate(341)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(800.0 24.0)" fill="none" stroke="#76AEB8" style="--hit:13.260541s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:13.370541s" r="2" stroke-width=".84"/><g transform="rotate(118)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(815.2 84.8)" fill="none" stroke="#76AEB8" style="--hit:15.653192s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:15.763192s" r="2" stroke-width=".84"/><g transform="rotate(255)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(815.2 69.6)" fill="none" stroke="#76AEB8" style="--hit:15.871161s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:15.981161s" r="2" stroke-width=".84"/><g transform="rotate(32)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(815.2 54.4)" fill="none" stroke="#76AEB8" style="--hit:16.086822s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:16.196822s" r="2" stroke-width=".84"/><g transform="rotate(169)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(815.2 39.2)" fill="none" stroke="#76AEB8" style="--hit:16.302483s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:16.412483s" r="2" stroke-width=".84"/><g transform="rotate(306)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g transform="translate(815.2 24.0)" fill="none" stroke="#76AEB8" style="--hit:16.519533s"><circle class="touch" style="--water:outer-ring" r="3.5" stroke-width=".69"/><circle class="touch" style="--water:inner-ring;--hit:16.629533s" r="2" stroke-width=".84"/><g transform="rotate(83)"><g class="touch" style="--water:spray"><use href="#splash-burst"/></g></g></g>
+<g class="actor"><g class="move" style="--move:brush0;--lag:0.24s"><g transform="translate(-31 0) scale(1.24)" opacity="0.86"><g class="wake-trace" style="--beat:-0.24s"><use href="#wake-trace"/></g></g></g></g>
+<g class="actor"><g class="move" style="--move:brush0;--lag:0.5s"><g transform="translate(-31 0) scale(1.50)" opacity="0.63"><g class="wake-trace" style="--beat:-0.5s"><use href="#wake-trace"/></g></g></g></g>
+<g class="actor"><g class="move" style="--move:brush0;--lag:0.78s"><g transform="translate(-31 0) scale(1.78)" opacity="0.4"><g class="wake-trace" style="--beat:-0.78s"><use href="#wake-trace"/></g></g></g></g>
+<g class="actor"><g class="move" style="--move:brush0"><g transform="translate(1.5 4)" opacity=".22" filter="url(#pond-shadow)"><use href="#koi"/></g><use href="#koi"/></g></g>
+<rect x="18.8" y="146" width="802.4" height="14" rx="7" fill="#1D2421" stroke="#2E3934" stroke-width=".5"/>
+<g clip-path="url(#bar)" shape-rendering="crispEdges">
+<rect class="e" x="18.8000" y="146" width="40.1200" height="14" fill="#2C3833" style="--event:e0"/>
+<rect class="e" x="58.9200" y="146" width="40.1200" height="14" fill="#2C3833" style="--event:e1"/>
+<rect class="e" x="99.0400" y="146" width="40.1200" height="14" fill="#2C3833" style="--event:e2"/>
+<rect class="e" x="139.1600" y="146" width="40.1200" height="14" fill="#2C3833" style="--event:e3"/>
+<rect class="e" x="179.2800" y="146" width="40.1200" height="14" fill="#2C3833" style="--event:e4"/>
+<rect class="e" x="219.4000" y="146" width="40.1200" height="14" fill="#2C3833" style="--event:e5"/>
+<rect class="e" x="259.5200" y="146" width="40.1200" height="14" fill="#4F6058" style="--event:e6"/>
+<rect class="e" x="299.6400" y="146" width="40.1200" height="14" fill="#4F6058" style="--event:e7"/>
+<rect class="e" x="339.7600" y="146" width="40.1200" height="14" fill="#4F6058" style="--event:e8"/>
+<rect class="e" x="379.8800" y="146" width="40.1200" height="14" fill="#DF654B" style="--event:e9"/>
+<rect class="e" x="420.0000" y="146" width="40.1200" height="14" fill="#DF654B" style="--event:e10"/>
+<rect class="e" x="460.1200" y="146" width="40.1200" height="14" fill="#4F6058" style="--event:e11"/>
+<rect class="e" x="500.2400" y="146" width="40.1200" height="14" fill="#DF654B" style="--event:e12"/>
+<rect class="e" x="540.3600" y="146" width="40.1200" height="14" fill="#4F6058" style="--event:e13"/>
+<rect class="e" x="580.4800" y="146" width="40.1200" height="14" fill="#2C3833" style="--event:e14"/>
+<rect class="e" x="620.6000" y="146" width="40.1200" height="14" fill="#4F6058" style="--event:e15"/>
+<rect class="e" x="660.7200" y="146" width="40.1200" height="14" fill="#4F6058" style="--event:e16"/>
+<rect class="e" x="700.8400" y="146" width="40.1200" height="14" fill="#2C3833" style="--event:e17"/>
+<rect class="e" x="740.9600" y="146" width="40.1200" height="14" fill="#4F6058" style="--event:e18"/>
+<rect class="e" x="781.0800" y="146" width="40.1200" height="14" fill="#2C3833" style="--event:e19"/>
+<g class="actor"><circle class="move" style="--move:tip" r="3.5" fill="#DF654B"/></g>
+</g>
+</svg>
