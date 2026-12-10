@@ -3,19 +3,19 @@
   "since_year": "2026",
   "synced_date": "2026-12-10",
   "metrics": {
-    "stars": 102,
+    "stars": 105,
     "forks": 6,
-    "public_repos": 14,
-    "own_repos": 4,
-    "fork_repos": 10,
-    "followers": 1,
-    "following": 2,
-    "contributions_total": 232,
-    "commits": null,
-    "prs": null,
-    "issues": null,
-    "reviews": null,
-    "active_days": 20,
+    "public_repos": 11,
+    "own_repos": 3,
+    "fork_repos": 8,
+    "followers": 2,
+    "following": 3,
+    "contributions_total": 231,
+    "commits": 170,
+    "prs": 42,
+    "issues": 0,
+    "reviews": 0,
+    "active_days": 19,
     "peak_count": 37,
     "peak_date": "2026-12-03",
     "peak_week_idx": 51,
@@ -53,7 +53,7 @@
   },
   "flagship": {
     "name": "antigravity-codex-monitor",
-    "stars": 102,
+    "stars": 104,
     "forks": 6,
     "open_issues": 0,
     "releases": 38,
@@ -1075,8 +1075,8 @@
       },
       {
         "date": "2026-06-12",
-        "count": 1,
-        "level": 1
+        "count": 0,
+        "level": 0
       },
       {
         "date": "2026-06-13",
@@ -1963,13 +1963,13 @@
       },
       {
         "date": "2026-11-27",
-        "count": 15,
+        "count": 13,
         "level": 2
       },
       {
         "date": "2026-11-28",
         "count": 8,
-        "level": 1
+        "level": 2
       }
     ],
     [
@@ -2032,8 +2032,8 @@
       },
       {
         "date": "2026-12-10",
-        "count": 16,
-        "level": 2
+        "count": 18,
+        "level": 3
       }
     ]
   ]
