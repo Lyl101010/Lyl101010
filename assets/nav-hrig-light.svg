@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="97" height="40" viewBox="0 0 97 40" role="img" aria-label="HRIG ↗">
+<defs>
+    <path id="nvl_0" d="M62 0V720H192V0ZM533 0V720H663V0ZM124 426H592V324H124Z"/>
+    <path id="nvl_1" d="M59 0V720H363Q440 720 497 694Q554 668 584 621Q615 574 615 511Q615 449 584 402Q554 355 497 329Q440 303 363 303H161V402H359Q422 402 456 431Q489 460 489 511Q489 562 456 590Q423 617 359 617H189V0ZM471 0 150 368H296L651 0Z"/>
+    <path id="nvl_2" d="M62 0V720H192V0Z"/>
+    <path id="nvl_3" d="M407 -10Q293 -10 210 36Q127 81 82 164Q37 246 37 357Q37 468 82 552Q127 635 207 682Q287 730 393 730Q479 730 548 698Q616 667 658 612Q701 558 710 486H580Q570 550 520 587Q470 624 395 624Q327 624 276 592Q225 560 197 501Q169 442 169 360Q169 276 198 216Q226 157 280 126Q335 95 414 95Q475 95 519 110Q563 126 590 157L715 108Q658 50 583 20Q508 -10 407 -10ZM585 108V318L616 287H413V389H715V108Z"/>
+</defs>
+
+<circle cx="14.76" cy="20" r="1.9" fill="#9C7330"/>
+<path d="M12 33Q37.8 31 85 32Q65.0 32.6 43.6 33.5Z" fill="#3B5E63" opacity=".47"/>
+<path d="M86 10h3v6" stroke="#8C948D" stroke-width=".7" opacity=".55" fill="none"/>
+
+<g data-font-size="16" fill="#2E332F" transform="translate(23.76,25.40) scale(0.01600,-0.01600)"><use href="#nvl_0" x="0.0"/><use href="#nvl_1" x="740.0"/><use href="#nvl_2" x="1419.0"/><use href="#nvl_3" x="1688.0"/></g>
+<path transform="translate(71.24 16)" d="M1 8 8 1m-5 0h5v5" fill="none" stroke="#2E332F" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
+</svg>
