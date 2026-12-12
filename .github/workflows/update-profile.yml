@@ -35,6 +35,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Set up Node.js for brush animation
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
       - name: Install fontTools for SVG glyph outlining
         run: python -m pip install --quiet fonttools
 
@@ -55,7 +60,10 @@ jobs:
           python -c "
           import pathlib, xml.etree.ElementTree as ET
           files = sorted(pathlib.Path('assets').glob('*.svg'))
-          assert len(files) == 14, f'Expected 14 SVGs, found {len(files)}'
+          stems = ('scroll', 'project-monitor', 'project-dsh', 'project-hrig',
+                   'nav-demo', 'nav-monitor', 'nav-project', 'ink-pulse')
+          expected = {f'{stem}-{mode}.svg' for stem in stems for mode in ('light', 'dark')}
+          assert {file.name for file in files} == expected, 'Unexpected profile assets'
           for f in files:
               ET.parse(f)
           print(f'Validated {len(files)} SVG files.')
