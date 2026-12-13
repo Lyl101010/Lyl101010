@@ -1,45 +1,45 @@
 {
   "username": "Lyl101010",
   "since_year": "2026",
-  "synced_date": "2026-12-12",
+  "synced_date": "2026-12-13",
   "metrics": {
-    "stars": 111,
-    "forks": 10,
+    "stars": 115,
+    "forks": 12,
     "public_repos": 13,
     "own_repos": 3,
     "fork_repos": 10,
     "followers": 2,
     "following": 3,
-    "contributions_total": 261,
-    "commits": 190,
-    "prs": 50,
+    "contributions_total": 279,
+    "commits": 205,
+    "prs": 53,
     "issues": 0,
     "reviews": 0,
-    "active_days": 21,
+    "active_days": 22,
     "peak_count": 37,
     "peak_date": "2026-12-03",
-    "peak_week_idx": 51,
-    "current_streak": 17,
-    "longest_streak": 17
+    "peak_week_idx": 50,
+    "current_streak": 18,
+    "longest_streak": 18
   },
   "languages": {
-    "total_bytes": 1877441,
+    "total_bytes": 2023710,
     "items": [
       {
         "name": "Python",
-        "bytes": 1429873
+        "bytes": 1538195
       },
       {
         "name": "TypeScript",
-        "bytes": 256637
+        "bytes": 277749
       },
       {
         "name": "JavaScript",
-        "bytes": 119180
+        "bytes": 125717
       },
       {
         "name": "CSS",
-        "bytes": 48860
+        "bytes": 59158
       },
       {
         "name": "PowerShell",
@@ -53,11 +53,11 @@
   },
   "flagship": {
     "name": "antigravity-codex-monitor",
-    "stars": 110,
-    "forks": 10,
-    "open_issues": 1,
-    "releases": 41,
-    "latest_tag": "v2.7.3",
+    "stars": 114,
+    "forks": 12,
+    "open_issues": 0,
+    "releases": 44,
+    "latest_tag": "v2.8.2",
     "latest_date": "2026-12",
     "language": "Python",
     "license": "MIT",
@@ -85,43 +85,6 @@
     }
   ],
   "calendar_weeks": [
-    [
-      {
-        "date": "2025-12-07",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-08",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-09",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-10",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-11",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-12",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-13",
-        "count": 0,
-        "level": 0
-      }
-    ],
     [
       {
         "date": "2025-12-14",
@@ -2042,6 +2005,13 @@
       },
       {
         "date": "2026-12-12",
+        "count": 18,
+        "level": 4
+      }
+    ],
+    [
+      {
+        "date": "2026-12-13",
         "count": 13,
         "level": 3
       }
