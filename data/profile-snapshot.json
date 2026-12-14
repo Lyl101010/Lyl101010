@@ -1,49 +1,53 @@
 {
   "username": "Lyl101010",
   "since_year": "2026",
-  "synced_date": "2026-12-13",
+  "synced_date": "2026-12-14",
   "metrics": {
-    "stars": 115,
+    "stars": 122,
     "forks": 12,
-    "public_repos": 13,
-    "own_repos": 3,
+    "public_repos": 14,
+    "own_repos": 4,
     "fork_repos": 10,
     "followers": 2,
     "following": 3,
-    "contributions_total": 279,
-    "commits": 205,
-    "prs": 53,
+    "contributions_total": 319,
+    "commits": 242,
+    "prs": 55,
     "issues": 0,
     "reviews": 0,
-    "active_days": 22,
-    "peak_count": 37,
-    "peak_date": "2026-12-03",
-    "peak_week_idx": 50,
-    "current_streak": 18,
-    "longest_streak": 18
+    "active_days": 23,
+    "peak_count": 45,
+    "peak_date": "2026-12-13",
+    "peak_week_idx": 52,
+    "current_streak": 19,
+    "longest_streak": 19
   },
   "languages": {
-    "total_bytes": 2023710,
+    "total_bytes": 3014383,
     "items": [
       {
         "name": "Python",
-        "bytes": 1538195
+        "bytes": 1695293
       },
       {
         "name": "TypeScript",
-        "bytes": 277749
+        "bytes": 1029098
       },
       {
         "name": "JavaScript",
-        "bytes": 125717
+        "bytes": 172142
       },
       {
         "name": "CSS",
-        "bytes": 59158
+        "bytes": 81741
       },
       {
         "name": "PowerShell",
         "bytes": 17370
+      },
+      {
+        "name": "HTML",
+        "bytes": 13218
       },
       {
         "name": "Shell",
@@ -53,11 +57,11 @@
   },
   "flagship": {
     "name": "antigravity-codex-monitor",
-    "stars": 114,
+    "stars": 121,
     "forks": 12,
-    "open_issues": 0,
-    "releases": 44,
-    "latest_tag": "v2.8.2",
+    "open_issues": 1,
+    "releases": 45,
+    "latest_tag": "v2.8.3",
     "latest_date": "2026-12",
     "language": "Python",
     "license": "MIT",
@@ -1922,17 +1926,17 @@
       {
         "date": "2026-11-26",
         "count": 13,
-        "level": 3
+        "level": 2
       },
       {
         "date": "2026-11-27",
         "count": 13,
-        "level": 3
+        "level": 2
       },
       {
         "date": "2026-11-28",
         "count": 8,
-        "level": 2
+        "level": 1
       }
     ],
     [
@@ -1944,17 +1948,17 @@
       {
         "date": "2026-11-30",
         "count": 14,
-        "level": 4
+        "level": 2
       },
       {
         "date": "2026-12-01",
         "count": 30,
-        "level": 4
+        "level": 3
       },
       {
         "date": "2026-12-02",
         "count": 14,
-        "level": 4
+        "level": 2
       },
       {
         "date": "2026-12-03",
@@ -1964,12 +1968,12 @@
       {
         "date": "2026-12-04",
         "count": 28,
-        "level": 4
+        "level": 3
       },
       {
         "date": "2026-12-05",
         "count": 12,
-        "level": 3
+        "level": 2
       }
     ],
     [
@@ -1981,39 +1985,44 @@
       {
         "date": "2026-12-07",
         "count": 11,
-        "level": 3
+        "level": 1
       },
       {
         "date": "2026-12-08",
         "count": 6,
-        "level": 2
+        "level": 1
       },
       {
         "date": "2026-12-09",
         "count": 14,
-        "level": 4
+        "level": 2
       },
       {
         "date": "2026-12-10",
         "count": 18,
-        "level": 4
+        "level": 2
       },
       {
         "date": "2026-12-11",
         "count": 17,
-        "level": 4
+        "level": 2
       },
       {
         "date": "2026-12-12",
         "count": 18,
-        "level": 4
+        "level": 2
       }
     ],
     [
       {
         "date": "2026-12-13",
-        "count": 13,
-        "level": 3
+        "count": 45,
+        "level": 4
+      },
+      {
+        "date": "2026-12-14",
+        "count": 8,
+        "level": 1
       }
     ]
   ]
