@@ -1,45 +1,45 @@
 {
   "username": "Lyl101010",
   "since_year": "2026",
-  "synced_date": "2026-12-14",
+  "synced_date": "2026-12-15",
   "metrics": {
-    "stars": 122,
-    "forks": 12,
+    "stars": 127,
+    "forks": 13,
     "public_repos": 14,
     "own_repos": 4,
     "fork_repos": 10,
     "followers": 2,
     "following": 3,
-    "contributions_total": 319,
-    "commits": 242,
-    "prs": 55,
+    "contributions_total": 568,
+    "commits": 490,
+    "prs": 56,
     "issues": 0,
     "reviews": 0,
-    "active_days": 23,
-    "peak_count": 45,
-    "peak_date": "2026-12-13",
+    "active_days": 24,
+    "peak_count": 139,
+    "peak_date": "2026-12-15",
     "peak_week_idx": 52,
-    "current_streak": 19,
-    "longest_streak": 19
+    "current_streak": 20,
+    "longest_streak": 20
   },
   "languages": {
-    "total_bytes": 3014383,
+    "total_bytes": 4240303,
     "items": [
       {
         "name": "Python",
-        "bytes": 1695293
+        "bytes": 1940665
       },
       {
         "name": "TypeScript",
-        "bytes": 1029098
+        "bytes": 1868236
       },
       {
         "name": "JavaScript",
-        "bytes": 172142
+        "bytes": 295140
       },
       {
         "name": "CSS",
-        "bytes": 81741
+        "bytes": 97928
       },
       {
         "name": "PowerShell",
@@ -47,7 +47,7 @@
       },
       {
         "name": "HTML",
-        "bytes": 13218
+        "bytes": 15443
       },
       {
         "name": "Shell",
@@ -57,11 +57,11 @@
   },
   "flagship": {
     "name": "antigravity-codex-monitor",
-    "stars": 121,
-    "forks": 12,
-    "open_issues": 1,
-    "releases": 45,
-    "latest_tag": "v2.8.3",
+    "stars": 126,
+    "forks": 13,
+    "open_issues": 7,
+    "releases": 46,
+    "latest_tag": "v2.8.4",
     "latest_date": "2026-12",
     "language": "Python",
     "license": "MIT",
@@ -1953,7 +1953,7 @@
       {
         "date": "2026-12-01",
         "count": 30,
-        "level": 3
+        "level": 4
       },
       {
         "date": "2026-12-02",
@@ -1968,7 +1968,7 @@
       {
         "date": "2026-12-04",
         "count": 28,
-        "level": 3
+        "level": 4
       },
       {
         "date": "2026-12-05",
@@ -1985,7 +1985,7 @@
       {
         "date": "2026-12-07",
         "count": 11,
-        "level": 1
+        "level": 2
       },
       {
         "date": "2026-12-08",
@@ -2021,8 +2021,13 @@
       },
       {
         "date": "2026-12-14",
-        "count": 8,
-        "level": 1
+        "count": 118,
+        "level": 4
+      },
+      {
+        "date": "2026-12-15",
+        "count": 139,
+        "level": 4
       }
     ]
   ]
