@@ -1,45 +1,45 @@
 {
   "username": "Lyl101010",
   "since_year": "2026",
-  "synced_date": "2026-12-16",
+  "synced_date": "2026-12-17",
   "metrics": {
-    "stars": 131,
+    "stars": 134,
     "forks": 13,
     "public_repos": 14,
     "own_repos": 4,
     "fork_repos": 10,
     "followers": 2,
     "following": 3,
-    "contributions_total": 581,
-    "commits": 501,
-    "prs": 58,
+    "contributions_total": 586,
+    "commits": 505,
+    "prs": 59,
     "issues": 0,
     "reviews": 0,
-    "active_days": 25,
+    "active_days": 26,
     "peak_count": 139,
     "peak_date": "2026-12-15",
     "peak_week_idx": 52,
-    "current_streak": 21,
-    "longest_streak": 21
+    "current_streak": 22,
+    "longest_streak": 22
   },
   "languages": {
-    "total_bytes": 4480062,
+    "total_bytes": 4533818,
     "items": [
       {
         "name": "Python",
-        "bytes": 2120334
+        "bytes": 2159035
       },
       {
         "name": "TypeScript",
-        "bytes": 1874460
+        "bytes": 1880810
       },
       {
         "name": "JavaScript",
-        "bytes": 348572
+        "bytes": 356683
       },
       {
         "name": "CSS",
-        "bytes": 98362
+        "bytes": 98956
       },
       {
         "name": "PowerShell",
@@ -57,11 +57,11 @@
   },
   "flagship": {
     "name": "antigravity-codex-monitor",
-    "stars": 130,
+    "stars": 133,
     "forks": 13,
-    "open_issues": 3,
-    "releases": 47,
-    "latest_tag": "v2.8.5",
+    "open_issues": 7,
+    "releases": 48,
+    "latest_tag": "v2.8.6",
     "latest_date": "2026-12",
     "language": "Python",
     "license": "MIT",
@@ -2033,6 +2033,11 @@
         "date": "2026-12-16",
         "count": 13,
         "level": 2
+      },
+      {
+        "date": "2026-12-17",
+        "count": 5,
+        "level": 1
       }
     ]
   ]
