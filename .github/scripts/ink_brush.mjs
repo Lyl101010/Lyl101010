@@ -2,86 +2,325 @@
 // its shadow, cell hits, and the ink reveal all use one 240 Hz timebase.
 import { readFileSync } from "node:fs";
 
-function penSim() {
-  const D = 16.4,
-    shift = 87,
+const GRID_X0 = 24.8,
+  GRID_Y0 = 24,
+  PITCH = 15.2;
+
+function planChoreography(cells) {
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const round2 = (v) => +v.toFixed(2);
+  const cx = (col) => round2(GRID_X0 + col * PITCH);
+  const cy = (row) => round2(GRID_Y0 + row * PITCH);
+
+  const byCol = new Map();
+  for (const [col, row, level] of cells) {
+    if (!byCol.has(col)) byCol.set(col, new Map());
+    byCol.get(col).set(row, level);
+  }
+  const cols = [...byCol.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([col, rowMap]) => {
+      const items = [...rowMap.entries()]
+        .sort((a, b) => a[0] - b[0])
+        .map(([row, level]) => ({ row, level, y: cy(row) }));
+      return { col, x: cx(col), items };
+    });
+
+  if (cols.length === 0) {
+    return {
+      nodes: [
+        [0, 320, 74, -0.9],
+        [0.4, 342, 92, -0.3],
+        [0.65, 355, 102, 0],
+        [1.4, 415, 96, 0.52],
+        [2.3, 475, 86, 0.36],
+        [3.1, 520, 90, 0],
+        [3.55, 528, 86, -0.8],
+        [4.1, 532, 84, -1],
+        [5.6, 532, 84, -1],
+      ],
+      pushes: [[1.4, 0.72, 0.22]],
+      holds: [],
+      strips: [[0.65, 3.1]],
+      D: 5.6,
+      start: 1.4,
+      entryIn: 0.36,
+      exitStart: 3.35,
+      exitEnd: 4.05,
+      fadeStart: 4.85,
+      tempo: 1,
+    };
+  }
+
+  // Group columns into calligraphic strokes: sparse columns flow together across
+  // open white space, while dense vertical columns lift cleanly between weeks.
+  const strokes = [];
+  let cur = [];
+  for (let i = 0; i < cols.length; i++) {
+    const c = cols[i];
+    if (!cur.length) {
+      cur.push(c);
+      continue;
+    }
+    const prev = cur[cur.length - 1];
+    const gap = c.col - prev.col;
+    const strokeSpan = c.x - cur[0].x;
+    const prevMulti = prev.items.length >= 2;
+    const curMulti = c.items.length >= 2;
+    const prevExitRow = prev.items[0].row;
+    const curEntryRow = c.items[c.items.length - 1].row;
+
+    const canFlow =
+      !prevMulti &&
+      strokeSpan <= 240 &&
+      cur.length < 4 &&
+      ((gap >= 3 && gap <= 14) ||
+        (gap <= 2 && !curMulti && Math.abs(prevExitRow - curEntryRow) <= 1));
+
+    if (canFlow) {
+      cur.push(c);
+    } else {
+      strokes.push(cur);
+      cur = [c];
+    }
+  }
+  if (cur.length) strokes.push(cur);
+
+  const nodes = [];
+  const pushes = [];
+  const holds = [];
+  const strips = [];
+  let t = 0;
+
+  const pushNode = (dt, x, y, p) => {
+    t += Math.max(0.03, dt);
+    nodes.push([t, round2(x), round2(y), +p.toFixed(3)]);
+    return t;
+  };
+
+  for (let sIdx = 0; sIdx < strokes.length; sIdx++) {
+    const stroke = strokes[sIdx];
+    const firstCol = stroke[0];
+    const firstEntry = firstCol.items[firstCol.items.length - 1];
+    const ex = firstCol.x;
+    const ey = firstEntry.y;
+    let tTouch = 0;
+
+    if (sIdx === 0) {
+      if (firstCol.items.length === 1 && ex >= 54) {
+        const yUp = ey < 56 ? 22 : -36;
+        const yMid = ey < 56 ? 10 : -15;
+        nodes.push([0, round2(clamp(ex - 50, 8, 826)), round2(clamp(ey + yUp, 16, 118)), -0.9]);
+        pushNode(0.37, clamp(ex - 31, 10, 826), clamp(ey + yMid, 16, 120), -0.28);
+        tTouch = pushNode(0.21, clamp(ex - 22, 12, 826), clamp(ey + (ey < 56 ? 2 : -2), 16, 121), 0);
+        pushNode(0.25, clamp(ex - 13, 14, 826), clamp(ey + 1.8, 16, 121), 0.64);
+        pushNode(0.22, ex, ey, 0.85);
+      } else if (firstCol.items.length >= 2) {
+        const tx = clamp(ex - 2.5, 10, 828);
+        const ty = Math.min(121, ey + 4);
+        nodes.push([0, round2(clamp(ex - 18, 6, 826)), round2(clamp(ey - 18, 16, 118)), -0.9]);
+        pushNode(0.36, clamp(ex - 8, 8, 826), clamp(ey - 2, 16, 120), -0.3);
+        tTouch = pushNode(0.2, tx, ty, 0);
+        pushNode(0.24, ex, ey, 0.88);
+      } else {
+        const dySign = ey < 56 ? 1 : -1;
+        nodes.push([0, round2(Math.max(6, ex - 16)), round2(clamp(ey + dySign * 22, 16, 118)), -0.9]);
+        pushNode(0.36, Math.max(8, ex - 9), clamp(ey + dySign * 10, 16, 120), -0.28);
+        tTouch = pushNode(0.21, Math.max(10, ex - 4.5), clamp(ey + dySign * 4, 16, 121), 0);
+        pushNode(0.24, ex, ey, 0.86);
+      }
+    } else {
+      const [, xPrev, yPrev] = nodes[nodes.length - 1];
+      const prevStrokeLastCol = strokes[sIdx - 1][strokes[sIdx - 1].length - 1];
+      const dxAir = ex - xPrev;
+
+      if (dxAir >= 55 && firstCol.items.length === 1) {
+        const openLeft = ex - prevStrokeLastCol.x;
+        const leadX = Math.min(55, Math.max(14, openLeft * 0.3));
+        const yOff = ey < 56 ? 16 : -Math.min(28, leadX * 0.55);
+        pushNode(
+          0.32,
+          xPrev + dxAir * 0.35,
+          clamp((yPrev + ey) * 0.5 - 6, 18, 112),
+          -0.86,
+        );
+        tTouch = pushNode(0.29, ex - leadX, clamp(ey + yOff, 18, 118), 0);
+        pushNode(0.31, ex - leadX * 0.55, clamp(ey + yOff * 0.45, 18, 120), 0.65);
+        pushNode(0.42, ex, ey, 0.9);
+      } else {
+        let tx, ty;
+        if (firstCol.items.length >= 2) {
+          tx = clamp(ex + 2.5, 10, 828);
+          ty = Math.min(121, ey + 4);
+        } else {
+          tx = clamp(ex - 3.8, 10, 826);
+          ty = clamp(ey + (ey < 95 ? 4.2 : -4.2), 16, 121);
+        }
+        const hopDist = Math.hypot(tx - xPrev, ty - yPrev);
+        const hopDt = clamp(0.48 + hopDist * 0.0024, 0.54, 0.86);
+        const midX = clamp((xPrev + tx) * 0.5 + Math.min(8, Math.max(3, (ex - xPrev) * 0.22)), 8, 830);
+        const midY1 = clamp(yPrev + (ty - yPrev) * 0.34, 16, 118);
+        const midY2 = clamp(yPrev + (ty - yPrev) * 0.74, 16, 120);
+        pushNode(hopDt * 0.42, midX, midY1, -0.82);
+        pushNode(hopDt * 0.3, clamp(tx + 1.5, 8, 830), midY2, -1);
+        tTouch = pushNode(hopDt * 0.28, tx, ty, 0);
+        pushNode(0.23, ex, ey, 0.88);
+      }
+    }
+
+    for (let k = 0; k < stroke.length; k++) {
+      const c = stroke[k];
+      const entryItem = c.items[c.items.length - 1];
+      const tEntry = t;
+      pushes.push([
+        tEntry,
+        +(0.96 + 0.02 * entryItem.level).toFixed(3),
+        c.items.length >= 2 ? 0.115 : 0.175,
+      ]);
+
+      if (c.items.length >= 2) {
+        const maxRow = c.items[c.items.length - 1].row;
+        const minRow = c.items[0].row;
+        const spanRows = maxRow - minRow;
+        const canHook =
+          k > 0 &&
+          c.items.length === 2 &&
+          spanRows <= 2 &&
+          !byCol.has(c.col + 1) &&
+          c.x + 7 <= 828;
+
+        if (canHook) {
+          pushNode(0.21, c.x + 6.5, cy(maxRow) - 1.2, 0.66);
+          pushNode(0.18, c.x + 6.5, (cy(maxRow) + cy(minRow)) * 0.5 + 1.5, 0.36);
+          pushNode(0.24, c.x, cy(minRow), 0.68);
+          pushes.push([t, +(0.96 + 0.015 * c.items[0].level).toFixed(3), 0.12]);
+        } else {
+          const tHoldStart = tEntry;
+          for (let r = maxRow - 1; r >= minRow; r--) {
+            const frac = (maxRow - r) / spanRows;
+            const dtRow = r === maxRow - 1 ? 0.25 : r === minRow ? 0.24 : 0.205;
+            const pRow = Math.max(0.22, 0.86 - 0.62 * frac);
+            pushNode(dtRow, c.x, cy(r), pRow);
+          }
+          if (spanRows >= 2) {
+            holds.push([tHoldStart, t]);
+          } else {
+            pushes.push([t, +(0.95 + 0.015 * c.items[0].level).toFixed(3), 0.115]);
+          }
+        }
+      }
+
+      if (k < stroke.length - 1) {
+        const nextCol = stroke[k + 1];
+        const nextEntry = nextCol.items[nextCol.items.length - 1];
+        const xA = c.x;
+        const yA = c.items[0].y;
+        const xB = nextCol.x;
+        const yB = nextEntry.y;
+        const gap = nextCol.col - c.col;
+        const dx = xB - xA;
+
+        if (gap <= 2) {
+          pushNode(0.24 + 0.07 * gap, xB, yB, 0.82);
+        } else if (gap <= 8) {
+          const dip = (yA + yB) * 0.5 > 70 ? -9 : 9;
+          pushNode(0.38, xA + dx * 0.39, clamp(yA + (yB - yA) * 0.35 + dip * 0.45, 22, 118), 0.36);
+          pushNode(0.35, xA + dx * 0.72, clamp(yA + (yB - yA) * 0.72 + dip, 22, 118), 0.24);
+          pushNode(0.44, xB, yB, nextCol.items.length >= 2 ? 0.72 : 0.86);
+        } else {
+          const archDir = (yA + yB) * 0.5 > 72 ? -1 : 1;
+          const archH = Math.min(46, Math.max(24, dx * 0.24));
+          const mY = (u) => clamp(yA + (yB - yA) * u + archDir * archH * Math.sin(Math.PI * u), 22, 116);
+          const segDt = clamp(dx / 75, 1.8, 2.75) / 5;
+          pushNode(segDt * 0.9, xA + dx * 0.21, mY(0.21), 0.75);
+          pushNode(segDt * 1.15, xA + dx * 0.44, mY(0.44), 0.4);
+          pushNode(segDt * 0.98, xA + dx * 0.63, mY(0.63), 0.44);
+          pushNode(segDt * 0.98, xA + dx * 0.81, mY(0.81), 0.57);
+          pushNode(segDt * 0.99, xB, yB, 0.82);
+        }
+      }
+    }
+
+    const lastCol = stroke[stroke.length - 1];
+    const topItem = lastCol.items[0];
+    const lx = lastCol.x;
+    const ly = topItem.y;
+    const nextStrokeFirstCol = strokes[sIdx + 1]?.[0];
+    const gapToNext = nextStrokeFirstCol ? nextStrokeFirstCol.col - lastCol.col : 999;
+    let tLift = t;
+
+    if (nextStrokeFirstCol && gapToNext >= 12 && lx < 680) {
+      const tailDx = Math.min(135, (nextStrokeFirstCol.x - lx) * 0.48);
+      const tailDir = ly > 60 ? -1 : 1;
+      pushNode(0.3, lx + tailDx * 0.08, clamp(ly + tailDir * 14, 24, 114), 0.76);
+      pushNode(0.36, lx + tailDx * 0.3, clamp(ly + tailDir * 24, 22, 116), 0.62);
+      pushNode(0.52, lx + tailDx * 0.7, clamp(ly + tailDir * 18, 22, 116), 0.23);
+      tLift = pushNode(0.45, lx + tailDx, clamp(ly + tailDir * 10, 22, 116), 0);
+    } else if (lastCol.items.length >= 2) {
+      tLift = pushNode(0.18, clamp(lx + 2, 10, 828), Math.max(15, ly - 6), 0);
+    } else {
+      tLift = pushNode(0.18, clamp(lx + 3.5, 10, 828), Math.max(15, ly - 4), 0);
+    }
+
+    strips.push([tTouch, tLift]);
+  }
+
+  const [, xEnd, yEnd] = nodes[nodes.length - 1];
+  pushNode(0.38, clamp(xEnd + 4, 12, 826), Math.max(15, yEnd - 2), -0.73);
+  const tExitDone = pushNode(0.56, clamp(xEnd + 8, 12, 826), Math.max(15, yEnd - 3), -1);
+
+  const targetMaxPaint = 21.5;
+  const tempo = tExitDone > targetMaxPaint ? targetMaxPaint / tExitDone : 1;
+  if (tempo < 1) {
+    for (const nd of nodes) nd[0] *= tempo;
+    for (const ps of pushes) {
+      ps[0] *= tempo;
+      ps[2] *= tempo;
+    }
+    for (const hd of holds) {
+      hd[0] *= tempo;
+      hd[1] *= tempo;
+    }
+    for (const st of strips) {
+      st[0] *= tempo;
+      st[1] *= tempo;
+    }
+  }
+
+  const lastStripEnd = strips[strips.length - 1][1];
+  const scaledExitDone = tExitDone * tempo;
+  const entryIn = Math.min(0.39, strips[0][0] * 0.72);
+  const exitStart = lastStripEnd + 0.22;
+  const exitEnd = Math.max(exitStart + 0.55, scaledExitDone);
+  const fadeStart = Math.max(lastStripEnd + 1.42, exitEnd + 0.45, 4.2);
+  const D = +Math.max(fadeStart + 0.85, 5.2).toFixed(2);
+  const lastNode = nodes[nodes.length - 1];
+  nodes.push([D, lastNode[1], lastNode[2], -1]);
+
+  const [s0a, s0b] = strips[0];
+  const start = +(
+    s0b - s0a > 1.2 ? s0a + Math.min(1.33, (s0b - s0a) * 0.35) : s0a + (s0b - s0a) * 0.45
+  ).toFixed(2);
+
+  return { nodes, pushes, holds, strips, D, start, entryIn, exitStart, exitEnd, fadeStart, tempo };
+}
+
+function penSim(cells) {
+  const plan = planChoreography(cells);
+  const { D, start, nodes, pushes, holds, strips, entryIn, exitStart, exitEnd, fadeStart, tempo } =
+    plan;
+  const shift = 87,
     H = 220,
-    start = 1.91,
     limit = (x) => Math.max(0, Math.min(1, x)),
-    mix = (x, y, t) => x + (y - x) * t,
     ease = (x) => limit(x) ** 2 * (3 - 2 * limit(x));
-  const nodes = [
-    [0, 172, 79, -0.9],
-    [0.37, 191, 100, -0.28],
-    [0.58, 200, 113, 0],
-    [0.83, 209, 117, 0.64],
-    [1.05, 222.4, 115.2, 0.85],
-    [1.52, 264, 99, 0.75],
-    [2.17, 309, 69, 0.4],
-    [2.69, 346, 66, 0.44],
-    [3.21, 382, 86, 0.57],
-    [3.72, 420, 115.2, 0.82],
-    [3.95, 430, 114, 0.66],
-    [4.14, 430, 102, 0.26],
-    [4.4, 420, 84.8, 0.65],
-    [4.72, 430, 68, 0.79],
-    [5.09, 462, 58, 0.65],
-    [5.66, 518, 65, 0.23],
-    [6.16, 560, 73, 0],
-    [6.48, 601, 74, -0.86],
-    [6.77, 623, 83, 0],
-    [7.08, 641, 99, 0.65],
-    [7.52, 678.4, 115.2, 0.91],
-    [7.92, 721, 111, 0.36],
-    [8.28, 756, 106, 0.23],
-    [8.75, 784.8, 115.2, 0.68],
-    [9.01, 784.8, 100, 0.61],
-    [9.3, 784.8, 84.8, 0.48],
-    [9.56, 789, 74, 0],
-    [9.92, 803, 84, -1],
-    [10.2, 805, 109, 0],
-    [10.44, 800, 115.2, 0.88],
-    [10.73, 800, 100, 0.78],
-    [10.93, 800, 84.8, 0.67],
-    [11.12, 800, 69.6, 0.64],
-    [11.32, 800, 54.4, 0.5],
-    [11.55, 800, 39.2, 0.36],
-    [11.8, 800, 24, 0.19],
-    [11.98, 801, 18, 0],
-    [12.29, 810, 44, -0.7],
-    [12.51, 819, 78, -1],
-    [12.76, 818, 96, 0],
-    [12.98, 815.2, 100, 0.89],
-    [13.22, 815.2, 84.8, 0.88],
-    [13.43, 815.2, 69.6, 0.77],
-    [13.64, 815.2, 54.4, 0.6],
-    [13.85, 815.2, 39.2, 0.39],
-    [14.09, 815.2, 24, 0.21],
-    [14.27, 818, 18, 0],
-    [14.66, 822, 16, -0.73],
-    [15.24, 826, 15, -1],
-    [16.4, 826, 15, -1],
-  ];
-  const pushes = [
-    [1.05, 1.06, 0.19],
-    [3.72, 0.98, 0.17],
-    [4.4, 0.99, 0.12],
-    [7.52, 1.02, 0.195],
-    [8.75, 0.99, 0.14],
-    [9.01, 1, 0.15],
-    [9.3, 0.996, 0.1],
-    [10.44, 0.995, 0.105],
-    [12.98, 0.995, 0.105],
-  ];
+  const rampIn = 0.21 * tempo,
+    rampOut = 0.18 * tempo;
   const shape = (t) => {
     let m = 0;
     for (const [c, a, w] of pushes) m = Math.max(m, a * Math.exp(-0.5 * ((t - c) / w) ** 2));
-    for (const [a, b] of [
-      [10.44, 11.8],
-      [12.98, 14.09],
-    ]) {
-      const di = ease((t - a + 0.21) / 0.21) * ease((b + 0.18 - t) / 0.18);
-      m = Math.max(m, di * (0.989 + 0.011 * Math.cos((t - a) * Math.PI * 9)));
+    for (const [a, b] of holds) {
+      const di = ease((t - a + rampIn) / rampIn) * ease((b + rampOut - t) / rampOut);
+      m = Math.max(m, di * (0.989 + 0.011 * Math.cos(((t - a) / tempo) * Math.PI * 9)));
     }
     return m;
   };
@@ -210,7 +449,7 @@ function penSim() {
     });
   }
   const at = (t) => rows[Math.max(0, Math.min(rows.length - 1, Math.round(t * fps)))];
-  return { D, H, start, at, rows, scene, nodes, shift };
+  return { D, H, start, at, rows, scene, nodes, shift, strips, entryIn, exitStart, exitEnd, fadeStart, tempo };
 }
 
 function geometry(p) {
@@ -313,11 +552,12 @@ function mesh(sim, geo) {
     split(0, points.length - 1, seq, idx, acc, maxdt);
     return seq.map((i) => sim.rows[i]);
   };
+  const densityScale = sim.D > 20 ? Math.min(2.2, (sim.D / 19) ** 1.35) : 1;
   return {
-    poses: pick([1, 2, 3, 4, 5, 6, 7, 8, 11, 12], 0.095, 0.13),
-    furs: pick([5, 6, 7, 8, 12], 0.14, 0.22),
-    shades: pick([1, 2, 9, 10, 11], 0.28, 0.15),
-    knots: pick([3, 4], 0.24, 0.18),
+    poses: pick([1, 2, 3, 4, 5, 6, 7, 8, 11, 12], 0.095 * densityScale, 0.13 * densityScale),
+    furs: pick([5, 6, 7, 8, 12], 0.14 * densityScale, 0.22 * densityScale),
+    shades: pick([1, 2, 9, 10, 11], 0.28 * densityScale, 0.15 * densityScale),
+    knots: pick([3, 4], 0.24 * densityScale, 0.18 * densityScale),
   };
 }
 
@@ -426,8 +666,11 @@ function body(sim, geo, mesh, wood) {
     (p) =>
       `translate(${prec(p.rootZ * 0.41)}px,${prec(p.rootZ * 0.13)}px) rotate(${prec((Math.atan2(p.shY - p.rootZ * 0.13, p.shX - p.rootZ * 0.41) * 180) / Math.PI)}deg) scaleX(${q(Math.hypot(p.shX - p.rootZ * 0.41, p.shY - p.rootZ * 0.13) / 20)})`,
   );
+  const pIn = +((sim.entryIn * 100) / D).toFixed(4);
+  const pOut0 = +((sim.exitStart * 100) / D).toFixed(4);
+  const pOut1 = +((sim.exitEnd * 100) / D).toFixed(4);
   css += `@keyframes contact{${shades.map((p) => `${pc(p)}%{opacity:${prec((0.63 + 0.35 * p.pressure) * (1 - p.lift) ** 1.65)}}`).join("")}}.contact{animation-name:contact}
-@keyframes entry{0%,92%,100%{opacity:0}2.4%,88.4%{opacity:1}}.entry{animation-name:entry}
+@keyframes entry{0%,${pOut1}%,100%{opacity:0}${pIn}%,${pOut0}%{opacity:1}}.entry{animation-name:entry}
 `;
   let index = 0;
   const path = (style, ps, fn) => {
@@ -496,7 +739,7 @@ function body(sim, geo, mesh, wood) {
 }
 
 function paper(sim, { cells, levels, dark }) {
-  const { scene, rows, D, shift } = sim;
+  const { scene, rows, D, shift, strips, fadeStart, tempo } = sim;
   const num = (t) => +t.toFixed(2),
     f = (p) => +p.toFixed(4),
     mix = (a, b, u) => a + (b - a) * u;
@@ -508,13 +751,14 @@ function paper(sim, { cells, levels, dark }) {
   const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   const square = `<rect id="sq" width="12" height="12" rx="2.7"/><g id="week" fill="${dark ? levels[0] : "#f0ede6"}" stroke="${dark ? "#2e3934" : "#e5e1d7"}" stroke-width=".55">${Array.from({ length: 7 }, (_, i) => `<use href="#sq" y="${num(i * 15.2)}"/>`).join("")}</g>`;
   const grid = `<g transform="translate(18.8 ${18 + shift})">${Array.from({ length: 53 }, (_, i) => `<use href="#week" x="${num(i * 15.2)}"/>`).join("")}</g>`;
-  // Keep the brush choreography stable when the calendar rolls over. Only
-  // animate a day's pigment when the actual wet tip reaches that square.
-  // Contributions off the strokes remain visible throughout the loop.
+  // Every active contribution square is visited by the dynamic brush choreography
+  // and reveals only when the wet tip actually reaches its center.
   const wet = rows.filter((p) => p.contact > 0.05);
+  const bloom = Math.min(0.183, Math.max(0.06, 0.183 * tempo));
+  const fadePct = f((fadeStart * 100) / D);
   for (const [idx, [col, row, level]] of cells.entries()) {
-    const px = num(24.8 + col * 15.2),
-      py = num(24 + shift + row * 15.2),
+    const px = num(GRID_X0 + col * PITCH),
+      py = num(GRID_Y0 + shift + row * PITCH),
       color = levels[level];
     let distance = 6,
       t = null;
@@ -526,19 +770,13 @@ function paper(sim, { cells, levels, dark }) {
       }
     }
     if (t === null) {
-      display +=
-        '<use href="#sq" x="' + num(px - 6) + '" y="' + num(py - 6) + '" fill="' + color + '"/>\n';
-      continue;
+      throw new Error(`Brush choreography missed active cell (${col}, ${row})`);
     }
-    css += `@keyframes m${idx}{0%,${f(((t - 0.016) * 100) / D)}%{opacity:0;transform:scale(.12)}${f(((t + 0.183) * 100) / D)}%,95%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}\n`;
+    const t0 = Math.max(0.002, t);
+    const t1 = Math.min(fadeStart - 0.05, t0 + bloom);
+    css += `@keyframes m${idx}{0%,${f((t0 * 100) / D)}%{opacity:0;transform:scale(.12)}${f((t1 * 100) / D)}%,${fadePct}%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}\n`;
     display += `<g transform="translate(${num(px)} ${py})"><circle r="1" fill="${dark ? "#799186" : "#a5a79e"}"/><g class="at" style="animation-name:m${idx}"><use href="#sq" fill="${color}" x="-6" y="-6"/></g></g>\n`;
   }
-  const strips = [
-    [0.58, 6.16],
-    [6.77, 9.56],
-    [10.2, 11.98],
-    [12.76, 14.27],
-  ];
 
   for (let j = 0; j < strips.length; j++) {
     const [a, b] = strips[j],
@@ -625,12 +863,13 @@ function paper(sim, { cells, levels, dark }) {
       '<path d="' +
       whisk +
       '"/></clipPath>\n';
+    const dryDur = Math.min(1.34, Math.max(0.6, D - b - 0.1));
     const startTime = pct(a),
-      stopTime = pct(b + 1.34);
+      stopTime = pct(b + dryDur);
     const timeline = [
       { t: 0, l: 0 },
       ...arr,
-      { t: b + 1.34, l: length + 115 },
+      { t: b + dryDur, l: length + 115 },
       { t: D, l: length + 115 },
     ];
     css +=
@@ -645,11 +884,11 @@ function paper(sim, { cells, levels, dark }) {
       "{0%," +
       startTime +
       "%{opacity:0}" +
-      pct(a + 0.062) +
+      pct(Math.min(b, a + 0.062 * tempo)) +
       "%," +
       pct(b) +
       "%{opacity:1}" +
-      pct(b + 0.64) +
+      pct(b + dryDur * 0.48) +
       "%{opacity:.56}" +
       stopTime +
       "%,100%{opacity:0}}\n";
@@ -663,6 +902,7 @@ function paper(sim, { cells, levels, dark }) {
       '" stroke-linecap="butt"><g filter="url(#diffusion' +
       j +
       ')">\n';
+    const period = Math.max(1024, Math.ceil(length + 140));
     let dashes = "";
     for (let k = 0; k < 14; k++) {
       let trail = 7 + 7 * k;
@@ -672,7 +912,7 @@ function paper(sim, { cells, levels, dark }) {
         '" d="' +
         trace +
         '" stroke-dasharray="0 ' +
-        (1024 - trail) +
+        (period - trail) +
         " " +
         trail +
         ' 0" stroke-width="' +
@@ -687,7 +927,7 @@ function paper(sim, { cells, levels, dark }) {
 }
 
 function assemble(input) {
-  const sim = penSim(),
+  const sim = penSim(input.cells),
     art = body(sim, geometry, mesh(sim, geometry), drawWood());
   const page = paper(sim, input);
   const m =
