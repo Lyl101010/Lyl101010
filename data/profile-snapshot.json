@@ -1,49 +1,49 @@
 {
   "username": "Lyl101010",
   "since_year": "2026",
-  "synced_date": "2026-12-26",
+  "synced_date": "2026-12-27",
   "metrics": {
-    "stars": 149,
-    "forks": 13,
-    "public_repos": 14,
+    "stars": 154,
+    "forks": 14,
+    "public_repos": 15,
     "own_repos": 4,
-    "fork_repos": 10,
+    "fork_repos": 11,
     "followers": 2,
     "following": 3,
-    "contributions_total": 1062,
-    "commits": 973,
-    "prs": 67,
+    "contributions_total": 1321,
+    "commits": 1229,
+    "prs": 69,
     "issues": 0,
     "reviews": 0,
-    "active_days": 33,
-    "peak_count": 162,
-    "peak_date": "2026-12-22",
-    "peak_week_idx": 52,
-    "current_streak": 0,
-    "longest_streak": 29
+    "active_days": 35,
+    "peak_count": 175,
+    "peak_date": "2026-12-26",
+    "peak_week_idx": 51,
+    "current_streak": 31,
+    "longest_streak": 31
   },
   "languages": {
-    "total_bytes": 7327782,
+    "total_bytes": 8845136,
     "items": [
       {
         "name": "Python",
-        "bytes": 3275373
+        "bytes": 3942353
       },
       {
         "name": "TypeScript",
-        "bytes": 2954438
+        "bytes": 3596595
       },
       {
         "name": "JavaScript",
-        "bytes": 887658
+        "bytes": 1079559
       },
       {
         "name": "CSS",
-        "bytes": 154627
+        "bytes": 170376
       },
       {
         "name": "HTML",
-        "bytes": 22021
+        "bytes": 22588
       },
       {
         "name": "PowerShell",
@@ -61,11 +61,11 @@
   },
   "flagship": {
     "name": "antigravity-codex-monitor",
-    "stars": 148,
-    "forks": 13,
-    "open_issues": 13,
-    "releases": 52,
-    "latest_tag": "v2.8.11",
+    "stars": 153,
+    "forks": 14,
+    "open_issues": 6,
+    "releases": 53,
+    "latest_tag": "v2.8.12",
     "latest_date": "2026-12",
     "language": "Python",
     "license": "MIT",
@@ -93,43 +93,6 @@
     }
   ],
   "calendar_weeks": [
-    [
-      {
-        "date": "2025-12-21",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-22",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-23",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-24",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-25",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-26",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-27",
-        "count": 0,
-        "level": 0
-      }
-    ],
     [
       {
         "date": "2025-12-28",
@@ -2021,7 +1984,7 @@
       {
         "date": "2026-12-20",
         "count": 122,
-        "level": 4
+        "level": 3
       },
       {
         "date": "2026-12-21",
@@ -2030,12 +1993,12 @@
       },
       {
         "date": "2026-12-22",
-        "count": 162,
+        "count": 168,
         "level": 4
       },
       {
         "date": "2026-12-23",
-        "count": 20,
+        "count": 21,
         "level": 1
       },
       {
@@ -2045,11 +2008,18 @@
       },
       {
         "date": "2026-12-25",
-        "count": 0,
-        "level": 0
+        "count": 77,
+        "level": 2
       },
       {
         "date": "2026-12-26",
+        "count": 175,
+        "level": 4
+      }
+    ],
+    [
+      {
+        "date": "2026-12-27",
         "count": 0,
         "level": 0
       }
