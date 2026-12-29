@@ -1,49 +1,49 @@
 {
   "username": "Lyl101010",
   "since_year": "2026",
-  "synced_date": "2026-12-28",
+  "synced_date": "2026-12-29",
   "metrics": {
-    "stars": 155,
-    "forks": 14,
+    "stars": 196,
+    "forks": 15,
     "public_repos": 15,
     "own_repos": 4,
     "fork_repos": 11,
     "followers": 2,
     "following": 3,
-    "contributions_total": 1353,
-    "commits": 1260,
-    "prs": 70,
+    "contributions_total": 1478,
+    "commits": 1383,
+    "prs": 72,
     "issues": 0,
     "reviews": 0,
-    "active_days": 36,
-    "peak_count": 201,
+    "active_days": 38,
+    "peak_count": 217,
     "peak_date": "2026-12-26",
     "peak_week_idx": 51,
-    "current_streak": 32,
-    "longest_streak": 32
+    "current_streak": 34,
+    "longest_streak": 34
   },
   "languages": {
-    "total_bytes": 9370136,
+    "total_bytes": 10125260,
     "items": [
       {
         "name": "Python",
-        "bytes": 4298801
+        "bytes": 4730283
       },
       {
         "name": "TypeScript",
-        "bytes": 3696570
+        "bytes": 3927057
       },
       {
         "name": "JavaScript",
-        "bytes": 1146877
+        "bytes": 1238871
       },
       {
         "name": "CSS",
-        "bytes": 171635
+        "bytes": 172789
       },
       {
         "name": "HTML",
-        "bytes": 22588
+        "bytes": 22595
       },
       {
         "name": "PowerShell",
@@ -61,11 +61,11 @@
   },
   "flagship": {
     "name": "antigravity-codex-monitor",
-    "stars": 154,
-    "forks": 14,
-    "open_issues": 5,
-    "releases": 54,
-    "latest_tag": "v2.8.13",
+    "stars": 195,
+    "forks": 15,
+    "open_issues": 11,
+    "releases": 55,
+    "latest_tag": "v2.8.14",
     "latest_date": "2026-12",
     "language": "Python",
     "license": "MIT",
@@ -2013,20 +2013,25 @@
       },
       {
         "date": "2026-12-26",
-        "count": 201,
+        "count": 217,
         "level": 4
       }
     ],
     [
       {
         "date": "2026-12-27",
-        "count": 6,
+        "count": 39,
         "level": 1
       },
       {
         "date": "2026-12-28",
-        "count": 0,
-        "level": 0
+        "count": 68,
+        "level": 2
+      },
+      {
+        "date": "2026-12-29",
+        "count": 8,
+        "level": 1
       }
     ]
   ]
